@@ -1,0 +1,50 @@
+# Phase 1 — Foundation and Project Setup (Tracker)
+
+**Project:** Maa Jagdamba Traders — Mobile Application
+**Started:** 26 December 2026
+**Last updated:** 27 December 2026
+**Status:** Local foundation complete and verified; owner-pending exit-gate items open (accounts, physical devices, EAS/Vercel previews, hosted DB, CI run on GitHub)
+**Source:** Plan v1.2 §Phase 1 work items and acceptance criteria; Phase 0 gate approved 26 December 2026.
+
+> **Scope change (owner decision, 27 December 2026):** one Android + iOS app serves customers, staff and the owner — each role sees only its own screens after login. The separate `apps/admin` dashboard was removed; management screens now live inside `apps/mobile` (`app/customer/`, `app/staff/`). `apps/api` stays as the shared backend. This supersedes the "responsive admin dashboard" wording in the Blueprint/Plan/Phase 0 papers (recorded as D-35 in `document/phase-0/Decision_Register.md`).
+
+> The Phase 1 exit gate is **not** closed yet. Subphases 1.1–1.6 are verified locally with evidence in `Verification_Report.md`. Subphase 1.7 items need the Owner's accounts, devices and cloud access — commands are in `Owner_Setup_Runbook.md`.
+
+## Working papers
+
+| File | Purpose |
+|---|---|
+| `Owner_Setup_Runbook.md` | Windows PowerShell quick start for the Owner, phone tests, GitHub/Vercel/EAS/Neon onboarding, troubleshooting and the exit-gate checklist. |
+| `Account_Onboarding_Tracker.md` | Services, owners, billing and paid-plan approval log; every account status is `OWNER-PENDING`. |
+| `Release_and_EAS_Policy.md` | EAS profiles, runtime version policy, OTA rules and environments. |
+| `Verification_Report.md` | Actual local verification evidence (commands run and results) for subphases 1.1–1.6. |
+
+## Subphase status
+
+| # | Subphase | Status | Evidence / notes |
+|---|---|---|---|
+| 1.1 | Monorepo and tooling foundation (pnpm 12 workspace, Node 24.13.1 via `.nvmrc`, strict TS, ESLint 10, Prettier, Husky + lint-staged, commitlint, PR/issue templates, `.editorconfig`, `.gitattributes`) | **Local complete — verified** | `pnpm install --frozen-lockfile`, `pnpm format:check`, Husky hooks resolve (`.husky/_`), commitlint accepts valid / rejects invalid messages. |
+| 1.2 | Shared packages: `packages/shared` (constants, roles, statuses, units, INR/IST formatting, API envelopes), `packages/validation` (Zod), `packages/config` (TS/ESLint/Prettier presets), `packages/db` (Prisma 7 baseline, `prisma.config.ts`, `@prisma/adapter-pg` client, seed + verify scripts) | **Local complete — verified** | Typecheck/lint/test green in all four packages; Prisma client generated at `packages/db/src/generated/prisma` (git-ignored). |
+| 1.3 | `apps/mobile` — Expo SDK 58 (React Native 0.88, React 19) blank TS converted to Expo Router structure; `app.json` (name/slug/scheme/icon/splash/tablet/bundle IDs/adaptive icon/typed routes/runtime version), `eas.json` (development/preview/production), `metro.config.js`, branded placeholder assets; **no Web/PWA** | **Local complete — verified** | `expo config --type public` OK; `expo-doctor` **20/20 checks passed**; `pnpm bundle:mobile` exported Android + iOS JS bundles; Jest + RNTL baseline test passes. |
+| 1.4 | `apps/mobile` role areas: single-app structure with `lib/roles.ts` (customer/staff/owner), role chooser home screen, `app/customer/` and `app/staff/` placeholder areas; `apps/api` — Next.js 16 Route Handlers with `GET /` and `GET /api/v1/health` (versioned, `force-dynamic`, no-store). **`apps/admin` removed 27 Dec 2026** per the single-app owner decision | **Local complete — verified** | `pnpm build` green for the API; role areas covered by Jest tests (roles helper + screen tests); health endpoint answers `HTTP 200` with the JSON envelope. |
+| 1.5 | Environments and database baseline: `.env.example`, `compose.yaml` (PostgreSQL 17, India-region hosted DB reserved for later), baseline Prisma migration, placeholder seed, `db:verify` | **Local complete — verified (local Docker)** | Migration `20261226112033_init_baseline` applied; `db:seed` → `setup.baseline = phase-1-ready`; `db:verify` → `public base tables=2`. Hosted Neon/Supabase India DB is **owner-pending**. |
+| 1.6 | CI and documentation: `.github/workflows/ci.yml` (install → generate → typecheck → lint → test → Postgres baseline deploy/seed/verify → API build → Android + iOS bundles; **no web export**), PR/issue templates, root `README.md`, Phase 1 docs, EAS/OTA policy | **Local complete — verified (commands only)** | All CI steps reproduced locally and green. The workflow itself runs on GitHub only after the Owner pushes a branch/PR — **owner-pending**. |
+| 1.7 | Owner-pending exit-gate items: GitHub remote/CI run + branch protection, Vercel API preview, EAS account link + preview build, hosted PostgreSQL (Neon/Supabase India), physical Android + iPhone verification, account/billing details in the onboarding tracker, Sentry project placeholders, paid-plan approvals | **Owner-pending — not started** | No accounts created, no paid plan purchased. Commands are documented in `Owner_Setup_Runbook.md` (Parts B–C) and `Account_Onboarding_Tracker.md` §4. |
+
+## Exit gate checklist (Plan §Phase 1 acceptance criteria)
+
+- [x] Clean clone installs and runs with documented commands on Windows (PowerShell) — reproduced locally: frozen install, checks, DB deploy/seed/verify, API health, role-based app areas.
+- [ ] Blank app opens on a **physical Android device and an iPhone** with working navigation — needs Owner devices (runbook Part B).
+- [ ] API **preview URL** loads and `/api/v1/health` returns healthy JSON — local URL verified; Vercel preview needs Owner account (runbook C2).
+- [ ] **CI passes on a pull request**; no secrets or `.env` files committed — workflow written and every step verified locally; the actual PR run needs the Owner's GitHub push (runbook C1).
+- [ ] **EAS preview build starts successfully** — needs Owner EAS account (runbook C1/C2).
+- [x] No `apps/web`, no separate admin dashboard, no Web/PWA export or website integration exists in the monorepo (one app for all roles).
+- [x] README test steps are clear enough for the owner/developer to repeat on a fresh machine (root `README.md` + runbook).
+- [ ] Account onboarding tracker records Owner-supplied account/billing details (billing owners, plan/tier, renewal dates) — tracker created; all rows `OWNER-PENDING`.
+
+## Guardrails carried from Phase 0
+
+- D-24 (payment methods, “all types of payment method should be available on that app”) remains **open** — no payment gateway/checkout or payment design in Phase 1.
+- No Phase 4 business database/backend feature work before the end-Phase 3 demo review and Phase 3 gate approval.
+- Free tiers first; **no paid plan without Owner approval** (approval log in `Account_Onboarding_Tracker.md`).
+- All changes for this phase are left **uncommitted** until the Owner asks to commit.

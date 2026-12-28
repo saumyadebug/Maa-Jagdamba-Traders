@@ -1,0 +1,110 @@
+# Phase 1 — Account Onboarding Tracker
+
+**Project:** Maa Jagdamba Traders — Mobile Application  
+**Started:** 26 December 2026  
+**Last updated:** 27 December 2026  
+**Status:** Open — cloud accounts, billing owners and credentials are owner-pending. Local Phase 1 development uses Docker PostgreSQL only; no hosted account has been created and no paid plan has been purchased.
+
+> **Cost rule (D-33):** Free tiers first. **No paid plan, subscription, domain purchase or developer fee is paid without the Owner's prior approval.** Record the approving owner, date and amount before any purchase.
+>
+> **Security rule:** Never commit `.env` files, API keys, passwords, payment details, recovery codes or private keys. The Owner / billing owners should enable 2FA and share access through each provider's organisation/team invitation, not by sharing passwords.
+
+## 1. Account ownership and access baseline (D-29)
+
+- The business is a **business entity**; create accounts as business/organisation accounts where eligible.
+- The Owner has a GitHub account; the local repository already has an `origin` remote, but the Owner's GitHub organisation/team access and branch protection still need to be confirmed.
+- Billing owners will mainly be **3 people**. They may delegate access to others based on need with 2FA, least privilege and audit.
+- **Owner to supply:** names, emails and permission levels for the 3 billing owners; existing account details; payment methods; billing email; business email, domain and DNS access.
+
+### Billing owners register (names pending from Owner)
+
+| Slot | Name | Email | Services they own / can administer | Access granted to | 2FA confirmed |
+|---|---|---|---|---|---|
+| Billing owner 1 | Owner to supply | Owner to supply | Primary billing + Owner admin | — | — |
+| Billing owner 2 | Owner to supply | Owner to supply | Backup billing + service admin | — | — |
+| Billing owner 3 | Owner to supply | Owner to supply | Backup billing + service admin | — | — |
+
+**Delegation rule:** grant the developer the minimum role needed (for example Developer/Member, not Billing or Owner) through each service's team/organisation feature. Record every delegated member here.
+
+## 2. Service onboarding tracker
+
+Status values: `OWNER-PENDING` (waiting for account/billing details or signup), `CONFIRM EXISTING` (Owner may already have an account), `LOCAL ONLY` (no cloud service yet), `LINKED LATER` (repository configuration ready, account link pending).
+
+| # | Service / account | Why needed | Region / plan target | Billing owner(s) | Plan / tier (actual) | Renewal date | Status | Next owner/developer action |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Apple Developer Program | iOS builds, TestFlight and App Store submission | Business/organisation enrolment where eligible | One of 3 billing owners (TBD) | Not purchased yet (indicative US$99/year) | TBD after enrolment | `CONFIRM EXISTING` / `OWNER-PENDING` | Owner confirms whether an existing account exists and supplies Apple ID/team access; paid enrolment needs Owner approval. Have D-U-N-S details ready if enrolling as an organisation. |
+| 2 | Google Play Console | Android distribution and closed testing | Business/organisation enrolment where eligible | One of 3 billing owners (TBD) | Not purchased yet (indicative US$25 one-time) | n/a (one-time fee) | `CONFIRM EXISTING` / `OWNER-PENDING` | Owner confirms whether an existing account exists and supplies Play Console access; paid registration needs Owner approval. If a new personal account is used, plan the 12-tester / 14-day closed-test rule. |
+| 3 | Expo / EAS | Cloud builds, internal preview builds, store submission and JS-only OTA updates | Free tier first; pay-as-you-go/paid only with approval | Billing owner TBD; developer needs build access | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner creates/logs in to Expo account and records billing owner; developer runs `eas login`, `eas init` to link `extra.eas.projectId`, then starts a preview build. `apps/mobile/eas.json` profiles are already prepared locally. |
+| 4 | GitHub organisation / remote | Source control, PR review, CI and branch protection | GitHub account exists; organisation/team TBD | Owner | Existing account; plan/tier not recorded | TBD | `CONFIRM EXISTING` | Owner confirms organisation/team, adds developer with write access and enables branch protection on `main`. CI workflow is in `.github/workflows/ci.yml`. |
+| 5 | Vercel | Hosting for the `apps/api` preview/staging/production | Free/Hobby first; no paid plan without approval | Billing owner TBD; developer needs project access | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner creates/logs in to Vercel and links GitHub. Developer imports the repo once (root `apps/api`), sets environment variables, and deploys a preview. Confirm `/api/v1/health` on the API preview. (Single-app decision 27 Dec 2026: no admin project.) |
+| 6 | Hosted PostgreSQL — Neon or Supabase | Standalone dev/staging/production database | **India region** (for example Mumbai/Singapore only if India is unavailable — ask Owner first) | Billing owner TBD; developer needs DB access | Not selected yet; free tier first | TBD after signup | `OWNER-PENDING` | Owner selects Neon or Supabase and creates dev + staging projects in India. Developer stores pooled `DATABASE_URL` and direct `DIRECT_URL` in Vercel/local `.env` (never commit), runs `pnpm db:deploy && pnpm db:seed && pnpm db:verify` against each environment. |
+| 7 | Cloudinary | Product/business images (Phase 4+) and quotation PDF storage | Free tier initially | Billing owner TBD | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner creates account; developer records cloud name and API credentials in the environment variable store (not in Git). Not required for Phase 1 runtime. |
+| 8 | Transactional email — Resend or Amazon SES | Inquiry acknowledgement, staff alerts, quotation emails, password reset | Free tier / low volume; needs authenticated sending domain | Billing owner TBD | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner supplies business email/domain and DNS access (D-30); developer configures SPF/DKIM/DMARC in Phase 4/6. A safe test sender may be used for demo only. |
+| 9 | Sentry | Error/performance monitoring for the mobile app and API | Free tier first; 2 projects (mobile/api) | Developer / billing owner TBD | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner creates/logs in to Sentry; create `mjt-mobile` and `mjt-api` projects. SDK wiring is scheduled for later phases; only `SENTRY_DSN_*` placeholders exist in `.env.example` now. |
+| 10 | Uptime monitor | Alert when the API is unavailable | Free tier first | Billing owner TBD | Not selected yet | TBD after signup | `OWNER-PENDING` | Configure after Phase 8 preview/staging URLs exist. Record the alert recipient (developer + Owner). |
+| 11 | Domain / DNS | API URL, email sending domain, store links | Existing domain if Owner has one; no purchase without approval | Owner | Not supplied | TBD | `OWNER-PENDING` | Owner supplies domain/DNS access and business email (D-30). A domain or website is **not** required for the Phase 1 local foundation. No website/PWA hosting is in scope. |
+| 12 | Local Docker PostgreSQL (development verification) | Phase 1 local migration/seed verification | Local only: `postgres:17-alpine` via `compose.yaml` | Developer | Local container, no cost | n/a | `LOCAL ONLY` | Used for Phase 1 verification. Not a hosted dev/staging/production environment; see Verification Report. |
+
+## 3. Account setup checklist (owner + developer)
+
+- [ ] Owner supplies names/emails for the 3 billing owners and who can approve paid plans.
+- [ ] Owner confirms existing Apple Developer / Google Play / EAS / Vercel / GitHub accounts, or creates business accounts where eligible.
+- [ ] Owner supplies business email, domain/DNS access and preferred email provider (D-30).
+- [ ] All accounts use 2FA; recovery codes are stored securely by the Owner/billing owners, not in the repository.
+- [ ] Developer access is granted through team/organisation invitations with least privilege.
+- [ ] For each service, record actual plan/tier, monthly or annual cost, renewal date and billing owner in the table above.
+- [ ] No paid plan is enabled until the Owner records written approval in the table below.
+
+### Paid-plan approval log
+
+| Service | Requested plan / cost | Requested by | Approved by Owner? | Date | Notes |
+|---|---|---|---|---|---|
+| _None_ | No paid plan requested or approved in Phase 1 | — | — | — | Free tiers/local setup only |
+
+## 4. Commands the Owner / developer should run at onboarding time
+
+Run these from the repository root in **PowerShell** only when the relevant account exists and the Owner has approved any paid signup. They are safe status checks first; sign-in commands open the provider's normal browser flow.
+
+```powershell
+# GitHub: confirm login and remote, then push a branch / open a PR to run CI
+gh auth status
+git remote -v
+
+# Expo / EAS: sign in, then link the Expo project (writes the EAS project ID to apps/mobile/app.json)
+cd apps\mobile
+npx eas-cli@latest whoami
+npx eas-cli@latest login
+npx eas-cli@latest init
+npx eas-cli@latest build --profile preview --platform android
+npx eas-cli@latest build --profile preview --platform ios
+cd ..\..
+
+# Vercel: link/deploy the API as a preview project (single-app decision: no admin project)
+cd apps\api
+npx vercel@latest whoami
+npx vercel@latest login
+npx vercel@latest link
+npx vercel@latest
+cd ..\..
+
+# Hosted PostgreSQL (after Owner creates Neon or Supabase India project and records URLs in .env / Vercel)
+pnpm db:deploy
+pnpm db:seed
+pnpm db:verify
+```
+
+Notes:
+- On Windows, **iOS builds run in the EAS cloud**; no local Mac is required. A physical iPhone (iOS 16.4+) is still needed for device verification/TestFlight.
+- Vercel project root directory must be set to `apps/api`. Do not deploy `apps/mobile` as a web app; there is no Web/PWA build and no separate admin dashboard (one app for all roles).
+- Do not run real-customer seed data in production. The Phase 1 seed is a non-production placeholder guard.
+
+## 5. Current blocking status
+
+Nothing in this tracker blocks local Phase 1 implementation or CI. These items block only the **Phase 1 exit gate** parts that need external accounts/devices:
+
+1. Owner account/billing details for Apple, Google, EAS, Vercel, Neon/Supabase and GitHub organisation access.
+2. EAS project linking + preview build completion.
+3. Vercel preview URL for the API with a healthy `/api/v1/health`.
+4. Physical Android and iPhone verification of the one app (role chooser → Customer / Staff & owner areas).
+
+Until the Owner supplies those, the repository stays on local/free setup and these items remain `OWNER-PENDING`. D-24 (payment-method clarification) is unrelated to Phase 1 accounts and remains open for Phase 4/5 design.

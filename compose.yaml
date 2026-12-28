@@ -1,0 +1,24 @@
+# Local PostgreSQL for development and Phase 1 verification only.
+# Hosted dev/staging databases (Neon or Supabase, India region) are provisioned
+# during owner account onboarding; see document/phase-1/Account_Onboarding_Tracker.md.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: mjt-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mjt
+      POSTGRES_PASSWORD: mjt_local_dev
+      POSTGRES_DB: mjt_dev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - mjt_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mjt -d mjt_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mjt_postgres_data:

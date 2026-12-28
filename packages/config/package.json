@@ -1,0 +1,29 @@
+{
+  "name": "@mjt/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared TypeScript, ESLint and Prettier presets for the Maa Jagdamba Traders monorepo.",
+  "exports": {
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/nextjs.json": "./tsconfig/nextjs.json",
+    "./eslint/base": "./eslint/base.mjs",
+    "./prettier": "./prettier/index.mjs"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "node -e \"console.log('@mjt/config has no TypeScript sources to typecheck')\"",
+    "test": "node -e \"console.log('@mjt/config has no unit tests')\""
+  },
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint-config-prettier": "10.2.0",
+    "typescript-eslint": "8.77.0"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=9.0.0"
+  }
+}

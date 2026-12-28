@@ -1,0 +1,30 @@
+{
+  "name": "@mjt/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mjt/shared": "workspace:*",
+    "@mjt/validation": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@mjt/config": "workspace:*",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}

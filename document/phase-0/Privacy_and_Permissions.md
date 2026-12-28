@@ -2,7 +2,7 @@
 
 **Project:** Maa Jagdamba Traders — Mobile Application  
 **Status:** Phase 0 complete 26 December 2026; staff permission rules confirmed; dummy staff names/roles for now; real staff details, billing/payment and legal/CA follow-ups tracked  
-**Last updated:** 26 December 2026
+**Last updated:** 27 December 2026
 
 ## 1. Role permissions
 
@@ -66,7 +66,7 @@ Legend: ✓ = allowed by default; — = not allowed; P = allowed only when the O
 ### 2.1 Confirmed/accepted requirements
 
 - Customers **cannot browse products without logging in**; every catalogue/product/price/availability/content endpoint requires a valid customer session.
-- Customer app: Android + iOS only in MVP; admin dashboard: browser-based web app on any OS.
+- One app: Android + iOS only in MVP; staff/owner screens inside the same app (no separate admin dashboard — D-35, 27 December 2026).
 - Roles: Customer, Owner, Admin, Inventory Staff, Sales Staff.
 - Staff names/roles for build/demo are dummy data; Owner will update real details later.
 

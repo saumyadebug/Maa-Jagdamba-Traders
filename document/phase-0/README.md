@@ -2,25 +2,26 @@
 
 **Project:** Maa Jagdamba Traders — Mobile Application  
 **Started:** 26 December 2026  
-**Last updated:** 26 December 2026  
+**Last updated:** 27 December 2026  
 **Status:** Complete — Owner approved the Phase 0 gate on 26 December 2026; remaining owner-to-add details are tracked as non-blocking follow-ups  
 **Source reviewed:** `document/phases/phase 0 info.docx` (owner's Phase 0 information sheet), owner's 26 December 2026 acceptance of the recommended defaults and owner's follow-up answers of 26 December 2026
 
-**Synced planning baseline:** Blueprint v1.2 and Phase-Wise Development Plan v1.2 now reflect the completed Phase 0 decisions and gate record. No Phase 1 work has started.
+**Synced planning baseline:** Blueprint v1.2 and Phase-Wise Development Plan v1.2 now reflect the completed Phase 0 decisions and gate record. Phase 1 (foundation) started on 26 December 2026 after the Owner's authorisation; its tracker lives in `document/phase-1/`.
 
 ## Working papers
 
 | File | Purpose |
 |---|---|
-| `Decision_Register.md` | All decisions (D-01–D-34) with status: confirmed, default accepted, partially confirmed, open or deferred, plus owner-to-add later follow-ups. |
+| `Decision_Register.md` | All decisions (D-01–D-35) with status: confirmed, default accepted, partially confirmed, open or deferred, plus owner-to-add later follow-ups. |
 | `MVP_Scope.md` | Accepted MVP scope, exclusions, V1.1 backlog and demo-first checkpoint. |
 | `Asset_Register.md` | Content/assets required and account/service onboarding tracker. |
 | `Website_and_Data_Findings.md` | Confirmed finding: no existing website or database; new standalone database; website excluded from MVP. |
 | `Privacy_and_Permissions.md` | Confirmed permission matrix, auth model, privacy/data-flow summary and account-deletion rules. |
+| `How_It_Works_Guide.md` | Easy-language guide to how the project works — stack, folders, commands and workflow — for the Owner and non-developers. |
 
 ## Confirmed Phase 0 position (26 December 2026)
 
-- **Platforms:** MVP customer app is **Android + iOS only**; the Web/PWA customer app is deferred to V1.1. The admin dashboard remains browser-based and works on any OS. No native desktop apps.
+- **Platforms:** MVP app is **Android + iOS only**; the Web/PWA customer app is deferred to V1.1. No native desktop apps. (Update 27 Dec 2026 — **D-35:** there is **no browser admin dashboard**; one app serves customers, staff and the owner.)
 - **Website and database:** no existing or running website; website is excluded from MVP; no website integration and no `apps/web`; a new standalone PostgreSQL database will be created.
 - **Login and browsing:** customers must log in before viewing categories, products, prices or availability. Customers self-register with phone/email + password; profile is name, phone and optional email. No SMS OTP in MVP.
 - **Customer account features:** login/registration, profile, **My Inquiries** tracking (status and quotation details) and in-app account deletion are in MVP.
@@ -47,7 +48,7 @@
 | Date | 26 December 2026 |
 | Approver | Owner, Maa Jagdamba Traders |
 | Basis | Owner supplied follow-up answers on staff/permissions, accounts/ownership and payments, and instructed: “do these things and then complete phase 0”. |
-| Frozen for Phase 1 build baseline | Android + iOS customer app; login-required catalogue with visible prices; customer self-registration/login/profile, My Inquiries and in-app account deletion; quotation builder/PDF with Sales drafts-only rule; responsive admin dashboard; content pages; privacy essentials; end-Phase 3 demo before Phase 4; Web/PWA, website integration, calculators and push deferred; no payment gateway pending D-24 clarification. |
+| Frozen for Phase 1 build baseline | Android + iOS app (single app for all roles per D-35); login-required catalogue with visible prices; customer self-registration/login/profile, My Inquiries and in-app account deletion; quotation builder/PDF with Sales drafts-only rule; role-based management screens inside the one app; content pages; privacy essentials; end-Phase 3 demo before Phase 4; Web/PWA, website integration, calculators and push deferred; no payment gateway pending D-24 clarification. |
 | Carried forward (non-blocking) | Real staff names/roles and permission updates (dummy data approved now); identities/emails/payment details for the 3 billing owners and existing Apple/Google/EAS/hosting accounts; business email/domain/DNS; payment-method scope clarification (D-24); legal/CA availability and actual GST rates/quotation terms (D-14/D-34); demo format/reviewers/date and optional second pilot (D-23); real content/assets before Phase 6. |
 
 **Phase 0 gate checklist**
@@ -62,4 +63,4 @@
 
 ## Next step
 
-Phase 0 is complete. **No Phase 1 work (code, environments, accounts or packages) has started yet.** When the Owner authorises Phase 1, begin foundation setup only: record the Owner's later account/billing details, initiate store/service account onboarding, clarify the payment-method scope (D-24) before any payment design, initialize the monorepo skeleton (apps/mobile, apps/admin, apps/api; no apps/web) and verify a blank Android + iOS app plus admin/API preview. Do not start Phase 4 or build the database/backend until after the end-Phase 3 demo review and Phase 3 gate approval.
+Phase 0 is complete. Phase 1 (foundation and project setup) was authorised by the Owner and started on 26 December 2026 — local foundation is built and verified (see `document/phase-1/README.md` and `document/phase-1/Verification_Report.md`); owner-pending items (accounts, physical devices, EAS/Vercel previews, hosted DB, CI run on GitHub) remain open in the Phase 1 exit gate. Remaining Phase 1 guidance: record the Owner's later account/billing details, complete store/service account onboarding, clarify the payment-method scope (D-24) before any payment design, and keep the monorepo limited to apps/mobile and apps/api (no apps/web; `apps/admin` removed 27 Dec 2026 per D-35). Do not start Phase 4 or build the business database/backend until after the end-Phase 3 demo review and Phase 3 gate approval.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Phase 1 setup help
+    url: https://github.com/saumyadebug/Maa-Jagdamba-Traders/blob/main/document/phase-1/Owner_Setup_Runbook.md
+    about: Windows setup, troubleshooting and owner-pending cloud/device steps.
+  - name: Project guidance
+    url: https://github.com/saumyadebug/Maa-Jagdamba-Traders/blob/main/README.md
+    about: Commands, architecture, conventions and docs index.

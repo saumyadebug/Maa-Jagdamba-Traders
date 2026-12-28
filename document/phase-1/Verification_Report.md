@@ -1,0 +1,68 @@
+# Phase 1 — Local Verification Report
+
+**Date:** 26 December 2026 (initial foundation); re-verified 27 December 2026 after the single-app scope change
+**Environment:** Windows 11 (PowerShell), Node v24.13.1 (`.nvmrc`), pnpm 12.31.0, Docker Desktop 29.9.2 (PostgreSQL 17-alpine), Git 2.52.0
+**Scope:** Subphases 1.1–1.6 (local foundation). Owner-pending items (1.7) are **not** verified here and remain open.
+**Note:** All results below are actual command output from this session. Nothing is claimed for CI-on-GitHub, Vercel, EAS, hosted databases or physical devices — those need Owner accounts.
+**Scope change (27 December 2026):** owner chose **one Android + iOS app for customers, staff and the owner**; `apps/admin` was removed and role areas (`app/customer/`, `app/staff/`, `lib/roles.ts`) were added to `apps/mobile`. All checks below were re-run after that change.
+
+## 1. Quality checks (root scripts)
+
+| Command | Result | Evidence |
+|---|---|---|
+| `pnpm install --frozen-lockfile` | **PASS** | “Lockfile is up to date, resolution step is skipped”; lockfile passes supply-chain policies (regenerated after removing `apps/admin`). |
+| `pnpm typecheck` | **PASS** | 6 projects typecheck: config, shared, validation, db, mobile, api — all `Done`. |
+| `pnpm lint` | **PASS** | ESLint 10.17.0 across config/shared/validation/db/api + `expo lint` for mobile — all `Done`. |
+| `pnpm test` | **PASS** | 20 tests green: shared 8, validation 4, api 2, mobile 6 (Jest + React Native Testing Library: SetupChecklist 2, roles helper 4). |
+| `pnpm format:check` | **PASS** | “All matched files use Prettier code style!”. |
+| `pnpm peers check` | **PASS** | “No peer dependency issues found” (after widening eslint peer ranges for `eslint-config-next` 16 plugins via `pnpm-workspace.yaml` overrides). |
+
+## 2. Builds and bundles
+
+| Command | Result | Evidence |
+|---|---|---|
+| `pnpm build` (api) | **PASS** | Next.js 16.5.3 (Turbopack): API compiled successfully, TypeScript passed. API routes: `/`ƒ, `/api/v1/health`ƒ. (The admin build was removed with `apps/admin` on 27 Dec 2026.) |
+| `pnpm bundle:mobile` | **PASS** | `expo export` produced `dist/android` and `dist/ios`; iOS Hermes bundle `entry-d00c4ea349d36d241c2cefb675b365d8.hbc` (2.5 MB) with the new role-area screens; Android bundle exported with assets. |
+
+## 3. Mobile (Expo SDK 58) validation
+
+| Command | Result | Evidence |
+|---|---|---|
+| `expo config --type public` | **PASS** | Valid config: slug `maa-jagdamba-traders`, scheme `maajagdamba`, platforms `ios`+`android` (no web), SDK 58.0.0, `runtimeVersion.policy: appVersion`, iOS `com.maajagdambatraders.app`, Android `com.maajagdambatraders.app`, plugins expo-router/splash/font/status-bar. |
+| `npx expo-doctor@latest` | **PASS** | “Running 20 checks on your project… **20/20 checks passed. No issues detected!**” |
+| `pnpm --filter @mjt/mobile test` | **PASS** | Jest + jest-expo + RNTL: `Test Suites: 2 passed, Tests: 6 passed` (SetupChecklist 2, `lib/roles.ts` 4). |
+
+## 4. Database baseline (local Docker)
+
+| Step | Result | Evidence |
+|---|---|---|
+| `docker compose up -d db` | **PASS** | Container `mjt-postgres-dev` (postgres:17-alpine) status `Up (healthy)` on `127.0.0.1:5432`. |
+| `pnpm db:migrate --name init_baseline` | **PASS** | Created and applied `prisma/migrations/20261226112033_init_baseline/`; “Your database is now in sync with your schema.” |
+| `pnpm db:seed` | **PASS** | `Seed OK: setup.baseline = phase-1-ready`. |
+| `pnpm db:verify` | **PASS** | `DB verify OK: setup.baseline=phase-1-ready; public base tables=2` — tables: `_prisma_migrations`, `system_settings` (confirmed with `psql \dt`). Matches the runbook's expected output. |
+
+## 5. Runtime smoke tests (local dev servers)
+
+| Check | Result | Evidence |
+|---|---|---|
+| `pnpm dev:api` → `GET http://127.0.0.1:3001/api/v1/health` | **PASS** | `HTTP 200` → `{"data":{"status":"ok","service":"api","version":"v1","environment":"development","timestamp":"2026-12-26T11:22:53.586Z"}}` (shared envelope from `@mjt/shared`). |
+| Single-app role areas (27 Dec) | **PASS** | `apps/mobile` renders the role chooser home (`Customer` / `Staff & owner` cards) plus `app/customer/` and `app/staff/` placeholder screens; navigation registered in `app/_layout.tsx`; covered by `lib/roles.test.ts` (4 tests) and the bundle export below. |
+
+## 6. Repository hygiene and tooling
+
+| Check | Result | Evidence |
+|---|---|---|
+| Husky hooks | **PASS** | `git config core.hooksPath` → `.husky/_`; `.husky/pre-commit` and `.husky/commit-msg` exist. |
+| commitlint | **PASS** | `chore: test message` accepted; `bad message` rejected (`type may not be empty`). |
+| Secrets | **PASS** | `.env` is git-ignored (created locally from `.env.example` for verification); no credentials in tracked files. |
+| Scope guardrails | **PASS** | No `apps/web`, no separate admin dashboard (removed 27 Dec per single-app decision), no Web/PWA export config, no payment/checkout code, no Phase 4 backend feature work. |
+| `git status` | **UNCOMMITTED as instructed** | All Phase 1 files untracked; pre-existing untracked `design-previews/` and `document/~$…docx` lock file preserved. |
+
+## 7. Not verified here (owner-pending, see `README.md` subphase 1.7)
+
+- CI run on an actual GitHub pull request (workflow written; every step reproduced locally).
+- Vercel preview URL for the API (single project; the admin preview was dropped with the single-app decision).
+- EAS account link and EAS preview build (Android/iOS).
+- Hosted PostgreSQL (Neon/Supabase, India region) — local Docker only.
+- Physical Android phone and iPhone app verification.
+- Account/billing details in `Account_Onboarding_Tracker.md` (all rows `OWNER-PENDING`; no paid plan purchased).

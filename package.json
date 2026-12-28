@@ -1,0 +1,39 @@
+{
+  "name": "maa-jagdamba-traders",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Maa Jagdamba Traders - one Android + iOS app for customers, staff and owner, plus the shared API monorepo.",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24.3.0"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @mjt/api dev",
+    "dev:mobile": "pnpm --filter @mjt/mobile start",
+    "build": "pnpm --filter @mjt/api build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "bundle:mobile": "pnpm --filter @mjt/mobile bundle:android && pnpm --filter @mjt/mobile bundle:ios",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @mjt/db generate",
+    "db:migrate": "pnpm --filter @mjt/db migrate:dev",
+    "db:deploy": "pnpm --filter @mjt/db migrate:deploy",
+    "db:seed": "pnpm --filter @mjt/db seed",
+    "db:studio": "pnpm --filter @mjt/db studio",
+    "db:verify": "pnpm --filter @mjt/db verify",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx,json,jsonc,css,md,yml,yaml}": "prettier --write"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@mjt/config": "workspace:*",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3"
+  }
+}

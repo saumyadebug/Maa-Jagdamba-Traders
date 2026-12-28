@@ -2,7 +2,7 @@
 
 **Project:** Maa Jagdamba Traders — Mobile Application  
 **Status:** Phase 0 complete 26 December 2026; remaining owner details and final assets tracked as follow-ups  
-**Last updated:** 26 December 2026
+**Last updated:** 27 December 2026
 
 ## 1. Business content and assets
 
@@ -46,12 +46,12 @@
 | Google Play Console | Android distribution and closed testing | Owner / 3 billing owners | OWNER DETAILS LATER — confirm existing account and start/create as business organisation | US$25 one-time. Business entity confirmed; organisation account where eligible. New personal account 12-tester/14-day rule applies only if a personal account ends up used. |
 | Expo / EAS | React Native builds, preview/dev builds, store submit, OTA updates | Owner / 3 billing owners / developer access | NOT STARTED — create in Phase 1 once owner details supplied | Free tier available; no paid plan without approval. |
 | GitHub remote / organisation | Source control and CI | Owner (account exists) / developer access | ACCOUNT EXISTS — owner to add remote/org access | Owner confirmed GitHub account exists 26 December 2026. Local repo exists. |
-| Vercel | Admin dashboard and API hosting | Owner / 3 billing owners / developer | NOT STARTED — create in Phase 1 | Staging first; production plan confirmed at Phase 8; no paid plan without approval. |
+| Vercel | Shared API hosting (the one app is not hosted on Vercel) | Owner / 3 billing owners / developer | NOT STARTED — create in Phase 1 | Staging first; production plan confirmed at Phase 8; no paid plan without approval. |
 | PostgreSQL (Neon/Supabase) | New independent app database in India region | Owner / 3 billing owners / developer | NOT STARTED — create in Phase 1 | No existing database; create fresh dev/staging/prod after ownership/billing details recorded. |
 | Cloudinary | Product/business images and quotation PDF storage | Owner / 3 billing owners / developer | NOT STARTED — create in Phase 1/4 | Free tier initially; verify pricing. |
 | Transactional email (Resend / Amazon SES) | Inquiry acknowledgement, staff alerts, quotation emails, password reset | Owner / 3 billing owners / developer | NOT STARTED — create in Phase 4/6 | Needs business email/domain + SPF/DKIM/DMARC (D-30); safe test sender for demo. |
 | Sentry + uptime monitor | Error tracking, performance and uptime alerts | Developer / owner billing | NOT STARTED — set up in Phase 1/4 | Free tiers first. |
-| Domain / DNS | Admin/API URLs, email sending domain, store links | Owner | OWNER DETAILS LATER (D-30) | No business email/domain provided yet; website/PWA domain not required in MVP. |
+| Domain / DNS | API URL, email sending domain, store links | Owner | OWNER DETAILS LATER (D-30) | No business email/domain provided yet; website/PWA domain not required in MVP. |
 
 ## 3. Owner to add later (tracked; non-blocking after Phase 0 gate)
 

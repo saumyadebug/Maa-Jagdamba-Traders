@@ -1,0 +1,25 @@
+// Phase 1 baseline schema only.
+// The full MVP schema (users, catalogue, inventory, inquiries, quotations, content,
+// audit logs, permissions, etc.) is finalised in Phase 4 after the end-Phase 3 demo.
+// No payment, checkout, website or push-notification models exist in the current MVP baseline.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Minimal baseline table that proves the Prisma 7 + PostgreSQL migration pipeline works.
+/// The placeholder seed upserts the `setup.baseline` row; feature tables arrive in Phase 4.
+model SystemSetting {
+  key         String   @id @db.VarChar(100)
+  value       String   @db.Text
+  description String?  @db.VarChar(255)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}

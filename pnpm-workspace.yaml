@@ -1,0 +1,21 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm 10+ blocks dependency install scripts unless they are explicitly allowed.
+# Only packages that genuinely need build/install scripts belong here.
+allowBuilds:
+  "@parcel/watcher": true
+  "@prisma/engines": true
+  "@tailwindcss/oxide": true
+  esbuild: true
+  prisma: true
+  sharp: true
+  unrs-resolver: true
+
+# eslint-config-next 16 still declares peer eslint ^9 while the workspace runs the
+# current ESLint 10; lint passes with both, so the declared peer range is widened.
+overrides:
+  "eslint-plugin-import>eslint:peer": ">=9"
+  "eslint-plugin-jsx-a11y>eslint:peer": ">=9"
+  "eslint-plugin-react>eslint:peer": ">=9"

@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: mjt
+          POSTGRES_PASSWORD: mjt_ci_password
+          POSTGRES_DB: mjt_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mjt -d mjt_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://mjt:mjt_ci_password@127.0.0.1:5432/mjt_ci?schema=public
+      DIRECT_URL: postgresql://mjt:mjt_ci_password@127.0.0.1:5432/mjt_ci?schema=public
+      NEXT_TELEMETRY_DISABLED: "1"
+      EXPO_NO_TELEMETRY: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm db:generate
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit and API baseline tests
+        run: pnpm test
+
+      - name: Verify PostgreSQL baseline migration, seed and row
+        run: |
+          pnpm db:deploy
+          pnpm db:seed
+          pnpm db:verify
+
+      - name: Build API
+        run: pnpm build
+
+      - name: Bundle mobile JS for Android and iOS (no web export)
+        run: pnpm bundle:mobile

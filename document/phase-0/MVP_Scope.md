@@ -3,7 +3,7 @@
 **Project:** Maa Jagdamba Traders — Mobile Application  
 **Source:** `document/phases/phase 0 info.docx` + owner's accepted defaults and follow-up answers (26 December 2026)  
 **Status:** Scope freeze and Phase 0 gate approved by Owner on 26 December 2026; remaining owner details tracked as non-blocking follow-ups  
-**Last updated:** 26 December 2026
+**Last updated:** 27 December 2026
 
 ## 1. In-scope items for MVP
 
@@ -17,7 +17,7 @@
 | 6 | Request quotation (inquiry) | Yes | Logged-in customer submits one or more products with quantity/unit and delivery location; staff manage inquiry status. |
 | 7 | Quotation builder / PDF | Yes (Option B) | Staff create/issue/revise quotation PDFs with provisional numbering, GST, validity and terms (D-13/D-14); issued quotes preserved immutably; logged-in customer can view status/details and access issued PDF from My Inquiries. Sales Staff prepare drafts only; Owner and permissioned staff approve/issue/send (Owner/Admin by default). |
 | 8 | WhatsApp contact | Yes | Click-to-chat link to primary WhatsApp number **9798246752**; both phone numbers 9798246752 and 9905401595 shown in Contact. |
-| 9 | Admin dashboard | Yes | Separate responsive browser-based dashboard for Owner/Admin/Inventory Staff/Sales Staff, works on any OS. |
+| 9 | Management area (staff/owner screens) | Yes | Owner/Admin/Inventory Staff/Sales Staff management screens **inside the same Android + iOS app** after a staff/owner role login (D-35); no separate admin dashboard and no browser-based admin. |
 | 10 | Product, price and stock management | Yes | Owner/Admin create/edit/archive products, images, specs and prices; Inventory Staff can edit existing product details, images and specifications beyond stock (price edits remain Owner/Admin); Owner/Admin/Inventory Staff update availability by default with Owner-permissioned delegation; Sales Staff view-only stock by default (D-09/D-10/D-18). |
 | 11 | Customer login, registration and profile | Yes | Self-registration; phone/email + password; profile = name, phone, optional email; password reset via email when registered or owner-assisted (D-05/D-06). |
 | 12 | My Inquiries tracking | Yes | Logged-in customer sees own inquiries, status timeline, quotation details and issued quotation PDF; customer can never see another customer's data (D-04/D-13). |
@@ -41,7 +41,7 @@
 
 | Item | Handling |
 |---|---|
-| Web/PWA customer app (Windows/macOS/Linux/ChromeOS) | Deferred to V1.1. Admin dashboard remains browser-based on any OS. |
+| Web/PWA customer app (Windows/macOS/Linux/ChromeOS) | Deferred to V1.1. There is no separate admin dashboard either — staff/owner management lives inside the one app (D-35). |
 | Existing/future website integration and `apps/web` | Website excluded; no website integration or website migration. A future website, if built, will be a separate integration via API. |
 | Construction calculators (8 tools) | Deferred to V1.1 (D-12); no calculator screens or assumptions in MVP. |
 | Push notifications | Deferred to V1.1 (native only, Expo Push Service; no web push) (D-07). |
@@ -60,7 +60,7 @@ Accepted approach:
 2. Build the Android + iOS mobile demo with dummy catalogue, dummy photos and placeholder content in Phase 3, using mock services and no live database.
 3. Hold the **first Demo Review & Improvement checkpoint at the end of Phase 3**, before Phase 4 creates the PostgreSQL database, backend/API or admin live data. Show login/registration, catalogue with prices, product details, availability, inquiry/quote request, My Inquiries mock, profile/account deletion and content pages.
 4. Record feedback; fix bugs/usability/content issues; move major new feature requests to the V1.1 backlog; re-baseline the plan if the demo changes scope.
-5. Proceed to Phase 4–5 (backend/admin), Phase 6 (live data/content), Phase 7 (QA), Phase 8 (store submission). A second pilot/review after live integration is optional and still to be confirmed.
+5. Proceed to Phase 4–5 (backend and the in-app management area), Phase 6 (live data/content), Phase 7 (QA), Phase 8 (store submission). A second pilot/review after live integration is optional and still to be confirmed.
 
 Demo logistics remain Owner-to-add-later (D-23): format (Android dev/APK build, TestFlight, physical device), reviewers, date and whether a second pilot after live integration is wanted. These do not block the completed Phase 0 gate but must be confirmed before the end-Phase 3 demo.
 
@@ -69,12 +69,12 @@ Demo logistics remain Owner-to-add-later (D-23): format (Android dev/APK build, 
 - No existing or running website; website is excluded from MVP (D-16).
 - No existing database; create a new standalone PostgreSQL database (India region provider selected in D-33; final provider confirmed at setup).
 - No website integration, no `apps/web`, no website migration and no shared website database.
-- Customer app: Android + iOS only in MVP; admin dashboard: responsive web app in any modern browser.
+- One app: Android + iOS only in MVP; staff/owner management screens live inside the same app (browser admin dashboard removed per D-35, 27 December 2026).
 - Because customer browsing requires login, all catalogue/product/price/availability/content endpoints require a valid customer session; only authentication/health endpoints are unauthenticated.
 
 ## 6. Phase 0 gate and post-gate follow-ups
 
-**Phase 0 gate: Approved — 26 December 2026 — Owner, Maa Jagdamba Traders.** Scope freeze above is recorded; Phase 1 has not started.
+**Phase 0 gate: Approved — 26 December 2026 — Owner, Maa Jagdamba Traders.** Scope freeze above is recorded (single-app update per D-35, 27 December 2026); Phase 1 started after Owner authorisation on 26 December 2026.
 
 Owner to add later (tracked; non-blocking for the Phase 0 gate but needed before the relevant phase):
 - Real staff names/roles and final permission updates (dummy data approved for now) — D-17/D-18.
