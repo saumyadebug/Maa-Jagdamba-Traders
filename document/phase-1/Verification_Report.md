@@ -65,11 +65,13 @@
 | GitHub push + CI on GitHub Actions | **PASS** | Commit `7c6c426` pushed to `origin/main`; run #1 `CI` → `completed / success` (13 steps: install, Prisma generate, typecheck, lint, 20 tests, PostgreSQL baseline deploy/seed/verify, API build, Android + iOS bundles). `github.com/saumyadebug/Maa-Jagdamba-Traders/actions/runs/52303410757` |
 | Vercel API preview | **PASS** | `https://maa-jagdamba-traders.vercel.app/api/v1/health` → `HTTP 200` `{"data":{"status":"ok","service":"api","version":"v1","environment":"production","timestamp":"2026-12-28T14:43:25.562Z"}}` — Hobby/free plan, root directory `apps/api`, one project only (D-35). |
 | Local Docker DB re-verified (28 Dec) | **PASS** | Container `mjt-postgres-dev` `healthy`; `pnpm db:verify` → `setup.baseline=phase-1-ready; public base tables=2`; `pnpm db:seed` → `Seed OK`. |
+| Hosted PostgreSQL — Neon Singapore (28 Dec) | **PASS** | `pnpm db:deploy` applied `20261226112033_init_baseline` to `ep-damp-forest-brtybbqb(-pooler).c-6.ap-southeast-1.aws.neon.tech/neondb`; `db:seed` → `Seed OK`; `db:verify` → `setup.baseline=phase-1-ready; public base tables=2`. Connection strings live in local `.env` only (verified git-ignored). Neon has no Mumbai region — Singapore is the owner-approved D-33 fallback. |
+| Vercel function region pinned to `sin1` | **SET** | `apps/api/vercel.json` sets `regions: ["sin1"]` so API functions run in the same region as the Neon database (default would be Washington D.C.); applies from the next deployment. |
 
 ## 8. Not verified here (owner-pending, see `README.md` subphase 1.7)
 
 - EAS account link and EAS preview build (Android/iOS).
-- Hosted PostgreSQL (Neon/Supabase, India region) — local Docker only.
 - Physical Android phone and iPhone app verification.
 - Account/billing details in `Account_Onboarding_Tracker.md` (Apple/Google/Expo rows still pending; no paid plan purchased).
 - CI triggered by an actual pull request (run #1 executed on a push to `main`; future PRs run the same workflow).
+- Vercel function region `sin1` (`apps/api/vercel.json`) — takes effect from the next deployment; not yet re-verified live.

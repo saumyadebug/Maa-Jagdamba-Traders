@@ -3,7 +3,7 @@
 **Project:** Maa Jagdamba Traders — Mobile Application  
 **Started:** 26 December 2026  
 **Last updated:** 28 December 2026  
-**Status:** Partially onlined — GitHub CI passing and the Vercel API preview live (28 December 2026). Apple/Google/Expo (EAS)/Neon/Sentry accounts, billing owners and credentials remain owner-pending; no paid plan has been purchased.
+**Status:** Partially onlined — GitHub CI passing, Vercel API preview live and hosted Neon DB (Singapore) provisioned (28 December 2026). Apple/Google/Expo (EAS)/Sentry accounts, billing owners and credentials remain owner-pending; no paid plan has been purchased.
 
 > **Cost rule (D-33):** Free tiers first. **No paid plan, subscription, domain purchase or developer fee is paid without the Owner's prior approval.** Record the approving owner, date and amount before any purchase.
 >
@@ -37,7 +37,7 @@ Status values: `OWNER-PENDING` (waiting for account/billing details or signup), 
 | 3 | Expo / EAS | Cloud builds, internal preview builds, store submission and JS-only OTA updates | Free tier first; pay-as-you-go/paid only with approval | Billing owner TBD; developer needs build access | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner creates/logs in to Expo account and records billing owner; developer runs `eas login`, `eas init` to link `extra.eas.projectId`, then starts a preview build. `apps/mobile/eas.json` profiles are already prepared locally. |
 | 4 | GitHub organisation / remote | Source control, PR review, CI and branch protection | GitHub account exists; organisation/team TBD | Owner | Existing account; plan/tier not recorded | TBD | `ACTIVE — CI PASSING (28 Dec 2026)` | `main` pushed (commit `7c6c426`) and Actions run #1 completed with conclusion `success` (install → typecheck → lint → 20 tests → DB baseline → API build → Android/iOS bundles). Still to do: organisation/team, branch protection on `main`, and developer write access if a second person joins. CI workflow is in `.github/workflows/ci.yml`. |
 | 5 | Vercel | Hosting for the `apps/api` preview/staging/production | Free/Hobby first; no paid plan without approval | Billing owner TBD; developer needs project access | Hobby (Free) — created 28 Dec 2026 | n/a (free plan) | `ACTIVE — DEPLOYED` | Project imported from GitHub with root directory `apps/api`; production URL `https://maa-jagdamba-traders.vercel.app`. `GET /api/v1/health` verified 28 Dec 2026 → `HTTP 200` healthy JSON (`environment: production`). Single project only (no admin project, per D-35). Record the billing owner when the Owner supplies it. |
-| 6 | Hosted PostgreSQL — Neon or Supabase | Standalone dev/staging/production database | **India region** (for example Mumbai/Singapore only if India is unavailable — ask Owner first) | Billing owner TBD; developer needs DB access | Not selected yet; free tier first | TBD after signup | `OWNER-PENDING` | Owner selects Neon or Supabase and creates dev + staging projects in India. Developer stores pooled `DATABASE_URL` and direct `DIRECT_URL` in Vercel/local `.env` (never commit), runs `pnpm db:deploy && pnpm db:seed && pnpm db:verify` against each environment. |
+| 6 | Hosted PostgreSQL — Neon | Standalone dev/staging/production database | India preferred; **Neon has no Mumbai region — Singapore (`aws-ap-southeast-1`) chosen 28 Dec 2026 as the owner-approved fallback** | Owner (free plan) | Free ($0) — Neon Free: 1 GB/project, 100 CU-hours/mo, scale-to-zero | n/a (free plan) | `ACTIVE — PROVISIONED (28 Dec 2026)` | Project created in Singapore; pooled `DATABASE_URL` + `DIRECT_URL` stored in local `.env` only (git-ignored, never committed). `pnpm db:deploy` applied `20261226112033_init_baseline`, `db:seed` and `db:verify` green against the hosted DB. Next: add the same URLs as Vercel env vars when Phase 4 starts; revisit region/plan at launch (D-33 — true India data residency would need a paid tier, owner approval required). |
 | 7 | Cloudinary | Product/business images (Phase 4+) and quotation PDF storage | Free tier initially | Billing owner TBD | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner creates account; developer records cloud name and API credentials in the environment variable store (not in Git). Not required for Phase 1 runtime. |
 | 8 | Transactional email — Resend or Amazon SES | Inquiry acknowledgement, staff alerts, quotation emails, password reset | Free tier / low volume; needs authenticated sending domain | Billing owner TBD | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner supplies business email/domain and DNS access (D-30); developer configures SPF/DKIM/DMARC in Phase 4/6. A safe test sender may be used for demo only. |
 | 9 | Sentry | Error/performance monitoring for the mobile app and API | Free tier first; 2 projects (mobile/api) | Developer / billing owner TBD | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner creates/logs in to Sentry; create `mjt-mobile` and `mjt-api` projects. SDK wiring is scheduled for later phases; only `SENTRY_DSN_*` placeholders exist in `.env.example` now. |
@@ -87,7 +87,7 @@ npx vercel@latest link
 npx vercel@latest
 cd ..\..
 
-# Hosted PostgreSQL (after Owner creates Neon or Supabase India project and records URLs in .env / Vercel)
+# Hosted PostgreSQL — DONE 28 Dec 2026 (Neon Singapore; URLs live in local .env only)
 pnpm db:deploy
 pnpm db:seed
 pnpm db:verify
@@ -102,10 +102,10 @@ Notes:
 
 Nothing in this tracker blocks local Phase 1 implementation or CI. These items block only the **Phase 1 exit gate** parts that need external accounts/devices:
 
-1. Owner account/billing details for Apple, Google, EAS, Neon/Supabase and GitHub organisation access (Vercel created 28 Dec 2026).
+1. Owner account/billing details for Apple, Google, EAS and GitHub organisation access (Vercel and Neon created 28 Dec 2026).
 2. EAS project linking + preview build completion.
 3. ~~Vercel preview URL for the API with a healthy `/api/v1/health`.~~ **Done 28 December 2026** — `https://maa-jagdamba-traders.vercel.app/api/v1/health` returns healthy JSON.
-4. Hosted PostgreSQL (Neon or Supabase, India region) — create, store `DATABASE_URL`/`DIRECT_URL` in `.env` (never commit), run `pnpm db:deploy && pnpm db:seed && pnpm db:verify`.
+4. ~~Hosted PostgreSQL~~ **Done 28 December 2026** — Neon Free, Singapore (`aws-ap-southeast-1`); `DATABASE_URL`/`DIRECT_URL` in local `.env` (never committed); `pnpm db:deploy && pnpm db:seed && pnpm db:verify` all green against the hosted DB.
 5. Physical Android and iPhone verification of the one app (role chooser → Customer / Staff & owner areas).
 
 Until the Owner supplies those, the repository stays on local/free setup and these items remain `OWNER-PENDING`. D-24 (payment-method clarification) is unrelated to Phase 1 accounts and remains open for Phase 4/5 design.
