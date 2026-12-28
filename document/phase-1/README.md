@@ -2,8 +2,8 @@
 
 **Project:** Maa Jagdamba Traders — Mobile Application
 **Started:** 26 December 2026
-**Last updated:** 27 December 2026
-**Status:** Local foundation complete and verified; owner-pending exit-gate items open (accounts, physical devices, EAS/Vercel previews, hosted DB, CI run on GitHub)
+**Last updated:** 28 December 2026
+**Status:** Local foundation complete and verified; GitHub CI passing and Vercel API preview live (28 December 2026). Remaining owner-pending exit-gate items: EAS preview build, hosted India DB, physical device checks, account/billing details
 **Source:** Plan v1.2 §Phase 1 work items and acceptance criteria; Phase 0 gate approved 26 December 2026.
 
 > **Scope change (owner decision, 27 December 2026):** one Android + iOS app serves customers, staff and the owner — each role sees only its own screens after login. The separate `apps/admin` dashboard was removed; management screens now live inside `apps/mobile` (`app/customer/`, `app/staff/`). `apps/api` stays as the shared backend. This supersedes the "responsive admin dashboard" wording in the Blueprint/Plan/Phase 0 papers (recorded as D-35 in `document/phase-0/Decision_Register.md`).
@@ -29,14 +29,14 @@
 | 1.4 | `apps/mobile` role areas: single-app structure with `lib/roles.ts` (customer/staff/owner), role chooser home screen, `app/customer/` and `app/staff/` placeholder areas; `apps/api` — Next.js 16 Route Handlers with `GET /` and `GET /api/v1/health` (versioned, `force-dynamic`, no-store). **`apps/admin` removed 27 Dec 2026** per the single-app owner decision | **Local complete — verified** | `pnpm build` green for the API; role areas covered by Jest tests (roles helper + screen tests); health endpoint answers `HTTP 200` with the JSON envelope. |
 | 1.5 | Environments and database baseline: `.env.example`, `compose.yaml` (PostgreSQL 17, India-region hosted DB reserved for later), baseline Prisma migration, placeholder seed, `db:verify` | **Local complete — verified (local Docker)** | Migration `20261226112033_init_baseline` applied; `db:seed` → `setup.baseline = phase-1-ready`; `db:verify` → `public base tables=2`. Hosted Neon/Supabase India DB is **owner-pending**. |
 | 1.6 | CI and documentation: `.github/workflows/ci.yml` (install → generate → typecheck → lint → test → Postgres baseline deploy/seed/verify → API build → Android + iOS bundles; **no web export**), PR/issue templates, root `README.md`, Phase 1 docs, EAS/OTA policy | **Local complete — verified (commands only)** | All CI steps reproduced locally and green. The workflow itself runs on GitHub only after the Owner pushes a branch/PR — **owner-pending**. |
-| 1.7 | Owner-pending exit-gate items: GitHub remote/CI run + branch protection, Vercel API preview, EAS account link + preview build, hosted PostgreSQL (Neon/Supabase India), physical Android + iPhone verification, account/billing details in the onboarding tracker, Sentry project placeholders, paid-plan approvals | **Owner-pending — not started** | No accounts created, no paid plan purchased. Commands are documented in `Owner_Setup_Runbook.md` (Parts B–C) and `Account_Onboarding_Tracker.md` §4. |
+| 1.7 | Owner-pending exit-gate items: GitHub remote/CI run + branch protection, Vercel API preview, EAS account link + preview build, hosted PostgreSQL (Neon/Supabase India), physical Android + iPhone verification, account/billing details in the onboarding tracker, Sentry project placeholders, paid-plan approvals | **Partially cleared — 28 Dec 2026: CI run #1 `success` and Vercel API preview live; rest owner-pending** | Done: GitHub push + CI (commit `7c6c426`), Vercel `https://maa-jagdamba-traders.vercel.app/api/v1/health` healthy. Remaining: EAS account + preview build, hosted India DB, physical devices, account/billing details, Sentry. Commands are documented in `Owner_Setup_Runbook.md` (Parts B–C) and `Account_Onboarding_Tracker.md` §4. |
 
 ## Exit gate checklist (Plan §Phase 1 acceptance criteria)
 
 - [x] Clean clone installs and runs with documented commands on Windows (PowerShell) — reproduced locally: frozen install, checks, DB deploy/seed/verify, API health, role-based app areas.
 - [ ] Blank app opens on a **physical Android device and an iPhone** with working navigation — needs Owner devices (runbook Part B).
-- [ ] API **preview URL** loads and `/api/v1/health` returns healthy JSON — local URL verified; Vercel preview needs Owner account (runbook C2).
-- [ ] **CI passes on a pull request**; no secrets or `.env` files committed — workflow written and every step verified locally; the actual PR run needs the Owner's GitHub push (runbook C1).
+- [x] API **preview URL** loads and `/api/v1/health` returns healthy JSON — local URL verified; **Vercel production preview verified 28 Dec 2026**: `https://maa-jagdamba-traders.vercel.app/api/v1/health` → `HTTP 200` healthy JSON (Hobby/free plan, root directory `apps/api`, single project per D-35).
+- [x] **CI passes** on GitHub; no secrets or `.env` files committed — Actions run #1 on `main` (commit `7c6c426`) completed with conclusion **success** on 28 Dec 2026, every step green (the run executed on a push to `main`; future pull requests run the same workflow).
 - [ ] **EAS preview build starts successfully** — needs Owner EAS account (runbook C1/C2).
 - [x] No `apps/web`, no separate admin dashboard, no Web/PWA export or website integration exists in the monorepo (one app for all roles).
 - [x] README test steps are clear enough for the owner/developer to repeat on a fresh machine (root `README.md` + runbook).

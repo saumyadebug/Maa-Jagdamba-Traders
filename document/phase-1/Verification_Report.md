@@ -1,9 +1,9 @@
 # Phase 1 — Local Verification Report
 
-**Date:** 26 December 2026 (initial foundation); re-verified 27 December 2026 after the single-app scope change
+**Date:** 26 December 2026 (initial foundation); re-verified 27 December 2026 after the single-app scope change; cloud checks added 28 December 2026
 **Environment:** Windows 11 (PowerShell), Node v24.13.1 (`.nvmrc`), pnpm 12.31.0, Docker Desktop 29.9.2 (PostgreSQL 17-alpine), Git 2.52.0
 **Scope:** Subphases 1.1–1.6 (local foundation). Owner-pending items (1.7) are **not** verified here and remain open.
-**Note:** All results below are actual command output from this session. Nothing is claimed for CI-on-GitHub, Vercel, EAS, hosted databases or physical devices — those need Owner accounts.
+**Note:** Sections 1–6 are actual local command output from this session. Section 7 records the cloud checks completed on 28 December 2026 after the Owner created the accounts. EAS, the hosted database and physical-device checks remain unverified.
 **Scope change (27 December 2026):** owner chose **one Android + iOS app for customers, staff and the owner**; `apps/admin` was removed and role areas (`app/customer/`, `app/staff/`, `lib/roles.ts`) were added to `apps/mobile`. All checks below were re-run after that change.
 
 ## 1. Quality checks (root scripts)
@@ -56,13 +56,20 @@
 | commitlint | **PASS** | `chore: test message` accepted; `bad message` rejected (`type may not be empty`). |
 | Secrets | **PASS** | `.env` is git-ignored (created locally from `.env.example` for verification); no credentials in tracked files. |
 | Scope guardrails | **PASS** | No `apps/web`, no separate admin dashboard (removed 27 Dec per single-app decision), no Web/PWA export config, no payment/checkout code, no Phase 4 backend feature work. |
-| `git status` | **UNCOMMITTED as instructed** | All Phase 1 files untracked; pre-existing untracked `design-previews/` and `document/~$…docx` lock file preserved. |
+| `git status` | **COMMITTED & PUSHED 28 Dec 2026** | Commit `7c6c426` "feat: phase 1 foundation with single-app role structure" (102 files) pushed to `origin/main` with hooks green (lint-staged Prettier + commitlint). Pre-existing untracked `design-previews/` preserved; no `.env` or secrets tracked. |
 
-## 7. Not verified here (owner-pending, see `README.md` subphase 1.7)
+## 7. Cloud checks (28 December 2026)
 
-- CI run on an actual GitHub pull request (workflow written; every step reproduced locally).
-- Vercel preview URL for the API (single project; the admin preview was dropped with the single-app decision).
+| Check | Result | Evidence |
+|---|---|---|
+| GitHub push + CI on GitHub Actions | **PASS** | Commit `7c6c426` pushed to `origin/main`; run #1 `CI` → `completed / success` (13 steps: install, Prisma generate, typecheck, lint, 20 tests, PostgreSQL baseline deploy/seed/verify, API build, Android + iOS bundles). `github.com/saumyadebug/Maa-Jagdamba-Traders/actions/runs/52303410757` |
+| Vercel API preview | **PASS** | `https://maa-jagdamba-traders.vercel.app/api/v1/health` → `HTTP 200` `{"data":{"status":"ok","service":"api","version":"v1","environment":"production","timestamp":"2026-12-28T14:43:25.562Z"}}` — Hobby/free plan, root directory `apps/api`, one project only (D-35). |
+| Local Docker DB re-verified (28 Dec) | **PASS** | Container `mjt-postgres-dev` `healthy`; `pnpm db:verify` → `setup.baseline=phase-1-ready; public base tables=2`; `pnpm db:seed` → `Seed OK`. |
+
+## 8. Not verified here (owner-pending, see `README.md` subphase 1.7)
+
 - EAS account link and EAS preview build (Android/iOS).
 - Hosted PostgreSQL (Neon/Supabase, India region) — local Docker only.
 - Physical Android phone and iPhone app verification.
-- Account/billing details in `Account_Onboarding_Tracker.md` (all rows `OWNER-PENDING`; no paid plan purchased).
+- Account/billing details in `Account_Onboarding_Tracker.md` (Apple/Google/Expo rows still pending; no paid plan purchased).
+- CI triggered by an actual pull request (run #1 executed on a push to `main`; future PRs run the same workflow).
