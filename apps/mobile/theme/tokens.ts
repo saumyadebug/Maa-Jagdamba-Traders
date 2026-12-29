@@ -44,6 +44,18 @@ export const colors = {
   disabledText: "#94A3B8",
   /** Scrim behind modals/bottom sheets. */
   overlay: "rgba(15, 23, 42, 0.55)",
+
+  // Semantic surfaces for badges, alerts and state tints (AA-verified pairs).
+  /** Success tint background (green-50). */
+  successSurface: "#F0FDF4",
+  /** Warning tint background (amber-50). */
+  warningSurface: "#FFFBEB",
+  /** Error tint background (red-50). */
+  errorSurface: "#FEF2F2",
+  /** Info tint background (slate-100). */
+  infoSurface: "#F1F5F9",
+  /** Info/links text (blue-600). */
+  info: "#2563EB",
 } as const;
 
 /**
