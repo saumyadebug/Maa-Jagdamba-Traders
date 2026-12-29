@@ -3,7 +3,7 @@
 **Project:** Maa Jagdamba Traders — Mobile Application  
 **Started:** 26 December 2026  
 **Last updated:** 28 December 2026  
-**Status:** Partially onlined — GitHub CI passing (runs #1–#4), Vercel API preview live, Neon DB (Singapore) provisioned and first EAS preview APK built (29 December 2026). Apple/Google/Sentry accounts, billing owners and credentials remain owner-pending; no paid plan has been purchased.
+**Status:** Partially onlined — GitHub CI passing (runs #1–#4), Vercel API preview live, Neon DB (Singapore) provisioned, first EAS preview APK built **and verified on the Owner's Android phone (29 December 2026)**. Apple/Google/Sentry accounts, billing owners and credentials remain owner-pending; no paid plan has been purchased.
 
 > **Cost rule (D-33):** Free tiers first. **No paid plan, subscription, domain purchase or developer fee is paid without the Owner's prior approval.** Record the approving owner, date and amount before any purchase.
 >
@@ -106,6 +106,6 @@ Nothing in this tracker blocks local Phase 1 implementation or CI. These items b
 2. ~~EAS project linking + preview build completion.~~ **Done 29 December 2026** — project `@saumyaxpos-team/maa-jagdamba-traders` linked; Android preview build `89b0ba8d` **FINISHED** with an ~86 MB APK artifact (after pinning Expo SDK 58 native dep versions).
 3. ~~Vercel preview URL for the API with a healthy `/api/v1/health`.~~ **Done 28 December 2026** — `https://maa-jagdamba-traders.vercel.app/api/v1/health` returns healthy JSON.
 4. ~~Hosted PostgreSQL~~ **Done 28 December 2026** — Neon Free, Singapore (`aws-ap-southeast-1`); `DATABASE_URL`/`DIRECT_URL` in local `.env` (never committed); `pnpm db:deploy && pnpm db:seed && pnpm db:verify` all green against the hosted DB.
-5. Physical Android and iPhone verification of the one app (role chooser → Customer / Staff & owner areas).
+5. ~~Physical Android and iPhone verification of the one app (role chooser → Customer / Staff & owner areas).~~ **Android done 29 December 2026** — preview APK `89b0ba8d` installed and tested on the Owner's phone (role chooser + both role areas working). iPhone check still pending an Apple Developer account (Phase 8 decision).
 
 Until the Owner supplies those, the repository stays on local/free setup and these items remain `OWNER-PENDING`. D-24 (payment-method clarification) is unrelated to Phase 1 accounts and remains open for Phase 4/5 design.

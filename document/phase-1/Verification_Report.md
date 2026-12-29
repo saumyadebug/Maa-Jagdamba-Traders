@@ -70,11 +70,12 @@
 | Expo/EAS account + project link (29 Dec) | **PASS** | `eas whoami` → `saumyaxpo` (Owner) authenticated via `EXPO_TOKEN` from local `.env`. `eas init` created `@saumyaxpos-team/maa-jagdamba-traders` (project `c5381d4e-937d-404e-9aff-e0444256c0d8`) and wrote `extra.eas.projectId` + `owner` into `apps/mobile/app.json`. |
 | EAS Android preview build (29 Dec) | **PASS (after 1 fix)** | Build #1 `53113634` → `ERRORED` (`EAS_BUILD_UNKNOWN_GRADLE_ERROR`): `StableApi.h` `#error` because pnpm auto-installed `react-native-worklets@0.15.0` (peer of expo-router) which `expo-modules-core@58.2.4` cannot compile against. Fixed by pinning Expo SDK 58 bundled versions (`reanimated 4.7.1`, `worklets 0.13.3`, `gesture-handler ~3.3.0` — read from `expo/bundledNativeModules.json`). Build #2 `89b0ba8d` (commit `7a44b2c`) → **`FINISHED`**, APK artifact `~86 MB` served `HTTP 200` from `expo.dev/artifacts/eas/…`. |
 | GitHub CI runs #2–#4 (29 Dec) | **PASS** | Runs on `d890569`, `59fb21a`, `7a44b2c` all `completed / success` — 4 green runs total on `main`. |
+| Physical Android device test (29 Dec) | **PASS** | Owner installed EAS preview APK `89b0ba8d` (~86 MB) on their Android phone; **role chooser loads and both role areas (Customer, Staff & owner) open and work** — D-35 single-app role structure verified on real hardware. |
 
 ## 8. Not verified here (owner-pending, see `README.md` subphase 1.7)
 
 - iOS EAS build / TestFlight (needs a paid Apple Developer account — owner decision, not required for the Phase 1 exit gate).
-- Physical Android phone and iPhone app verification (install the preview APK and check role chooser → Customer / Staff & owner areas).
+- Physical iPhone verification (the Android phone test passed 29 Dec 2026; iOS needs an Apple Developer account — owner decision, Phase 8).
 - Account/billing details in `Account_Onboarding_Tracker.md` (Apple/Google rows still pending; no paid plan purchased).
 - CI triggered by an actual pull request (run #1 executed on a push to `main`; future PRs run the same workflow).
 - Vercel function region `sin1` (`apps/api/vercel.json`) — takes effect from the next deployment; not yet re-verified live.

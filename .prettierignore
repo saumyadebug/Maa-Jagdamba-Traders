@@ -3,3 +3,4 @@ document/
 design-previews/
 .playwright-mcp/
 CHANGELOG.md
+expo-env.d.ts
