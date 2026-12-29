@@ -3,7 +3,7 @@
 **Project:** Maa Jagdamba Traders — Mobile Application  
 **Started:** 26 December 2026  
 **Last updated:** 28 December 2026  
-**Status:** Partially onlined — GitHub CI passing, Vercel API preview live and hosted Neon DB (Singapore) provisioned (28 December 2026). Apple/Google/Expo (EAS)/Sentry accounts, billing owners and credentials remain owner-pending; no paid plan has been purchased.
+**Status:** Partially onlined — GitHub CI passing (runs #1–#4), Vercel API preview live, Neon DB (Singapore) provisioned and first EAS preview APK built (29 December 2026). Apple/Google/Sentry accounts, billing owners and credentials remain owner-pending; no paid plan has been purchased.
 
 > **Cost rule (D-33):** Free tiers first. **No paid plan, subscription, domain purchase or developer fee is paid without the Owner's prior approval.** Record the approving owner, date and amount before any purchase.
 >
@@ -34,7 +34,7 @@ Status values: `OWNER-PENDING` (waiting for account/billing details or signup), 
 |---|---|---|---|---|---|---|---|---|
 | 1 | Apple Developer Program | iOS builds, TestFlight and App Store submission | Business/organisation enrolment where eligible | One of 3 billing owners (TBD) | Not purchased yet (indicative US$99/year) | TBD after enrolment | `CONFIRM EXISTING` / `OWNER-PENDING` | Owner confirms whether an existing account exists and supplies Apple ID/team access; paid enrolment needs Owner approval. Have D-U-N-S details ready if enrolling as an organisation. |
 | 2 | Google Play Console | Android distribution and closed testing | Business/organisation enrolment where eligible | One of 3 billing owners (TBD) | Not purchased yet (indicative US$25 one-time) | n/a (one-time fee) | `CONFIRM EXISTING` / `OWNER-PENDING` | Owner confirms whether an existing account exists and supplies Play Console access; paid registration needs Owner approval. If a new personal account is used, plan the 12-tester / 14-day closed-test rule. |
-| 3 | Expo / EAS | Cloud builds, internal preview builds, store submission and JS-only OTA updates | Free tier first; pay-as-you-go/paid only with approval | Billing owner TBD; developer needs build access | Not selected yet | TBD after signup | `OWNER-PENDING` | Owner creates/logs in to Expo account and records billing owner; developer runs `eas login`, `eas init` to link `extra.eas.projectId`, then starts a preview build. `apps/mobile/eas.json` profiles are already prepared locally. |
+| 3 | Expo / EAS | Cloud builds, internal preview builds, store submission and JS-only OTA updates | Free tier first; pay-as-you-go/paid only with approval | Billing owner TBD; developer needs build access | Expo Free — account `saumyaxpo` created 28 Dec 2026 (team `saumyaxpos-team`, both Owner role) | n/a (free plan) | `ACTIVE — FIRST APK BUILT (29 Dec 2026)` | Auth via `EXPO_TOKEN` stored in local `.env` (git-ignored; browser login blocked by localhost callback on this machine). `eas init` linked `@saumyaxpos-team/maa-jagdamba-traders` (project `c5381d4e-937d-404e-9aff-e0444256c0d8`). Preview APK build #1 failed (worklets 0.15.0 vs expo-modules-core 58.2.4); fixed by pinning reanimated 4.7.1 / worklets 0.13.3 / gesture-handler ~3.3.0 per Expo SDK 58 bundled versions. Build #2 `89b0ba8d` → **FINISHED**, ~86 MB APK artifact. iOS build still needs an Apple Developer account (owner decision). |
 | 4 | GitHub organisation / remote | Source control, PR review, CI and branch protection | GitHub account exists; organisation/team TBD | Owner | Existing account; plan/tier not recorded | TBD | `ACTIVE — CI PASSING (28 Dec 2026)` | `main` pushed (commit `7c6c426`) and Actions run #1 completed with conclusion `success` (install → typecheck → lint → 20 tests → DB baseline → API build → Android/iOS bundles). Still to do: organisation/team, branch protection on `main`, and developer write access if a second person joins. CI workflow is in `.github/workflows/ci.yml`. |
 | 5 | Vercel | Hosting for the `apps/api` preview/staging/production | Free/Hobby first; no paid plan without approval | Billing owner TBD; developer needs project access | Hobby (Free) — created 28 Dec 2026 | n/a (free plan) | `ACTIVE — DEPLOYED` | Project imported from GitHub with root directory `apps/api`; production URL `https://maa-jagdamba-traders.vercel.app`. `GET /api/v1/health` verified 28 Dec 2026 → `HTTP 200` healthy JSON (`environment: production`). Single project only (no admin project, per D-35). Record the billing owner when the Owner supplies it. |
 | 6 | Hosted PostgreSQL — Neon | Standalone dev/staging/production database | India preferred; **Neon has no Mumbai region — Singapore (`aws-ap-southeast-1`) chosen 28 Dec 2026 as the owner-approved fallback** | Owner (free plan) | Free ($0) — Neon Free: 1 GB/project, 100 CU-hours/mo, scale-to-zero | n/a (free plan) | `ACTIVE — PROVISIONED (28 Dec 2026)` | Project created in Singapore; pooled `DATABASE_URL` + `DIRECT_URL` stored in local `.env` only (git-ignored, never committed). `pnpm db:deploy` applied `20261226112033_init_baseline`, `db:seed` and `db:verify` green against the hosted DB. Next: add the same URLs as Vercel env vars when Phase 4 starts; revisit region/plan at launch (D-33 — true India data residency would need a paid tier, owner approval required). |
@@ -48,7 +48,7 @@ Status values: `OWNER-PENDING` (waiting for account/billing details or signup), 
 ## 3. Account setup checklist (owner + developer)
 
 - [ ] Owner supplies names/emails for the 3 billing owners and who can approve paid plans.
-- [ ] Owner confirms existing Apple Developer / Google Play / EAS accounts, or creates business accounts where eligible. (Vercel done — created 28 Dec 2026; GitHub push + CI verified.)
+- [ ] Owner confirms existing Apple Developer / Google Play accounts, or creates business accounts where eligible. (Vercel done 28 Dec 2026; GitHub push + CI verified; **EAS/Expo done — account + first APK 29 Dec 2026**; Neon done 28 Dec 2026.)
 - [ ] Owner supplies business email, domain/DNS access and preferred email provider (D-30).
 - [ ] All accounts use 2FA; recovery codes are stored securely by the Owner/billing owners, not in the repository.
 - [ ] Developer access is granted through team/organisation invitations with least privilege.
@@ -102,8 +102,8 @@ Notes:
 
 Nothing in this tracker blocks local Phase 1 implementation or CI. These items block only the **Phase 1 exit gate** parts that need external accounts/devices:
 
-1. Owner account/billing details for Apple, Google, EAS and GitHub organisation access (Vercel and Neon created 28 Dec 2026).
-2. EAS project linking + preview build completion.
+1. Owner account/billing details for Apple, Google and GitHub organisation access (Vercel, Neon and EAS/Expo created 28–29 Dec 2026).
+2. ~~EAS project linking + preview build completion.~~ **Done 29 December 2026** — project `@saumyaxpos-team/maa-jagdamba-traders` linked; Android preview build `89b0ba8d` **FINISHED** with an ~86 MB APK artifact (after pinning Expo SDK 58 native dep versions).
 3. ~~Vercel preview URL for the API with a healthy `/api/v1/health`.~~ **Done 28 December 2026** — `https://maa-jagdamba-traders.vercel.app/api/v1/health` returns healthy JSON.
 4. ~~Hosted PostgreSQL~~ **Done 28 December 2026** — Neon Free, Singapore (`aws-ap-southeast-1`); `DATABASE_URL`/`DIRECT_URL` in local `.env` (never committed); `pnpm db:deploy && pnpm db:seed && pnpm db:verify` all green against the hosted DB.
 5. Physical Android and iPhone verification of the one app (role chooser → Customer / Staff & owner areas).

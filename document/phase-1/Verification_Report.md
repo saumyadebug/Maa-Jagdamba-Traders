@@ -1,6 +1,6 @@
 # Phase 1 — Local Verification Report
 
-**Date:** 26 December 2026 (initial foundation); re-verified 27 December 2026 after the single-app scope change; cloud checks added 28 December 2026
+**Date:** 26 December 2026 (initial foundation); re-verified 27 December 2026 after the single-app scope change; cloud checks added 28 December 2026; EAS build verification added 29 December 2026
 **Environment:** Windows 11 (PowerShell), Node v24.13.1 (`.nvmrc`), pnpm 12.31.0, Docker Desktop 29.9.2 (PostgreSQL 17-alpine), Git 2.52.0
 **Scope:** Subphases 1.1–1.6 (local foundation). Owner-pending items (1.7) are **not** verified here and remain open.
 **Note:** Sections 1–6 are actual local command output from this session. Section 7 records the cloud checks completed on 28 December 2026 after the Owner created the accounts. EAS, the hosted database and physical-device checks remain unverified.
@@ -67,11 +67,14 @@
 | Local Docker DB re-verified (28 Dec) | **PASS** | Container `mjt-postgres-dev` `healthy`; `pnpm db:verify` → `setup.baseline=phase-1-ready; public base tables=2`; `pnpm db:seed` → `Seed OK`. |
 | Hosted PostgreSQL — Neon Singapore (28 Dec) | **PASS** | `pnpm db:deploy` applied `20261226112033_init_baseline` to `ep-damp-forest-brtybbqb(-pooler).c-6.ap-southeast-1.aws.neon.tech/neondb`; `db:seed` → `Seed OK`; `db:verify` → `setup.baseline=phase-1-ready; public base tables=2`. Connection strings live in local `.env` only (verified git-ignored). Neon has no Mumbai region — Singapore is the owner-approved D-33 fallback. |
 | Vercel function region pinned to `sin1` | **SET** | `apps/api/vercel.json` sets `regions: ["sin1"]` so API functions run in the same region as the Neon database (default would be Washington D.C.); applies from the next deployment. |
+| Expo/EAS account + project link (29 Dec) | **PASS** | `eas whoami` → `saumyaxpo` (Owner) authenticated via `EXPO_TOKEN` from local `.env`. `eas init` created `@saumyaxpos-team/maa-jagdamba-traders` (project `c5381d4e-937d-404e-9aff-e0444256c0d8`) and wrote `extra.eas.projectId` + `owner` into `apps/mobile/app.json`. |
+| EAS Android preview build (29 Dec) | **PASS (after 1 fix)** | Build #1 `53113634` → `ERRORED` (`EAS_BUILD_UNKNOWN_GRADLE_ERROR`): `StableApi.h` `#error` because pnpm auto-installed `react-native-worklets@0.15.0` (peer of expo-router) which `expo-modules-core@58.2.4` cannot compile against. Fixed by pinning Expo SDK 58 bundled versions (`reanimated 4.7.1`, `worklets 0.13.3`, `gesture-handler ~3.3.0` — read from `expo/bundledNativeModules.json`). Build #2 `89b0ba8d` (commit `7a44b2c`) → **`FINISHED`**, APK artifact `~86 MB` served `HTTP 200` from `expo.dev/artifacts/eas/…`. |
+| GitHub CI runs #2–#4 (29 Dec) | **PASS** | Runs on `d890569`, `59fb21a`, `7a44b2c` all `completed / success` — 4 green runs total on `main`. |
 
 ## 8. Not verified here (owner-pending, see `README.md` subphase 1.7)
 
-- EAS account link and EAS preview build (Android/iOS).
-- Physical Android phone and iPhone app verification.
-- Account/billing details in `Account_Onboarding_Tracker.md` (Apple/Google/Expo rows still pending; no paid plan purchased).
+- iOS EAS build / TestFlight (needs a paid Apple Developer account — owner decision, not required for the Phase 1 exit gate).
+- Physical Android phone and iPhone app verification (install the preview APK and check role chooser → Customer / Staff & owner areas).
+- Account/billing details in `Account_Onboarding_Tracker.md` (Apple/Google rows still pending; no paid plan purchased).
 - CI triggered by an actual pull request (run #1 executed on a push to `main`; future PRs run the same workflow).
 - Vercel function region `sin1` (`apps/api/vercel.json`) — takes effect from the next deployment; not yet re-verified live.
