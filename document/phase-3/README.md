@@ -18,7 +18,7 @@
 |---|---|
 | `README.md` | This tracker: subphase status, exit gate, evidence. |
 | `Demo_Walkthrough.md` | Step-by-step script for the Owner's first demo (all eight flows + accessibility spot-checks + talking points). |
-| `Demo_Feedback.md` | Owner's demo review record — the Phase 3 gate sign-off (created at demo time). |
+| `Demo_Feedback.md` | Owner's demo review record — the Phase 3 gate sign-off (template pre-created in subphase 3.10; filled in at demo time). |
 
 ## Subphase status
 
