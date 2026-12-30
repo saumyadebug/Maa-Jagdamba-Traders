@@ -1,4 +1,5 @@
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
+import { useEffect, useRef } from "react";
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { SetupChecklist } from "@/components/SetupChecklist";
@@ -11,14 +12,56 @@ const AREA_PATH: Record<Role, string> = {
   owner: "/staff",
 };
 
+/** Hidden dev entry: tapping the MJT mark 5× within 3s opens the UI Kit. */
+const DEV_ENTRY_TAPS = 5;
+const DEV_ENTRY_WINDOW_MS = 3000;
+
 export default function HomeScreen() {
+  const router = useRouter();
+  const markTaps = useRef(0);
+  const markTapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (markTapTimer.current) {
+        clearTimeout(markTapTimer.current);
+      }
+    };
+  }, []);
+
+  const handleMarkPress = () => {
+    markTaps.current += 1;
+    if (markTaps.current === DEV_ENTRY_TAPS) {
+      markTaps.current = 0;
+      if (markTapTimer.current) {
+        clearTimeout(markTapTimer.current);
+      }
+      markTapTimer.current = null;
+      router.push("/_dev/ui-kit");
+      return;
+    }
+    if (markTapTimer.current) {
+      clearTimeout(markTapTimer.current);
+    }
+    markTapTimer.current = setTimeout(() => {
+      markTaps.current = 0;
+      markTapTimer.current = null;
+    }, DEV_ENTRY_WINDOW_MS);
+  };
+
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.brandRow}>
-          <View style={styles.mark}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Maa Jagdamba Traders mark"
+            accessibilityHint="Hidden developer entry: tap five times within three seconds to open the UI Kit showcase"
+            onPress={handleMarkPress}
+            style={styles.mark}
+          >
             <Text style={styles.markText}>MJT</Text>
-          </View>
+          </Pressable>
           <Text style={styles.brandCaption}>ONE APP FOR EVERYONE</Text>
         </View>
 

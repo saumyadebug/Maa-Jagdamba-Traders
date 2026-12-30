@@ -40,7 +40,7 @@ const toneStyles: Record<BadgeTone, { container: ViewStyle; text: { color: strin
   },
   success: {
     container: { backgroundColor: colors.successSurface, borderColor: colors.success },
-    text: { color: colors.success },
+    text: { color: colors.successText },
   },
   warning: {
     container: { backgroundColor: colors.warningSurface, borderColor: colors.warning },
@@ -48,7 +48,7 @@ const toneStyles: Record<BadgeTone, { container: ViewStyle; text: { color: strin
   },
   error: {
     container: { backgroundColor: colors.errorSurface, borderColor: colors.error },
-    text: { color: colors.error },
+    text: { color: colors.errorText },
   },
   info: {
     container: { backgroundColor: colors.infoSurface, borderColor: colors.info },

@@ -54,6 +54,8 @@ export default function RootLayout() {
         <Stack.Screen name="customer" options={{ title: "Customer area" }} />
         <Stack.Screen name="staff" options={{ title: "Staff & owner area" }} />
         <Stack.Screen name="setup-check" />
+        <Stack.Screen name="_dev/ui-kit" options={{ title: "UI Kit" }} />
+        <Stack.Screen name="_dev/ui-kit-management" options={{ title: "UI Kit — Management" }} />
       </Stack>
     </>
   );

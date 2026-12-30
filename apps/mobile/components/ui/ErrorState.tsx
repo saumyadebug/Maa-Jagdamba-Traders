@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     fontFamily: fontFamilies.headingSemiBold,
     fontSize: fontSizes.lg,
     lineHeight: lineHeights.lg,
-    color: colors.error,
+    color: colors.errorText,
     textAlign: "center",
   },
   message: {

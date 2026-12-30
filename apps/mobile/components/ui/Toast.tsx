@@ -144,6 +144,7 @@ const styles = StyleSheet.create({
 
 const toneStyles: Record<ToastTone, { backgroundColor: string }> = {
   info: { backgroundColor: colors.primary },
-  success: { backgroundColor: colors.success },
-  error: { backgroundColor: colors.error },
+  // Darker tones so white message text clears WCAG AA (5.02:1 / 6.47:1).
+  success: { backgroundColor: colors.successText },
+  error: { backgroundColor: colors.errorText },
 };

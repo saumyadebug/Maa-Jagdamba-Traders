@@ -99,5 +99,5 @@ const styles = StyleSheet.create({
     marginTop: spacing.xl,
   },
   action: { flex: 1 },
-  destructive: { backgroundColor: colors.error },
+  destructive: { backgroundColor: colors.errorText },
 });

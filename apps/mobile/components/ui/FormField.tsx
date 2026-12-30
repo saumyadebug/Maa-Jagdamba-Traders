@@ -42,12 +42,12 @@ const styles = StyleSheet.create({
     lineHeight: lineHeights.sm,
     color: colors.text,
   },
-  required: { color: colors.error },
+  required: { color: colors.errorText },
   error: {
     fontFamily: fontFamilies.bodyRegular,
     fontSize: fontSizes.xs,
     lineHeight: lineHeights.xs,
-    color: colors.error,
+    color: colors.errorText,
   },
   hint: {
     fontFamily: fontFamilies.bodyRegular,
