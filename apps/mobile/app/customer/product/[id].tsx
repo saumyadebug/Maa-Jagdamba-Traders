@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import {
   AppHeader,
+  Badge,
   Button,
   Card,
   ErrorState,
@@ -67,6 +68,12 @@ export default function ProductDetailScreen() {
   return (
     <Screen contentContainerStyle={styles.content}>
       <AppHeader title="Product details" onBack={() => router.back()} />
+
+      <Badge
+        label="Demo data — illustrative price and stock"
+        tone="info"
+        style={styles.demoBadge}
+      />
 
       {loading ? (
         <View style={styles.stack}>
@@ -205,6 +212,7 @@ const styles = StyleSheet.create({
     textTransform: "capitalize",
   },
   priceCard: { gap: spacing.sm },
+  demoBadge: { alignSelf: "flex-start" },
   priceNote: {
     fontFamily: fontFamilies.bodyRegular,
     fontSize: fontSizes.xs,

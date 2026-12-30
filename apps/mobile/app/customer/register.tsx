@@ -85,8 +85,8 @@ export default function RegisterScreen() {
       <Card tinted style={styles.noteCard}>
         <Text style={styles.noteTitle}>Demo note</Text>
         <Text style={styles.noteBody}>
-          This build stores accounts on your phone only — nothing is sent anywhere yet. The real
-          backend arrives in Phase 4.
+          This build stores accounts on your phone only - nothing is sent anywhere yet. The live
+          backend arrives in a later update.
         </Text>
       </Card>
 
@@ -121,7 +121,7 @@ export default function RegisterScreen() {
       <FormField
         label="Email (optional)"
         error={fieldErrors.email}
-        hint="Used later for password reset (Phase 4)"
+        hint="Used later for password reset"
       >
         <Input
           value={email}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import {
   AppHeader,
+  Badge,
   Button,
   Card,
   DocumentActions,
@@ -72,6 +73,8 @@ export default function InquiryDetailScreen() {
   return (
     <Screen contentContainerStyle={styles.content}>
       <AppHeader title="Inquiry details" onBack={() => router.back()} />
+
+      <Badge label="Demo data — illustrative quotation" tone="info" style={styles.demoBadge} />
 
       {loading ? (
         <View style={styles.stack}>
@@ -198,6 +201,7 @@ const styles = StyleSheet.create({
   content: { gap: spacing.lg, paddingBottom: spacing.xl },
   stack: { gap: spacing.lg },
   summaryCard: { gap: spacing.sm },
+  demoBadge: { alignSelf: "flex-start" },
   summaryHead: {
     flexDirection: "row",
     alignItems: "center",

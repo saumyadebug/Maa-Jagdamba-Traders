@@ -108,8 +108,8 @@ export default function HomeScreen() {
             </Pressable>
           </Link>
           <Text style={styles.note}>
-            API contract {API_VERSION} · Role-based screens land in Phases 3 (customer) and 5
-            (staff/owner) after the design system is approved.
+            API contract {API_VERSION} · The customer area is ready; staff and owner areas arrive in
+            a later update.
           </Text>
         </View>
       </ScrollView>

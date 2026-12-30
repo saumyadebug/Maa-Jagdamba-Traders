@@ -45,6 +45,8 @@
 - [ ] F-6 accessibility device pass (TalkBack + 200% font) completed and recorded.
 - [ ] Owner's demo feedback recorded in `Demo_Feedback.md` and gate approved → Phase 4 authorised.
 
+> **Pre-gate automated sweep (30 Dec 2026, subphase 3.10):** no network/backend calls anywhere in `apps/mobile` (Phase 4 boundary intact); no MRP/discount *display* (only the "one price per unit" policy note); **no rendered decision IDs or phase references in user-facing copy** — 9 instances found and rewritten (login/register/profile password notes, staff "Coming soon", landing footer, setup check, UI-kit subtitle); phone numbers only via `@mjt/shared` constants; no live-quantity phrasing; demo badges now on home, catalogue, product detail, My Inquiries, inquiry detail, profile, login, register and request-quote (D-22 coverage complete); WCAG AA + touch-target audit passed in subphase 3.9.
+
 ## Guardrails carried from Phase 0–2
 
 - Every change goes through a PR with the enforced `verify` check (ruleset `30803430`); assistant runs branch → PR → CI → merge → pull.
