@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { DataList, InquiryCard, PageHeader, Screen } from "@/components/ui";
+import { Badge, DataList, InquiryCard, PageHeader, Screen } from "@/components/ui";
 import { formatDate } from "@/lib/dates";
 import type { Inquiry } from "@/lib/inquiries";
 import { mockGetInquiries } from "@/services/mock/api";
@@ -61,6 +61,7 @@ export default function InquiriesScreen() {
   return (
     <Screen contentContainerStyle={styles.content}>
       <PageHeader title="My Inquiries" subtitle="Requests you have sent and their status" />
+      <Badge label="Demo inquiries — illustrative only" tone="info" style={styles.demoBadge} />
       <DataList
         items={inquiries}
         keyExtractor={(inquiry) => inquiry.id}
@@ -89,4 +90,5 @@ export default function InquiriesScreen() {
 
 const styles = {
   content: { gap: spacing.lg, paddingBottom: spacing.xl },
+  demoBadge: { alignSelf: "flex-start" } as const,
 };

@@ -23,7 +23,7 @@ export default function StaffHomeScreen() {
         </Text>
 
         <View style={styles.coming}>
-          <Text style={styles.comingTitle}>Coming in Phase 5</Text>
+          <Text style={styles.comingTitle}>Coming soon</Text>
           <Text style={styles.comingItem}>• Dashboard and product management</Text>
           <Text style={styles.comingItem}>• Inventory and inquiries</Text>
           <Text style={styles.comingItem}>• Quotation builder and PDF</Text>

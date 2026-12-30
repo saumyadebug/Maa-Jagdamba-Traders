@@ -147,7 +147,7 @@ function UiKitShowcase() {
 
   return (
     <View style={styles.root}>
-      <AppHeader title="UI Kit Showcase" subtitle="Development preview · Phase 2" />
+      <AppHeader title="UI Kit Showcase" subtitle="Development preview" />
       <Screen edges={["bottom"]}>
         <View style={styles.intro}>
           <Text style={textStyles.caption}>

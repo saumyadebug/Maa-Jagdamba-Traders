@@ -15,7 +15,7 @@ const CHECKS = [
   },
   {
     title: "One shared backend",
-    detail: `The health endpoint is ${API_ROUTES.health} (wired in Phase 4).`,
+    detail: `The health endpoint is ${API_ROUTES.health} (wired with the backend).`,
   },
   {
     title: "Indian money and dates",
@@ -27,7 +27,7 @@ export default function SetupCheckScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.eyebrow}>PHASE 1 · SETUP CHECK</Text>
+        <Text style={styles.eyebrow}>SETUP CHECK</Text>
         <Text style={styles.title}>Foundation is connected.</Text>
         <Text style={styles.lead}>
           This second route proves navigation works on Android and iOS before any real app screens

@@ -110,7 +110,7 @@ export default function LoginScreen() {
 
       {resetNote ? (
         <Text style={styles.resetNote}>
-          Password reset by email arrives with the backend (Phase 4). Until then, ask the shop owner
+          Password reset by email is not available in this build yet. Until then, ask the shop owner
           to reset it for you.
         </Text>
       ) : null}

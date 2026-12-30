@@ -2,7 +2,15 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { DataList, FilterChip, PageHeader, ProductCard, Screen, SearchBar } from "@/components/ui";
+import {
+  Badge,
+  DataList,
+  FilterChip,
+  PageHeader,
+  ProductCard,
+  Screen,
+  SearchBar,
+} from "@/components/ui";
 import type { Brand, Category, Product } from "@/lib/catalogue";
 import { mockGetBrands, mockGetCategories, mockGetProducts } from "@/services/mock/api";
 import { colors, fontFamilies, fontSizes, lineHeights, spacing } from "@/theme/tokens";
@@ -130,6 +138,12 @@ export default function CatalogueScreen() {
         }
       />
 
+      <Badge
+        label="Demo catalogue — dummy products and prices"
+        tone="info"
+        style={styles.demoBadge}
+      />
+
       <SearchBar
         value={params.query ?? ""}
         onChangeText={(value) => router.setParams({ query: value })}
@@ -223,6 +237,7 @@ export default function CatalogueScreen() {
 
 const styles = StyleSheet.create({
   content: { gap: spacing.lg, paddingBottom: spacing.xl },
+  demoBadge: { alignSelf: "flex-start" },
   chipRow: { gap: spacing.sm, paddingRight: spacing.lg },
   gridRow: { flexDirection: "row", gap: spacing.md },
   gridCell: { flex: 1 },
