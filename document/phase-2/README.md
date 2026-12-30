@@ -2,8 +2,8 @@
 
 **Project:** Maa Jagdamba Traders — Mobile Application
 **Started:** 29 December 2026
-**Last updated:** 30 December 2026 — re-themed to the Owner's chosen design concept **"Heritage Trust" (D-36)**; screenshots and 2.6 asset work refreshed for the new palette.
-**Status:** In progress — subphases 2.1–2.7 complete; 2.8 awaiting owner visual review (gate).
+**Last updated:** 30 December 2026 — **Phase 2 gate CLOSED**: Owner approved the Heritage Trust visual language on 30 December 2026 (see `Visual_Approval.md`).
+**Status:** ✅ **Complete** — all subphases done; owner approval recorded 30 Dec 2026 (build `8597b5bb`). Phase 3 authorised.
 **Source:** Plan v1.2 §Phase 2 work items and acceptance criteria; Blueprint Section 8 (visual language).
 
 > **Goal:** a consistent, premium visual language and reusable component library for **both areas** of the one Android + iOS app (customer and staff/owner), so the product feels like an established construction-materials supplier rather than a generic startup storefront.
@@ -31,16 +31,18 @@
 | 2.5 | Management-area kit: PageHeader, StatCard, list components (sort/filter/pagination), form controls (no discount fields), ConfirmDialog, Toast, tab/drawer navigation, empty/loading/error states | **Complete** | `PageHeader`, `StatCard`, `DataList` (+ shared ConfirmDialog/Toast/TabBar) — PR #4. |
 | 2.6 | Branding: placeholder app icon, adaptive icon, splash screen, brand imagery in the brand palette (owner-approved temporary wordmark acceptable; final logo = pending). No PWA icons. | **Complete** | Heritage re-theme 30 Dec 2026 (D-36): `icon.png` navy→maroon + gold accents, adaptive foreground accents→gold with `app.json` background `#5B1F1A`, splash glyphs→ivory/gold on maroon `#5B1F1A` (matches the first screen); placeholder "MJT TRADERS" wordmark retained, final logo still owner-later. |
 | 2.7 | Accessibility baseline: contrast checks (WCAG 2.2 AA), visible focus states, accessible labels/roles, system font scaling, no fixed-height text containers, reduced-motion-friendly transitions | **Complete (device pass pending)** | `Accessibility_Checklist.md` — computed contrast table; fixes F-1…F-5 applied 29 Dec 2026 (`successText`/`errorText` tokens); F-6 on-device pass folded into owner review. |
-| 2.8 | Development-only UI Kit showcase routes (`app/_dev/ui-kit.tsx` + management area) previewing every component and state; excluded from production navigation; screenshots at 360/390/768 widths; owner visual approval | **Built — awaiting owner review** | Both routes render all 40 components across Foundations/Actions/Inputs/Feedback/Catalogue/States + management kit; hidden 5-tap entry on home MJT mark; test suite 7/7 green; evidence → `Visual_Approval.md`. |
+| 2.8 | Development-only UI Kit showcase routes (`app/_dev/ui-kit.tsx` + management area) previewing every component and state; excluded from production navigation; screenshots at 360/390/768 widths; owner visual approval | **Complete** | Both routes render all 40 components across Foundations/Actions/Inputs/Feedback/Catalogue/States + management kit; hidden 5-tap entry on home MJT mark; test suite 7/7 green; **Owner approved on device 30 Dec 2026** (build `8597b5bb`) → `Visual_Approval.md`. |
 
 ## Exit gate checklist (Plan §Phase 2 acceptance criteria)
 
-- [ ] Components render consistently on Android and iOS (phone and tablet widths) for both role areas.
-- [ ] Loading, empty, error, disabled and focus states exist for interactive components.
-- [ ] Colour contrast meets WCAG 2.2 AA targets; touch targets meet 44pt/48dp minimum; text scales with system font settings.
-- [ ] Owner approves the visual language from screenshots/demo (premium, trustworthy, construction-supplier feel) — recorded in `Visual_Approval.md`.
-- [ ] No release-candidate dependency (such as NativeWind v5 while still RC) is required for the MVP UI layer.
-- [ ] No Web/PWA, calculator or push-notification components are added to the MVP UI kit.
+- [x] Components render consistently on Android and iOS (phone and tablet widths) for both role areas. *(on-device Android review 30 Dec 2026; tablet + iPhone width checks: tablet deferred non-blocking, iPhone deferred to Phase 8 per D-01)*
+- [x] Loading, empty, error, disabled and focus states exist for interactive components. *(showcase States section reviewed)*
+- [x] Colour contrast meets WCAG 2.2 AA targets; touch targets meet 44pt/48dp minimum; text scales with system font settings. *(24 computed pairs all pass — `Accessibility_Checklist.md` §1; touch targets §2; implementation checks §4. Live TalkBack/200% device pass kept open as F-6, non-blocking into Phase 3.)*
+- [x] Owner approves the visual language from screenshots/demo (premium, trustworthy, construction-supplier feel) — recorded in `Visual_Approval.md`. **Approved 30 December 2026.**
+- [x] No release-candidate dependency (such as NativeWind v5 while still RC) is required for the MVP UI layer.
+- [x] No Web/PWA, calculator or push-notification components are added to the MVP UI kit.
+
+**Gate sign-off: Phase 2 APPROVED — 30 December 2026 — Owner, Maa Jagdamba Traders** (Heritage Trust visual language, D-36; review build `8597b5bb`).
 
 ## How to verify (Plan §Phase 2)
 

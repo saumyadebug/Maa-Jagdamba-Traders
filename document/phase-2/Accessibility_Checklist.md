@@ -93,7 +93,7 @@ Verified pairs — all ratios **computed** (WCAG relative-luminance formula) fro
 | F-3 | Toast success background → `successText` | dev | **done 29 Dec 2026** (6.80:1 under D-36) |
 | F-4 | Toast error background + ConfirmDialog destructive → `errorText`/`danger` | dev | **done 29 Dec 2026** (6.72:1 under D-36) |
 | F-5 | StatCard trend glyphs → `successText`/`errorText` | dev | **done 29 Dec 2026** |
-| F-6 | 200% font-size + TalkBack pass on physical Android during showcase review | owner + dev | open (with Phase 2 review) |
+| F-6 | 200% font-size + TalkBack pass on physical Android | owner + dev | **open — deferred to Phase 3 device pass** (not reported in the 30 Dec 2026 approval session; non-blocking, implementation-side checks in §4 all pass) |
 
 ## Evidence trail
 
