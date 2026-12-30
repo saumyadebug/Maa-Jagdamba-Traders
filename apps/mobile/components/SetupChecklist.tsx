@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 
+import { colors } from "@/theme/tokens";
+
 export const SETUP_CHECKS = [
   "Expo SDK 58 + React Native 0.88",
   "Expo Router navigation ready",
@@ -24,8 +26,8 @@ export function SetupChecklist() {
 }
 
 const styles = StyleSheet.create({
-  heading: { color: "#5B1F1A", fontSize: 18, fontWeight: "800", marginBottom: 14 },
+  heading: { color: colors.primary, fontSize: 18, fontWeight: "800", marginBottom: 14 },
   row: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 10 },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: "#9A562B" },
-  item: { color: "#75614F", fontSize: 14, lineHeight: 20, flex: 1 },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent },
+  item: { color: colors.textMuted, fontSize: 14, lineHeight: 20, flex: 1 },
 });

@@ -34,6 +34,10 @@ export const colors = {
   warning: "#885A1B",
   /** Error states, destructive actions, "Out of Stock". */
   error: "#964234",
+  /** Deeper maroon for dark elevated surfaces (role cards on the landing screen). */
+  primaryDark: "#6E2A24",
+  /** Mid-maroon outline on dark maroon surfaces (3:1+ vs primaryDark). */
+  primaryBorder: "#8A4A40",
 
   // Supporting tones from the heritage ivory/ink scale (readability only).
   /** Pure white for text/icons on dark surfaces. */

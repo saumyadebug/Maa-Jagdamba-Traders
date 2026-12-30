@@ -44,7 +44,7 @@ const toneStyles: Record<BadgeTone, { container: ViewStyle; text: { color: strin
   },
   warning: {
     container: { backgroundColor: colors.warningSurface, borderColor: colors.warning },
-    text: { color: "#B45309" },
+    text: { color: colors.warning },
   },
   error: {
     container: { backgroundColor: colors.errorSurface, borderColor: colors.error },
