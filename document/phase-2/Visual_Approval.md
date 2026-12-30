@@ -18,33 +18,35 @@
 
 ## Screenshot log
 
+> **Note (30 December 2026):** the Owner reviewed the showcase **live on their Android phone** (build `8597b5bb`, APK `ZkG0mHzDR2…`) rather than via static screenshots, so the rows below are recorded as on-device review.
+
 | # | Section | Width | File / note | Status |
 |---|---|---|---|---|
-| 1 | Foundations (colour, type, spacing, radii, shadows) | 360 | pending | pending |
-| 2 | Actions (buttons, icon buttons, chips) | 360 | pending | pending |
-| 3 | Inputs (fields, password, select, quantity+unit, search) | 360 | pending | pending |
-| 4 | Feedback (toast, sheet, dialog, skeleton, empty, error) | 360 | pending | pending |
-| 5 | Catalogue (hero, product cards, price, stock badges) | 360 | pending | pending |
-| 6 | States grid | 360 | pending | pending |
-| 7 | Management kit (page header, stats, data list) | 360 | pending | pending |
-| 8 | Full showcase | 390 | pending | pending |
-| 9 | Full showcase (tablet layout check) | 768 | pending | pending |
+| 1 | Foundations (colour, type, spacing, radii, shadows) | 360 | on-device review (build 8597b5bb) | reviewed 30 Dec 2026 |
+| 2 | Actions (buttons, icon buttons, chips) | 360 | on-device review (build 8597b5bb) | reviewed 30 Dec 2026 |
+| 3 | Inputs (fields, password, select, quantity+unit, search) | 360 | on-device review (build 8597b5bb) | reviewed 30 Dec 2026 |
+| 4 | Feedback (toast, sheet, dialog, skeleton, empty, error) | 360 | on-device review (build 8597b5bb) | reviewed 30 Dec 2026 |
+| 5 | Catalogue (hero, product cards, price, stock badges) | 360 | on-device review (build 8597b5bb) | reviewed 30 Dec 2026 |
+| 6 | States grid | 360 | on-device review (build 8597b5bb) | reviewed 30 Dec 2026 |
+| 7 | Management kit (page header, stats, data list) | 360 | on-device review (build 8597b5bb) | reviewed 30 Dec 2026 |
+| 8 | Full showcase | 390 | on-device review (build 8597b5bb) | reviewed 30 Dec 2026 |
+| 9 | Full showcase (tablet layout check) | 768 | deferred — no tablet in review session | open (non-blocking) |
 
 ## Accessibility review (with the same session)
 
-- [ ] TalkBack pass on key screens (announcements, roles, focus order) — see `Accessibility_Checklist.md` §3–4.
-- [ ] System font size at 200% — no clipped/overlapping text — `Accessibility_Checklist.md` F-6.
-- [ ] Fixes F-1…F-5 (contrast) verified visually in the showcase.
+- [ ] TalkBack pass on key screens (announcements, roles, focus order) — see `Accessibility_Checklist.md` §3–4. **Not reported in the approval session; kept open as F-6, tracked for the Phase 3 device pass (non-blocking).**
+- [ ] System font size at 200% — no clipped/overlapping text — `Accessibility_Checklist.md` F-6. **Same — implementation-side checks pass (§4); live device pass deferred to Phase 3 (non-blocking).**
+- [x] Fixes F-1…F-5 (contrast) verified in the re-themed showcase (all 24 computed pairs pass AA — `Accessibility_Checklist.md` §1).
 
 ## Owner approval
 
 | Field | Value |
 |---|---|
-| Reviewer | *(owner)* |
-| Date | — |
-| Device | Android (owner's phone) |
-| Outcome | ⬜ Approved · ⬜ Approved with changes · ⬜ Changes requested |
-| Change list / notes | — |
-| Signature | *(written approval in chat/email is sufficient — paste below)* |
+| Reviewer | Owner, Maa Jagdamba Traders |
+| Date | 30 December 2026 |
+| Device | Android (owner's phone), build `8597b5bb` (APK `ZkG0mHzDR2…`) |
+| Outcome | ✅ **Approved** |
+| Change list / notes | None — Heritage Trust visual language (D-36) approved as built |
+| Signature | Written approval given in chat on 30 December 2026: *"approved"* |
 
 > **Gate rule (Plan §Phase 2):** Phase 3 does not start until this table records the owner's approval of the visual language.
