@@ -4,6 +4,7 @@ import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from "rea
 
 import { SetupChecklist } from "@/components/SetupChecklist";
 import { ROLE_BLURB, ROLE_LABELS, ROLES, type Role } from "@/lib/roles";
+import { colors } from "@/theme/tokens";
 import { APP_NAME, API_VERSION } from "@mjt/shared";
 
 const AREA_PATH: Record<Role, string> = {
@@ -117,60 +118,66 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#5B1F1A" },
+  safe: { flex: 1, backgroundColor: colors.primary },
   container: { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 24 },
   brandRow: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 34 },
   mark: {
     width: 42,
     height: 42,
     borderRadius: 12,
-    backgroundColor: "#F0C67D",
+    backgroundColor: colors.secondary,
     alignItems: "center",
     justifyContent: "center",
   },
-  markText: { color: "#5B1F1A", fontWeight: "800", fontSize: 14, letterSpacing: 0.6 },
-  brandCaption: { color: "#E6D9C6", fontSize: 11, fontWeight: "700", letterSpacing: 1.6 },
+  markText: { color: colors.primary, fontWeight: "800", fontSize: 14, letterSpacing: 0.6 },
+  brandCaption: { color: colors.border, fontSize: 11, fontWeight: "700", letterSpacing: 1.6 },
   hero: { marginBottom: 22 },
   eyebrow: {
-    color: "#F0C67D",
+    color: colors.secondary,
     fontSize: 11,
     fontWeight: "700",
     letterSpacing: 1.5,
     marginBottom: 12,
   },
-  title: { color: "#FFFFFF", fontSize: 34, lineHeight: 38, fontWeight: "800", letterSpacing: -1 },
-  lead: { color: "#F5ECDE", fontSize: 15, lineHeight: 23, marginTop: 14 },
+  title: {
+    color: colors.white,
+    fontSize: 34,
+    lineHeight: 38,
+    fontWeight: "800",
+    letterSpacing: -1,
+  },
+  lead: { color: colors.light, fontSize: 15, lineHeight: 23, marginTop: 14 },
   sectionLabel: {
-    color: "#E6D9C6",
+    color: colors.border,
     fontSize: 11,
     fontWeight: "700",
     letterSpacing: 1.5,
     marginBottom: 12,
   },
   roleCard: {
-    backgroundColor: "#6E2A24",
+    backgroundColor: colors.primaryDark,
     borderRadius: 16,
     padding: 18,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#8A4A40",
+    borderColor: colors.primaryBorder,
   },
-  roleCardPressed: { opacity: 0.85, borderColor: "#F0C67D" },
+  roleCardPressed: { opacity: 0.85, borderColor: colors.secondary },
   roleHead: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: 6,
   },
-  roleName: { color: "#FFFFFF", fontSize: 17, fontWeight: "800" },
-  roleArrow: { color: "#F0C67D", fontSize: 20, fontWeight: "700" },
-  roleBlurb: { color: "#E6D9C6", fontSize: 13, lineHeight: 19 },
+  roleName: { color: colors.white, fontSize: 17, fontWeight: "800" },
+  roleArrow: { color: colors.secondary, fontSize: 20, fontWeight: "700" },
+  roleBlurb: { color: colors.border, fontSize: 13, lineHeight: 19 },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.white,
     borderRadius: 20,
     padding: 20,
     marginTop: 14,
-    shadowColor: "#000000",
+    shadowColor: colors.text,
     shadowOpacity: 0.22,
     shadowRadius: 18,
     shadowOffset: { width: 0, height: 10 },
@@ -180,14 +187,14 @@ const styles = StyleSheet.create({
   button: {
     minHeight: 52,
     borderRadius: 14,
-    backgroundColor: "#F0C67D",
+    backgroundColor: colors.secondary,
     paddingHorizontal: 18,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
   buttonPressed: { opacity: 0.85 },
-  buttonText: { color: "#5B1F1A", fontSize: 16, fontWeight: "800" },
-  buttonArrow: { color: "#5B1F1A", fontSize: 22, fontWeight: "700" },
-  note: { color: "#E6D9C6", fontSize: 12, lineHeight: 18, marginTop: 14 },
+  buttonText: { color: colors.primary, fontSize: 16, fontWeight: "800" },
+  buttonArrow: { color: colors.primary, fontSize: 22, fontWeight: "700" },
+  note: { color: colors.border, fontSize: 12, lineHeight: 18, marginTop: 14 },
 });

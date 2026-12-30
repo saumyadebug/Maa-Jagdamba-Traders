@@ -1,6 +1,7 @@
 import { Link } from "expo-router";
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { colors } from "@/theme/tokens";
 import { API_ROUTES, CURRENCY, LOCALE, TIME_ZONE } from "@mjt/shared";
 
 const CHECKS = [
@@ -60,33 +61,33 @@ export default function SetupCheckScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#FAF3E7" },
+  safe: { flex: 1, backgroundColor: colors.background },
   container: { paddingHorizontal: 24, paddingTop: 28, paddingBottom: 40 },
-  eyebrow: { color: "#9A562B", fontSize: 11, fontWeight: "800", letterSpacing: 1.5 },
-  title: { color: "#5B1F1A", fontSize: 34, lineHeight: 38, fontWeight: "800", marginTop: 10 },
-  lead: { color: "#75614F", fontSize: 15, lineHeight: 23, marginTop: 12, marginBottom: 26 },
+  eyebrow: { color: colors.accent, fontSize: 11, fontWeight: "800", letterSpacing: 1.5 },
+  title: { color: colors.primary, fontSize: 34, lineHeight: 38, fontWeight: "800", marginTop: 10 },
+  lead: { color: colors.textMuted, fontSize: 15, lineHeight: 23, marginTop: 12, marginBottom: 26 },
   row: { flexDirection: "row", gap: 12, marginBottom: 18 },
   badge: {
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: "#5B1F1A",
+    backgroundColor: colors.primary,
     alignItems: "center",
     justifyContent: "center",
   },
-  badgeText: { color: "#F0C67D", fontWeight: "800", fontSize: 13 },
+  badgeText: { color: colors.secondary, fontWeight: "800", fontSize: 13 },
   rowBody: { flex: 1 },
-  rowTitle: { color: "#5B1F1A", fontSize: 16, fontWeight: "700", marginBottom: 2 },
-  rowDetail: { color: "#75614F", fontSize: 13, lineHeight: 19 },
+  rowTitle: { color: colors.primary, fontSize: 16, fontWeight: "700", marginBottom: 2 },
+  rowDetail: { color: colors.textMuted, fontSize: 13, lineHeight: 19 },
   backButton: {
     marginTop: 14,
     minHeight: 50,
     borderRadius: 14,
-    backgroundColor: "#5B1F1A",
+    backgroundColor: colors.primary,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 18,
   },
   buttonPressed: { opacity: 0.85 },
-  backText: { color: "#FFFFFF", fontSize: 15, fontWeight: "700" },
+  backText: { color: colors.white, fontSize: 15, fontWeight: "700" },
 });
