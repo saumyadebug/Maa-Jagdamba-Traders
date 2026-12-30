@@ -223,9 +223,24 @@ export async function mockGetProduct(id: string): Promise<Product> {
 
 let inquiryCounter = 1003;
 
+/**
+ * Inquiries submitted this session sit on top of the seeded demo history,
+ * so a demo submission immediately shows up in My Inquiries (D-22).
+ */
+const submittedInquiries: Inquiry[] = [];
+
 export async function mockGetInquiries(): Promise<Inquiry[]> {
   await delay();
-  return DEMO_INQUIRIES;
+  return [...submittedInquiries, ...DEMO_INQUIRIES];
+}
+
+export async function mockGetInquiry(id: string): Promise<Inquiry> {
+  await delay();
+  const inquiry = [...submittedInquiries, ...DEMO_INQUIRIES].find(
+    (candidate) => candidate.id === id,
+  );
+  if (!inquiry) throw new MockError("Inquiry not found.");
+  return inquiry;
 }
 
 export type SubmitInquiryInput = {
@@ -254,5 +269,6 @@ export async function mockSubmitInquiry(input: SubmitInquiryInput): Promise<Inqu
     timeline: [{ status: "NEW", at: now, note: "Inquiry submitted from the app" }],
   };
   inquiryCounter += 1;
+  submittedInquiries.unshift(inquiry);
   return inquiry;
 }

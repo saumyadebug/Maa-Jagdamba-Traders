@@ -13,32 +13,11 @@ import {
   StockStatusBadge,
 } from "@/components/ui";
 import { whatsappUrl } from "@/lib/contact";
+import { formatDate } from "@/lib/dates";
 import type { Product } from "@/lib/catalogue";
 import { mockGetBrands, mockGetProduct } from "@/services/mock/api";
 import { BUSINESS_CONTACT } from "@mjt/shared";
 import { colors, fontFamilies, fontSizes, lineHeights, radii, spacing } from "@/theme/tokens";
-
-const MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-] as const;
-
-/** Locale-independent "28 Dec 2026" (Hermes Intl support varies). */
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  const month = MONTHS[date.getMonth()] ?? "";
-  return `${date.getDate()} ${month} ${date.getFullYear()}`;
-}
 
 /**
  * Product detail (MVP_Scope #4/#5): gallery placeholder, description, specs,
@@ -153,8 +132,13 @@ export default function ProductDetailScreen() {
           <View style={styles.actions}>
             <Button
               label="Request quote for this item"
-              onPress={() => router.push("/customer/inquiries")}
-              accessibilityHint="Opens My Inquiries where you can send a quotation request"
+              onPress={() =>
+                router.push({
+                  pathname: "/customer/request-quote",
+                  params: { productId: product.id },
+                })
+              }
+              accessibilityHint="Opens the request form with this product already added"
             />
             <Button
               label="Ask on WhatsApp"

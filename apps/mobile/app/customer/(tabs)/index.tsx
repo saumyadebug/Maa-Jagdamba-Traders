@@ -177,9 +177,9 @@ export default function CustomerHomeScreen() {
         <Button
           label="Request quote"
           variant="secondary"
-          onPress={() => router.push("/customer/inquiries")}
+          onPress={() => router.push("/customer/request-quote")}
           style={styles.quickButton}
-          accessibilityHint="Opens My Inquiries where you can request a quotation"
+          accessibilityHint="Opens the quotation request form"
         />
         <Button
           label="WhatsApp"

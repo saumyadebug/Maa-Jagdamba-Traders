@@ -61,6 +61,8 @@ export default function CustomerLayout() {
         >
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="product" />
+          <Stack.Screen name="request-quote" />
+          <Stack.Screen name="inquiries" />
           <Stack.Screen name="login" options={{ animation: "fade" }} />
           <Stack.Screen name="register" options={{ animation: "fade" }} />
         </Stack>

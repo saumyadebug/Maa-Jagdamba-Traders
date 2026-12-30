@@ -11,6 +11,7 @@ import {
   mockGetBrands,
   mockGetCategories,
   mockGetInquiries,
+  mockGetInquiry,
   mockGetProduct,
   mockGetProducts,
   mockLogin,
@@ -179,6 +180,28 @@ describe("mock inquiries", () => {
     expect(inquiry.status).toBe("NEW");
     expect(inquiry.reference).toMatch(/^INQ-\d{4}-\d{4}$/);
     expect(inquiry.timeline).toHaveLength(1);
+  });
+
+  it("keeps submitted inquiries visible in the list and fetchable by id", async () => {
+    const inquiry = await mockSubmitInquiry({
+      items: [
+        {
+          productId: "p-tmt-fe500",
+          productName: "TMT Bar Fe-500 (8–16 mm)",
+          quantity: 100,
+          unit: "kg",
+        },
+      ],
+      deliveryLocation: "Site: Rajwada square Indore",
+    });
+    const list = await mockGetInquiries();
+    expect(list.some((candidate) => candidate.id === inquiry.id)).toBe(true);
+    // Newest submissions come first so the demo sees its own request on top.
+    expect(list[0]?.id).toBe(inquiry.id);
+
+    const fetched = await mockGetInquiry(inquiry.id);
+    expect(fetched.reference).toBe(inquiry.reference);
+    await expect(mockGetInquiry("missing")).rejects.toThrow(/not found/);
   });
 
   it("rejects empty items, zero quantities and short locations", async () => {
