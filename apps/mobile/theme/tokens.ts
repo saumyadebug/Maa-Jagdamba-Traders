@@ -56,6 +56,16 @@ export const colors = {
   infoSurface: "#F1F5F9",
   /** Info/links text (blue-600). */
   info: "#2563EB",
+  /**
+   * Dark success text (green-700) — AA-compliant on white and successSurface
+   * (4.79–5.02:1). Use for any success *text*; `success` stays for fills/borders.
+   */
+  successText: "#15803D",
+  /**
+   * Dark error text (red-700) — AA-compliant on white and errorSurface
+   * (5.91–6.47:1). Use for any error *text*; `error` stays for fills/borders.
+   */
+  errorText: "#B91C1C",
 } as const;
 
 /**

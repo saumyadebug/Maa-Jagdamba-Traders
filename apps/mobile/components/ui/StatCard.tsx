@@ -24,8 +24,8 @@ const trendGlyph: Record<StatTrend["direction"], string> = {
 };
 
 const trendColor: Record<StatTrend["direction"], { color: string }> = {
-  up: { color: colors.success },
-  down: { color: colors.error },
+  up: { color: colors.successText },
+  down: { color: colors.errorText },
   flat: { color: colors.textMuted },
 };
 
