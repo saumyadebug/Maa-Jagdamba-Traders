@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Linking, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import {
   AccountActionRow,
@@ -22,11 +22,20 @@ import {
   type AccountAction,
 } from "@/components/ui";
 import { defaultWhatsAppUrl, dialUrl, whatsappUrl } from "@/lib/contact";
+import { CONTENT_NAV } from "@/lib/content";
 import type { Brand, Category, Product } from "@/lib/catalogue";
 import { useSession } from "@/lib/session";
 import { mockGetBrands, mockGetCategories, mockGetProducts } from "@/services/mock/api";
 import { BUSINESS_CONTACT, type AvailabilityStatus } from "@mjt/shared";
-import { colors, fontFamilies, fontSizes, lineHeights, radii, spacing } from "@/theme/tokens";
+import {
+  colors,
+  fontFamilies,
+  fontSizes,
+  lineHeights,
+  radii,
+  spacing,
+  touchTargets,
+} from "@/theme/tokens";
 
 const HIGHLIGHT_ORDER: AvailabilityStatus[] = [
   "AVAILABLE",
@@ -312,6 +321,26 @@ export default function CustomerHomeScreen() {
         </Text>
       </Card>
 
+      <SectionHeader title="Information" />
+      <Card style={styles.infoCard}>
+        {CONTENT_NAV.map((entry) => (
+          <Pressable
+            key={entry.slug}
+            accessibilityRole="button"
+            accessibilityLabel={entry.label}
+            accessibilityHint={`Opens the ${entry.label} page`}
+            onPress={() => router.push(`/customer/content/${entry.slug}`)}
+            style={({ pressed }) => [styles.infoRow, pressed && styles.infoRowPressed]}
+          >
+            <View style={styles.infoRowText}>
+              <Text style={styles.infoRowLabel}>{entry.label}</Text>
+              <Text style={styles.infoRowBlurb}>{entry.blurb}</Text>
+            </View>
+            <Text style={styles.infoRowArrow}>›</Text>
+          </Pressable>
+        ))}
+      </Card>
+
       <Card style={styles.contactCard}>
         <Text style={styles.cardTitle}>Contact & hours</Text>
         <AccountActionRow actions={contactActions} onPress={handleContactPress} />
@@ -341,6 +370,36 @@ const styles = StyleSheet.create({
   brandTile: { width: 140 },
   availabilityCard: { gap: spacing.md },
   photoCard: { gap: spacing.sm },
+  infoCard: { gap: spacing.xs, paddingVertical: spacing.sm },
+  infoRow: {
+    minHeight: touchTargets.min,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacing.md,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.md,
+  },
+  infoRowPressed: { backgroundColor: colors.light },
+  infoRowText: { flex: 1, gap: 2 },
+  infoRowLabel: {
+    fontFamily: fontFamilies.bodySemiBold,
+    fontSize: fontSizes.sm,
+    lineHeight: lineHeights.sm,
+    color: colors.text,
+  },
+  infoRowBlurb: {
+    fontFamily: fontFamilies.bodyRegular,
+    fontSize: fontSizes.xs,
+    lineHeight: lineHeights.xs,
+    color: colors.textMuted,
+  },
+  infoRowArrow: {
+    fontFamily: fontFamilies.bodySemiBold,
+    fontSize: fontSizes.xl,
+    color: colors.accent,
+  },
   contactCard: { gap: spacing.md },
   cardTitle: {
     fontFamily: fontFamilies.headingSemiBold,
