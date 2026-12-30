@@ -61,6 +61,6 @@ const styles = StyleSheet.create({
   actionText: {
     fontFamily: fontFamilies.bodySemiBold,
     fontSize: fontSizes.sm,
-    color: colors.secondary,
+    color: colors.accent,
   },
 });

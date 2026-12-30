@@ -46,7 +46,7 @@ export function Select({
 
   const selected = options.find((option) => option.value === value);
   // Mirrors Input's focus/error treatment (pressed = focused for a trigger).
-  const borderColor = invalid ? colors.error : pressed ? colors.primary : colors.border;
+  const borderColor = invalid ? colors.error : pressed ? colors.primary : colors.borderStrong;
   const borderWidth = pressed ? borderWidths.thick : borderWidths.thin;
 
   const close = () => setOpen(false);

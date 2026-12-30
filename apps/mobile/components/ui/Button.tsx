@@ -107,7 +107,7 @@ const variantStyles: Record<ButtonVariant, ViewStyle> = {
 
 const labelStyles: Record<ButtonVariant, { color: string }> = {
   primary: { color: colors.white },
-  // Navy text on orange keeps the brand pairing used across the app.
+  // Maroon text on gold keeps the brand pairing used across the app.
   secondary: { color: colors.primary },
   outline: { color: colors.primary },
   ghost: { color: colors.primary },

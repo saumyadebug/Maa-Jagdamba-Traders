@@ -2,8 +2,10 @@
 
 **Project:** Maa Jagdamba Traders — Mobile Application
 **Created:** 29 December 2026
-**Last updated:** 29 December 2026
+**Last updated:** 30 December 2026 — visual language re-themed to the Owner's chosen design concept 01 **"Heritage Trust" (D-36)** before the review; screenshots below will be captured from the re-themed APK.
 **Purpose:** record of the owner's visual review of the design system + UI kit showcase (Plan v1.2 Phase 2 exit gate: *"visual language approved"*).
+
+> **What is being reviewed:** the "Heritage Trust" visual language the Owner picked from the five design previews (`design-previews/01-heritage-trust.html`) — warm ivory background, deep maroon primary, marigold gold secondary, terracotta accent, Fraunces serif headings + Manrope body (D-36). Palette and typography are implemented in `apps/mobile/theme/tokens.ts`.
 
 ## How the review works
 

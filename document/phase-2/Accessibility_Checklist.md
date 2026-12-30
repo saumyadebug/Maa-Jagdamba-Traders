@@ -2,7 +2,7 @@
 
 **Project:** Maa Jagdamba Traders — Mobile Application
 **Created:** 29 December 2026
-**Last updated:** 29 December 2026
+**Last updated:** 30 December 2026 — re-verified against the **"Heritage Trust" palette (D-36)**; the 29 Dec navy/orange ratios are superseded.
 **Scope:** MVP UI kit in `apps/mobile/components/ui/` (41 components), design tokens in `apps/mobile/theme/`.
 **Standard:** WCAG 2.2 level AA (Plan v1.2 Phase 2 acceptance criteria).
 
@@ -10,42 +10,40 @@
 
 ## 1. Colour contrast (WCAG 1.4.3 — 4.5:1 text, 3:1 large text & UI)
 
-Verified pairs — all ratios **computed** (WCAG relative-luminance formula) from the exact token hex values:
+Verified pairs — all ratios **computed** (WCAG relative-luminance formula) from the exact token hex values after the D-36 palette swap:
 
 | # | Foreground | Background | Ratio | Use | Status |
 |---|---|---|---|---|---|
-| 1 | `text #1E293B` | `background #FFFFFF` | 14.63:1 | Body text on white | [x] |
-| 2 | `text #1E293B` | `light #F8FAFC` | 13.98:1 | Text on tinted cards | [x] |
-| 3 | `white #FFFFFF` | `primary #0F172A` | 17.85:1 | Headers, primary buttons | [x] |
-| 4 | `primary #0F172A` | `secondary #F97316` | 6.37:1 | Secondary button label (navy-on-orange — white-on-orange would be 2.80:1 and is deliberately **not** used) | [x] |
-| 5 | `textMuted #64748B` | `background #FFFFFF` | 4.76:1 | Captions/muted text on white | [x] |
-| 6 | `textMuted #64748B` | `light #F8FAFC` | 4.55:1 | Captions on tinted cards | [x] |
-| 7 | `info #2563EB` | `infoSurface #F1F5F9` | 4.72:1 | Info badge label | [x] |
-| 8 | `#B45309` (warning text) | `warningSurface #FFFBEB` | 4.84:1 | Warning badge label | [x] |
-| 9 | `accent #FACC15` | `primary #0F172A` | 11.66:1 | Accent text on navy (HeroBanner eyebrow) | [x] |
-| 10 | `textMuted #64748B` | `surface #F1F5F9` | 4.34:1 | Muted text on `surface` — *below 4.5:1* | [~] note C |
-| 11 | `success #22C55E` | `successSurface #F0FDF4` | **2.18:1** → **FIXED** | `Badge` success label now `successText #15803D` = **4.79:1** | [x] F-1 |
-| 12 | `error #EF4444` | `errorSurface #FEF2F2` | **3.44:1** → **FIXED** | `Badge` error label now `errorText #B91C1C` = **5.91:1** | [x] F-2 |
-| 13 | `error #EF4444` | `background #FFFFFF` | **3.76:1** → **FIXED** | `FormField`/`ErrorState` small text now `errorText` = **6.47:1** | [x] F-2 |
-| 14 | `white #FFFFFF` | `success #22C55E` | **2.28:1** → **FIXED** | `Toast` success bg now `successText` = **5.02:1** | [x] F-3 |
-| 15 | `white #FFFFFF` | `error #EF4444` | **3.76:1** → **FIXED** | `Toast` error + destructive button bg now `errorText` = **6.47:1** | [x] F-4 |
-| 16 | `success #22C55E` | `background #FFFFFF` | **2.28:1** → **FIXED** | `StatCard` trend ▲ now `successText` = **5.02:1** | [x] F-5 |
-| 17 | `error #EF4444` | `background #FFFFFF` | **3.76:1** → **FIXED** | `StatCard` trend ▼ now `errorText` = **6.47:1** | [x] F-5 |
-| 18 | `disabledText #94A3B8` | `disabled #E2E8F0` | 2.08:1 | Disabled controls — WCAG 1.4.3 exempts inactive controls | [x] (exempt) |
+| 1 | `text #2E1B12` | `background #FAF3E7` | 14.85:1 | Body text on ivory | [x] |
+| 2 | `text #2E1B12` | `surface #FFFDF8` | 16.12:1 | Text on cards | [x] |
+| 3 | `text #2E1B12` | `light #F5ECDE` | 13.99:1 | Text on tinted sections | [x] |
+| 4 | `white #FFFFFF` | `primary #5B1F1A` | 12.68:1 | Headers, primary buttons | [x] |
+| 5 | `textInverse #FFF8EA` | `primary #5B1F1A` | 12.00:1 | Text on dark/maroon surfaces | [x] |
+| 6 | `primary #5B1F1A` | `secondary #F0C67D` | 7.90:1 | Secondary button label (maroon-on-gold) | [x] |
+| 7 | `textMuted #75614F` | `background #FAF3E7` | 5.32:1 | Captions/muted text | [x] |
+| 8 | `textMuted #75614F` | `surface #FFFDF8` | 5.77:1 | Muted text on cards | [x] |
+| 9 | `textMuted #75614F` | `light #F5ECDE` | 5.01:1 | Muted text on tinted sections | [x] |
+| 10 | `accent #9A562B` | `background #FAF3E7` | 5.09:1 | Link/action text (SectionHeader, DocumentActions, HeroBanner) | [x] |
+| 11 | `accent #9A562B` | `light #F5ECDE` | 4.80:1 | Accent text on tinted sections | [x] |
+| 12 | `secondary #F0C67D` | `primary #5B1F1A` | 7.90:1 | Gold eyebrow/badge text on maroon | [x] |
+| 13 | `info #456285` | `infoSurface #E9EDF4` | 5.36:1 | Info badge label | [x] |
+| 14 | `warning #885A1B` | `warningSurface #FBEAD0` | 5.04:1 | Warning badge label | [x] |
+| 15 | `success #37653C` / `successText` | `successSurface #E6F1DF` | 5.83:1 | Success badge label (F-1) | [x] |
+| 16 | `successText #37653C` | `background #FAF3E7` | 6.16:1 | StatCard trend ▲ (F-5) | [x] |
+| 17 | `error #964234` / `errorText` | `errorSurface #F5DDD8` | 5.19:1 | Error badge label (F-2) | [x] |
+| 18 | `errorText #964234` | `background #FAF3E7` | 6.09:1 | FormField/ErrorState small text (F-2) | [x] |
+| 19 | `white #FFFFFF` | `successText #37653C` | 6.80:1 | Toast success background (F-3) | [x] |
+| 20 | `white #FFFFFF` | `errorText #964234` | 6.72:1 | Toast error + destructive button (F-4) | [x] |
+| 21 | `white #FFFFFF` | `danger #A83A2D` | 6.35:1 | Destructive confirm fill | [x] |
+| 22 | `disabledText #6E5B4A` | `disabled #E6D9C6` | 4.64:1 | Disabled controls (WCAG exempts inactive; passes anyway) | [x] |
+| 23 | `borderStrong #948371` | `surface #FFFDF8` | 3.60:1 | Input/select/search outlines (WCAG 1.4.11 UI, 3:1) | [x] |
+| 24 | `borderStrong #948371` | `background #FAF3E7` | 3.31:1 | Control outlines on page background | [x] |
 
-**Note C:** `textMuted` on `colors.surface` is 4.34:1. The kit currently puts no muted *text* on `surface` (only skeleton blocks), so no live failure — but any future use must switch to `text` or darken.
+**Notes**
 
-### Planned fixes (computed safe replacements)
-
-| Fix | Change | Resulting ratio |
-|---|---|---|
-| F-1 | Badge success text → `#15803D` (new token `successText`) | 4.79:1 on `successSurface` |
-| F-2 | All small error text (Badge, FormField, ErrorState) → `#B91C1C` (new token `errorText`) | 5.91:1 on `errorSurface`, 6.47:1 on white |
-| F-3 | Toast success background → `#15803D` | white text 5.02:1 |
-| F-4 | Toast error background + destructive button → `#B91C1C` | white text 6.47:1 |
-| F-5 | StatCard trend ▲/▼ → `successText`/`errorText` | 5.02:1 / 6.47:1 on white |
-
-Base tokens `success #22C55E` / `error #EF4444` stay unchanged for **non-text** use (borders, icons, fills) where the 3:1 UI-component rule applies: `#22C55E` on white = 2.28:1 is used only as a badge *border* (paired with the dark text) and `#EF4444` on white = 3.76:1 passes the 3:1 rule for borders/controls.
+- The heritage semantic tones are dark enough that the base fills (`success`, `warning`, `error`) already pass as text; the dedicated `successText`/`errorText` tokens introduced for F-1…F-5 now share the same values, so every fix from 29 Dec remains valid under D-36.
+- Decorative `border #E6D9C6` dividers are non-essential decoration (WCAG 1.4.11 does not apply); interactive control outlines use `borderStrong`.
+- Muted text on `surface`/`light` now passes (rows 8–9) — the old 4.34:1 "Note C" condition no longer exists.
 
 ## 2. Touch targets (WCAG 2.5.8 — 24px minimum; Plan gate: 44pt/48dp)
 
@@ -90,15 +88,15 @@ Base tokens `success #22C55E` / `error #EF4444` stay unchanged for **non-text** 
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| F-1 | Add `successText #15803D` token; Badge success text uses it | dev | **done 29 Dec 2026** |
-| F-2 | Add `errorText #B91C1C` token; Badge/FormField/ErrorState small error text uses it | dev | **done 29 Dec 2026** |
-| F-3 | Toast success background → `#15803D` | dev | **done 29 Dec 2026** |
-| F-4 | Toast error background + ConfirmDialog destructive → `#B91C1C` | dev | **done 29 Dec 2026** |
+| F-1 | Add `successText` token; Badge success text uses it | dev | **done 29 Dec 2026** (value updated to `#37653C` by D-36) |
+| F-2 | Add `errorText` token; Badge/FormField/ErrorState small error text uses it | dev | **done 29 Dec 2026** (value updated to `#964234` by D-36) |
+| F-3 | Toast success background → `successText` | dev | **done 29 Dec 2026** (6.80:1 under D-36) |
+| F-4 | Toast error background + ConfirmDialog destructive → `errorText`/`danger` | dev | **done 29 Dec 2026** (6.72:1 under D-36) |
 | F-5 | StatCard trend glyphs → `successText`/`errorText` | dev | **done 29 Dec 2026** |
 | F-6 | 200% font-size + TalkBack pass on physical Android during showcase review | owner + dev | open (with Phase 2 review) |
 
 ## Evidence trail
 
 - Component implementations: `apps/mobile/components/ui/` (41 files, merged PR #4, CI `verify` green).
-- Tokens: `apps/mobile/theme/tokens.ts`.
+- Tokens: `apps/mobile/theme/tokens.ts` (heritage palette per D-36).
 - Showcase route (for on-device checks): `apps/mobile/app/_dev/ui-kit.tsx`.

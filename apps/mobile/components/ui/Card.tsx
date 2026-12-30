@@ -5,7 +5,7 @@ import { colors, radii, shadows, spacing } from "@/theme/tokens";
 
 type CardProps = {
   children: ReactNode;
-  /** Tinted surface (slate-50) instead of white. */
+  /** Tinted surface (warm ivory tint) instead of white. */
   tinted?: boolean;
   /** Remove inner padding for full-bleed content (images, lists). */
   flush?: boolean;

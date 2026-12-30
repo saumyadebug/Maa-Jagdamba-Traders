@@ -6,80 +6,87 @@
  * import from this module instead.
  */
 
-/** Brand palette exactly as specified in Plan §Phase 2 work items. */
+/**
+ * "Heritage Trust" brand palette (design concept 01, owner-approved) —
+ * warm ivory, deep maroon, marigold gold, terracotta accent.
+ * Every text pair below is WCAG AA-verified (≥4.5:1); control outlines ≥3:1.
+ */
 export const colors = {
-  /** Deep navy — primary brand, headers, primary buttons. */
-  primary: "#0F172A",
-  /** Orange — secondary actions, highlights, CTAs. */
-  secondary: "#F97316",
-  /** Yellow — accent details, badges, emphasis. */
-  accent: "#FACC15",
-  /** Page background. */
-  background: "#FFFFFF",
-  /** Light surface — cards on tinted areas, skeleton bases. */
-  light: "#F8FAFC",
-  /** Default body text. */
-  text: "#1E293B",
-  /** Borders, dividers, input outlines. */
-  border: "#E2E8F0",
-  /** Success states, "Available" stock. */
-  success: "#22C55E",
+  /** Deep maroon — primary brand, headers, primary buttons (12.68:1 vs white). */
+  primary: "#5B1F1A",
+  /** Marigold gold — secondary actions, highlights, CTAs (maroon text on it: 7.9:1). */
+  secondary: "#F0C67D",
+  /** Terracotta accent — links, eyebrows, emphasis (5.09:1 on background). */
+  accent: "#9A562B",
+  /** Page background — warm ivory. */
+  background: "#FAF3E7",
+  /** Tinted surface — section backgrounds, skeleton bases. */
+  light: "#F5ECDE",
+  /** Default body text — deep brown ink (14.85:1 on background). */
+  text: "#2E1B12",
+  /** Borders, dividers (decorative; use borderStrong for control outlines). */
+  border: "#E6D9C6",
+  /** Control outlines — input/select/search borders (3.60:1 on surface). */
+  borderStrong: "#948371",
+  /** Success states, "Available" stock (AA as text and as fill). */
+  success: "#37653C",
   /** Warning states, "Limited Stock". */
-  warning: "#F59E0B",
+  warning: "#885A1B",
   /** Error states, destructive actions, "Out of Stock". */
-  error: "#EF4444",
+  error: "#964234",
 
-  // Supporting tones derived from the same slate scale (readability only).
+  // Supporting tones from the heritage ivory/ink scale (readability only).
   /** Pure white for text/icons on dark surfaces. */
   white: "#FFFFFF",
-  /** Muted/secondary text (slate-500). */
-  textMuted: "#64748B",
-  /** Text on primary/dark surfaces (slate-100). */
-  textInverse: "#F8FAFC",
-  /** Tinted section backgrounds (slate-50). */
-  surface: "#F1F5F9",
+  /** Muted/secondary text (5.32:1 on background). */
+  textMuted: "#75614F",
+  /** Text on primary/dark surfaces (12:1 on primary). */
+  textInverse: "#FFF8EA",
+  /** Cards and elevated surfaces — warm near-white. */
+  surface: "#FFFDF8",
   /** Disabled control background. */
-  disabled: "#E2E8F0",
-  /** Disabled control text. */
-  disabledText: "#94A3B8",
+  disabled: "#E6D9C6",
+  /** Disabled control text (4.64:1 on disabled). */
+  disabledText: "#6E5B4A",
   /** Scrim behind modals/bottom sheets. */
-  overlay: "rgba(15, 23, 42, 0.55)",
+  overlay: "rgba(44, 28, 20, 0.55)",
 
   // Semantic surfaces for badges, alerts and state tints (AA-verified pairs).
-  /** Success tint background (green-50). */
-  successSurface: "#F0FDF4",
-  /** Warning tint background (amber-50). */
-  warningSurface: "#FFFBEB",
-  /** Error tint background (red-50). */
-  errorSurface: "#FEF2F2",
-  /** Info tint background (slate-100). */
-  infoSurface: "#F1F5F9",
-  /** Info/links text (blue-600). */
-  info: "#2563EB",
+  /** Success tint background. */
+  successSurface: "#E6F1DF",
+  /** Warning tint background. */
+  warningSurface: "#FBEAD0",
+  /** Error tint background. */
+  errorSurface: "#F5DDD8",
+  /** Info tint background. */
+  infoSurface: "#E9EDF4",
+  /** Info/links text (5.36:1 on infoSurface). */
+  info: "#456285",
   /**
-   * Dark success text (green-700) — AA-compliant on white and successSurface
-   * (4.79–5.02:1). Use for any success *text*; `success` stays for fills/borders.
+   * Success text — AA on successSurface (5.83:1), background (6.16:1)
+   * and as toast fill under white text (6.8:1).
    */
-  successText: "#15803D",
-  /**
-   * Dark error text (red-700) — AA-compliant on white and errorSurface
-   * (5.91–6.47:1). Use for any error *text*; `error` stays for fills/borders.
-   */
-  errorText: "#B91C1C",
+  successText: "#37653C",
+  /** Error text — AA on errorSurface (5.19:1) and background (6.09:1). */
+  errorText: "#964234",
+  /** Destructive fill (white on it: 6.35:1). */
+  danger: "#A83A2D",
 } as const;
 
 /**
  * Font families loaded via expo-font (see app/_layout.tsx).
- * Poppins for headings, Inter for body — both open source (Plan §Phase 2).
+ * Fraunces for headings/display, Manrope for body — the "Heritage Trust"
+ * pairing chosen by the Owner (D-36). Noto Serif Devanagari is reserved
+ * for a future Hindi release (D-27) and not loaded yet.
  */
 export const fontFamilies = {
-  headingRegular: "Poppins_400Regular",
-  headingMedium: "Poppins_500Medium",
-  headingSemiBold: "Poppins_600SemiBold",
-  headingBold: "Poppins_700Bold",
-  bodyRegular: "Inter_400Regular",
-  bodyMedium: "Inter_500Medium",
-  bodySemiBold: "Inter_600SemiBold",
+  headingRegular: "Fraunces_400Regular",
+  headingMedium: "Fraunces_500Medium",
+  headingSemiBold: "Fraunces_600SemiBold",
+  headingBold: "Fraunces_700Bold",
+  bodyRegular: "Manrope_400Regular",
+  bodyMedium: "Manrope_500Medium",
+  bodySemiBold: "Manrope_600SemiBold",
 } as const;
 
 /** Type scale (sp). */
@@ -145,21 +152,21 @@ export const shadows = {
     elevation: 0,
   },
   sm: {
-    shadowColor: "#0F172A",
+    shadowColor: "#2C1C14",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.08,
     shadowRadius: 2,
     elevation: 1,
   },
   md: {
-    shadowColor: "#0F172A",
+    shadowColor: "#2C1C14",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.12,
     shadowRadius: 6,
     elevation: 3,
   },
   lg: {
-    shadowColor: "#0F172A",
+    shadowColor: "#2C1C14",
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.16,
     shadowRadius: 12,
