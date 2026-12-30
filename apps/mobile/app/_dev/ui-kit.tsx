@@ -257,7 +257,7 @@ function UiKitShowcase() {
               <Text style={textStyles.body}>Default card — white, bordered, shadowed.</Text>
             </Card>
             <Card tinted>
-              <Text style={textStyles.body}>Tinted card — slate surface.</Text>
+              <Text style={textStyles.body}>Tinted card — ivory surface.</Text>
             </Card>
             <Card flush>
               <View style={styles.flushDemo}>

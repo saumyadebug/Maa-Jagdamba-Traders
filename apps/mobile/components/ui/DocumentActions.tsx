@@ -95,6 +95,6 @@ const styles = StyleSheet.create({
     fontFamily: fontFamilies.bodySemiBold,
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.sm,
-    color: colors.secondary,
+    color: colors.accent,
   },
 });

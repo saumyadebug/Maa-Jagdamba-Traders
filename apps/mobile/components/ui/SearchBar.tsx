@@ -45,7 +45,7 @@ export function SearchBar({
       style={[
         styles.container,
         {
-          borderColor: focused ? colors.primary : colors.border,
+          borderColor: focused ? colors.primary : colors.borderStrong,
           borderWidth: focused ? borderWidths.thick : borderWidths.thin,
         },
       ]}

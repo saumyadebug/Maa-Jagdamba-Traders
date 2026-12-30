@@ -32,7 +32,7 @@ export function Input({
 }: InputProps) {
   const [focused, setFocused] = useState(false);
 
-  const borderColor = invalid ? colors.error : focused ? colors.primary : colors.border;
+  const borderColor = invalid ? colors.error : focused ? colors.primary : colors.borderStrong;
 
   return (
     <TextInput

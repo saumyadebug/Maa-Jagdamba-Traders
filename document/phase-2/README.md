@@ -2,13 +2,15 @@
 
 **Project:** Maa Jagdamba Traders — Mobile Application
 **Started:** 29 December 2026
-**Last updated:** 29 December 2026
-**Status:** In progress — subphases 2.1–2.5 and 2.7 complete; 2.6 (branding polish) + 2.8 awaiting owner visual review (gate).
+**Last updated:** 30 December 2026 — re-themed to the Owner's chosen design concept **"Heritage Trust" (D-36)**; screenshots and 2.6 asset work refreshed for the new palette.
+**Status:** In progress — subphases 2.1–2.7 complete; 2.8 awaiting owner visual review (gate).
 **Source:** Plan v1.2 §Phase 2 work items and acceptance criteria; Blueprint Section 8 (visual language).
 
 > **Goal:** a consistent, premium visual language and reusable component library for **both areas** of the one Android + iOS app (customer and staff/owner), so the product feels like an established construction-materials supplier rather than a generic startup storefront.
 >
 > **Constraints carried from the Plan:** light theme only for MVP · no NativeWind (v5 RC) dependency for the MVP UI layer · no Web/PWA, calculator or push-notification components · placeholder/owner-approved temporary wordmark acceptable, final logo recorded as pending.
+>
+> **Owner's visual-language choice (D-36, 30 December 2026):** of the five design previews the Owner selected concept 01 **"Heritage Trust"** — warm ivory `#FAF3E7`, deep maroon `#5B1F1A`, marigold gold `#F0C67D`, terracotta `#9A562B`, ink `#2E1B12`, Fraunces display + Manrope body. This supersedes the Plan's example navy/orange palette and Poppins/Inter wherever `theme/tokens.ts` differs.
 
 ## Working papers
 
@@ -22,12 +24,12 @@
 
 | # | Subphase | Status | Evidence / notes |
 |---|---|---|---|
-| 2.1 | Design tokens in one place: colours (primary `#0F172A`, secondary `#F97316`, accent `#FACC15`, background `#FFFFFF`, light `#F8FAFC`, text `#1E293B`, border `#E2E8F0`, success `#22C55E`, warning `#F59E0B`, error `#EF4444`), typography (Poppins headings, Inter body), spacing scale, radii, shadows, borders, z-index, breakpoints (360, 390, 768, 1024, 1280) | **Complete** | `apps/mobile/theme/tokens.ts` (PR #3, merged 29 Dec 2026; semantic surfaces added in PR #4). |
-| 2.2 | Theme layer: typed token object, default text styles, safe-area helpers, responsive helpers (phones + tablets); light theme only; fonts loaded via `expo-font` | **Complete** | Poppins/Inter via `@expo-google-fonts/*`; `theme/textStyles.ts`; splash held until fonts load (PR #3). |
+| 2.1 | Design tokens in one place: colours — Heritage Trust palette per **D-36** (background `#FAF3E7`, primary `#5B1F1A`, secondary `#F0C67D`, accent `#9A562B`, light `#F5ECDE`, text `#2E1B12`, border `#E6D9C6`, success `#37653C`, warning `#885A1B`, error `#964234`, plus AA-verified semantic surfaces/text tokens), typography (Fraunces headings, Manrope body), spacing scale, radii, shadows, borders, z-index, breakpoints (360, 390, 768, 1024, 1280) | **Complete** | `apps/mobile/theme/tokens.ts` (PR #3, merged 29 Dec 2026; heritage re-theme 30 Dec 2026 per D-36). |
+| 2.2 | Theme layer: typed token object, default text styles, safe-area helpers, responsive helpers (phones + tablets); light theme only; fonts loaded via `expo-font` | **Complete** | Fraunces/Manrope via `@expo-google-fonts/*` (D-36); `theme/textStyles.ts`; splash held until fonts load (PR #3). |
 | 2.3 | Core mobile UI kit: Screen/container, AppHeader, Button (primary/secondary/outline/ghost, loading/disabled, ≥44–48pt), IconButton, Input, PasswordInput, TextArea, Select, QuantityUnitInput, FormField/ErrorText, Card, SectionHeader, Skeleton, EmptyState, ErrorState (retry), Toast/Snackbar, BottomSheet/Modal, Divider, tab Bar | **Complete** | `apps/mobile/components/ui/*` — 41 files total (PR #4, merged 29 Dec 2026, CI `verify` green). |
 | 2.4 | Catalogue/business components: ProductCard, PriceDisplay (INR with Indian digit grouping, per-unit, GST note), CategoryTile, BrandTile, StockStatusBadge (Available/Limited/Out of Stock/Coming Soon + bulk flag), FilterChip, SearchBar, Accordion/FAQItem, GalleryGrid/ImageTile, TestimonialCard, HeroBanner, LoadMoreFooter, InquiryCard, QuotationStatusBadge, AccountActionRow, document/download actions | **Complete** | All shipped in PR #4; PriceDisplay uses shared `formatInr` (en-IN grouping) + GST note, no MRP/discount. |
 | 2.5 | Management-area kit: PageHeader, StatCard, list components (sort/filter/pagination), form controls (no discount fields), ConfirmDialog, Toast, tab/drawer navigation, empty/loading/error states | **Complete** | `PageHeader`, `StatCard`, `DataList` (+ shared ConfirmDialog/Toast/TabBar) — PR #4. |
-| 2.6 | Branding: placeholder app icon, adaptive icon, splash screen, brand imagery in the brand palette (owner-approved temporary wordmark acceptable; final logo = pending). No PWA icons. | **In progress** | Phase 1 branded placeholder assets exist; refine alongside showcase review. |
+| 2.6 | Branding: placeholder app icon, adaptive icon, splash screen, brand imagery in the brand palette (owner-approved temporary wordmark acceptable; final logo = pending). No PWA icons. | **Complete** | Heritage re-theme 30 Dec 2026 (D-36): `icon.png` navy→maroon + gold accents, adaptive foreground accents→gold with `app.json` background `#5B1F1A`, splash glyphs→ivory/gold on maroon `#5B1F1A` (matches the first screen); placeholder "MJT TRADERS" wordmark retained, final logo still owner-later. |
 | 2.7 | Accessibility baseline: contrast checks (WCAG 2.2 AA), visible focus states, accessible labels/roles, system font scaling, no fixed-height text containers, reduced-motion-friendly transitions | **Complete (device pass pending)** | `Accessibility_Checklist.md` — computed contrast table; fixes F-1…F-5 applied 29 Dec 2026 (`successText`/`errorText` tokens); F-6 on-device pass folded into owner review. |
 | 2.8 | Development-only UI Kit showcase routes (`app/_dev/ui-kit.tsx` + management area) previewing every component and state; excluded from production navigation; screenshots at 360/390/768 widths; owner visual approval | **Built — awaiting owner review** | Both routes render all 40 components across Foundations/Actions/Inputs/Feedback/Catalogue/States + management kit; hidden 5-tap entry on home MJT mark; test suite 7/7 green; evidence → `Visual_Approval.md`. |
 

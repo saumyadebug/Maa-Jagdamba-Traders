@@ -1,7 +1,7 @@
 /**
  * Default text styles built from design tokens (Plan §Phase 2 work item 2).
- * Poppins for headings, Inter for body. Never hard-code font sizes elsewhere —
- * compose from these styles or from `tokens` for one-off needs.
+ * Fraunces for headings, Manrope for body (D-36). Never hard-code font sizes
+ * elsewhere — compose from these styles or from `tokens` for one-off needs.
  */
 import { StyleSheet } from "react-native";
 

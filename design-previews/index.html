@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maa Jagdamba Traders · 5 mobile app design previews</title>
+  <meta name="description" content="Five clickable design previews for the Maa Jagdamba Traders mobile app. Dummy catalogue, prices and GST for design review only.">
+  <meta name="theme-color" content="#f3ede2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b1f1a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='%23fff4e2'%3EMJT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1ebdf; color: #271d14; font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+    a { color: inherit; }
+    img { display: block; }
+    .wrap { width: min(1180px, calc(100% - 44px)); margin: 0 auto; }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; overflow: hidden; padding: 26px 0 58px; background:
+      radial-gradient(circle at 88% 4%, rgba(223, 169, 89, .28), transparent 34%),
+      radial-gradient(circle at 4% 96%, rgba(47, 90, 65, .14), transparent 36%),
+      linear-gradient(180deg, #f6f0e5 0%, #f1ebdf 100%); border-bottom: 1px solid #dcd1bf; }
+    .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(rgba(91, 31, 26, .11) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 62%); mask-image: linear-gradient(180deg, #000, transparent 62%); }
+    .topbar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 18px; margin-bottom: 34px; border-bottom: 1px solid rgba(60, 40, 20, .14); }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .015em; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: #5b1f1a; color: #fff1dc; display: grid; place-items: center; font-family: 'Fraunces', Georgia, serif; font-size: 12px; font-weight: 700; letter-spacing: .03em; box-shadow: 0 5px 12px rgba(91, 31, 26, .22); }
+    .brand small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #86705d; }
+    .palette { display: flex; align-items: center; gap: 5px; }
+    .palette i { width: 15px; height: 15px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+    .top-status { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(60, 40, 20, .16); background: rgba(255, 252, 246, .6); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #56432f; }
+    .top-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2f7a4c; box-shadow: 0 0 0 3px rgba(47, 122, 76, .16); }
+
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); gap: 42px; align-items: start; }
+    .kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #8a3a20; margin-bottom: 12px; }
+    .kicker::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .7; }
+    .hero h1 { margin: 0 0 16px; font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-size: clamp(42px, 5.4vw, 68px); font-weight: 600; line-height: .96; letter-spacing: -.03em; color: #2a1810; }
+    .hero h1 em { font-style: italic; font-weight: 500; color: #7a2b20; }
+    .hero-lead { margin: 0 0 14px; max-width: 590px; font-size: 15.5px; line-height: 1.62; color: #4d3d30; }
+    .hero-lead strong { color: #271d14; font-weight: 750; }
+    .hero-note { margin: 0; max-width: 570px; font-size: 12px; line-height: 1.6; color: #7b6a5b; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 16px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: 10px; border: 1px solid #c9b8a2; background: rgba(255, 252, 246, .72); color: #3b2a1c; font-size: 12.5px; font-weight: 750; text-decoration: none; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+    .btn:hover { transform: translateY(-1px); background: #fffdf8; box-shadow: 0 8px 18px rgba(50, 30, 10, .1); }
+    .btn-primary { background: #5b1f1a; border-color: #5b1f1a; color: #fff3e0; box-shadow: 0 10px 22px rgba(91, 31, 26, .22); }
+    .btn-primary:hover { background: #6d2820; }
+
+    .brief-card { padding: 22px 22px 20px; border-radius: 18px; background: rgba(255, 252, 245, .78); border: 1px solid rgba(80, 55, 30, .16); box-shadow: 0 18px 40px rgba(60, 40, 20, .08); backdrop-filter: blur(4px); }
+    .brief-card h2 { margin: 0 0 11px; font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.1; color: #2a1810; }
+    .checks { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 7px; }
+    .checks li { position: relative; padding-left: 19px; font-size: 12.5px; line-height: 1.5; color: #473729; }
+    .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #dfa959; box-shadow: inset 0 0 0 2px rgba(91, 31, 26, .25); }
+    .warning { padding: 11px 12px; border-radius: 10px; border: 1px dashed #c6a66f; background: #fbf0dd; font-size: 11.5px; line-height: 1.58; color: #7a5624; }
+    .warning strong { display: block; margin-bottom: 2px; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: #8a4b1d; }
+
+    /* ---------- concepts ---------- */
+    main { padding: 50px 0 20px; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 22px; }
+    .sec-head h2 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; line-height: 1.02; letter-spacing: -.025em; color: #2a1810; }
+    .sec-head p { margin: 0; max-width: 390px; font-size: 12.5px; line-height: 1.62; color: #6c5b4c; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+
+    .concept-card { position: relative; display: grid; grid-template-columns: 218px minmax(0, 1fr); min-height: 438px; border-radius: 22px; overflow: hidden; background: var(--cbg); color: var(--cink); border: 1px solid var(--cborder); box-shadow: 0 16px 36px var(--cshadow, rgba(50, 30, 10, .1)); transition: transform .2s ease, box-shadow .2s ease; }
+    .concept-card:hover { transform: translateY(-3px); box-shadow: 0 24px 46px var(--cshadow, rgba(50, 30, 10, .14)); }
+    .card-visual { position: relative; display: flex; align-items: center; justify-content: center; padding: 24px 18px; overflow: hidden; background: var(--cvisual); }
+    .card-visual::before { content: ""; position: absolute; inset: 0; background: var(--cpattern, none); pointer-events: none; }
+    .card-no { position: absolute; top: 14px; left: 16px; z-index: 2; font-family: var(--cmono, 'IBM Plex Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--cnum, var(--cink)); opacity: .62; }
+    .card-env { position: absolute; bottom: 12px; left: 0; right: 0; z-index: 2; text-align: center; font-family: var(--cmono, 'IBM Plex Mono', monospace); font-size: 8px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--cnum, var(--cink)); opacity: .55; }
+    .phone { position: relative; z-index: 1; width: 170px; padding: 6px; border-radius: 25px; background: var(--cphone); box-shadow: 0 18px 36px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(255, 255, 255, .14); margin-top: 6px; transition: transform .25s ease; }
+    .concept-card:hover .phone { transform: translateY(-3px) rotate(-.6deg); }
+    .phone a { display: block; border-radius: 20px; overflow: hidden; }
+    .phone img { width: 100%; height: auto; }
+
+    .card-body { display: flex; flex-direction: column; padding: 22px 22px 19px; min-width: 0; }
+    .card-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-family: var(--clabel, 'Manrope', sans-serif); font-size: 9.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--caccent); }
+    .card-kicker::after { content: ""; flex: 1; height: 1px; background: var(--crule); min-width: 12px; }
+    .card-title { margin: 0 0 7px; font-family: var(--cdisplay); font-size: var(--ctitle-size, 31px); font-weight: var(--ctitle-w, 700); line-height: var(--ctitle-lh, 1); letter-spacing: var(--ctitle-ls, -.02em); text-transform: var(--ctitle-tt, none); color: var(--cink); }
+    .card-tagline { margin: 0 0 7px; font-size: 13px; line-height: 1.48; font-weight: 650; color: var(--cink); }
+    .card-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.56; color: var(--cmuted); }
+    .card-points { list-style: none; margin: 0 0 11px; padding: 0; display: grid; gap: 5px; }
+    .card-points li { position: relative; padding-left: 13px; font-size: 11px; line-height: 1.48; color: var(--cmuted); }
+    .card-points li::before { content: ""; position: absolute; left: 0; top: 5px; width: 5px; height: 5px; border-radius: var(--cbullet-radius, 50%); background: var(--caccent2, var(--caccent)); }
+    .card-points strong { color: var(--cink); font-weight: 750; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 13px; }
+    .sw { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px 3px 4px; border-radius: 999px; border: 1px solid var(--crule); font-family: var(--cmono, 'IBM Plex Mono', monospace); font-size: 8.5px; font-weight: 500; letter-spacing: .02em; color: var(--cmuted); }
+    .sw i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
+    .card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 2px; }
+    .open-btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: var(--cbtn-radius, 9px); background: var(--cbtn-bg); color: var(--cbtn-fg); font-family: var(--cbtn-font, 'Manrope', sans-serif); font-size: 11.5px; font-weight: 800; letter-spacing: var(--cbtn-ls, .02em); text-transform: var(--cbtn-tt, none); text-decoration: none; box-shadow: 0 8px 16px var(--cbtn-shadow, rgba(40, 20, 5, .16)); transition: transform .15s ease, filter .15s ease; }
+    .open-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .open-btn span { font-size: 13px; line-height: 1; }
+    .card-hint { font-size: 10px; font-weight: 600; line-height: 1.4; color: var(--cmuted); }
+
+    /* concept tokens */
+    .c-heritage { --cbg: #fcf5e9; --cink: #3a1a11; --cmuted: #77594a; --caccent: #8a2b21; --caccent2: #c08a32; --crule: rgba(91, 31, 26, .16); --cborder: #e4d3bb; --cshadow: rgba(91, 40, 15, .13); --cvisual: linear-gradient(162deg, #f0dfc6, #e4cfb1); --cpattern: radial-gradient(circle at 82% 10%, rgba(223, 169, 89, .55), transparent 44%), radial-gradient(circle at 12% 94%, rgba(91, 31, 26, .12), transparent 42%); --cnum: #6b2a1d; --cphone: #3a1b14; --cdisplay: 'Fraunces', Georgia, serif; --clabel: 'Manrope', sans-serif; --ctitle-size: 30px; --ctitle-w: 650; --ctitle-ls: -.022em; --cbtn-bg: #5b1f1a; --cbtn-fg: #fff3e0; --cbtn-shadow: 0 8px 16px rgba(91, 31, 26, .24); }
+    .c-blueprint { --cbg: #102b4b; --cink: #f2f7fd; --cmuted: #a9c0d8; --caccent: #ffc72c; --caccent2: #ffc72c; --crule: rgba(255, 255, 255, .17); --cborder: #22476f; --cshadow: rgba(8, 22, 42, .34); --cvisual: linear-gradient(160deg, #183c66, #0b213a); --cpattern: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px), radial-gradient(circle at 82% 8%, rgba(255, 199, 44, .28), transparent 40%); --cnum: #ffc72c; --cphone: #061a30; --cdisplay: 'Barlow Condensed', 'Arial Narrow', sans-serif; --clabel: 'IBM Plex Mono', monospace; --ctitle-size: 39px; --ctitle-w: 800; --ctitle-tt: uppercase; --ctitle-lh: .9; --ctitle-ls: .015em; --cbullet-radius: 1px; --cbtn-bg: #ffc72c; --cbtn-fg: #0b223b; --cbtn-font: 'Barlow Condensed', sans-serif; --cbtn-tt: uppercase; --cbtn-ls: .09em; --cbtn-radius: 3px; --cbtn-shadow: 0 8px 16px rgba(0, 0, 0, .25); }
+    .c-bazaar { --cbg: #ffffff; --cink: #173528; --cmuted: #5e7266; --caccent: #1e7d55; --caccent2: #df7a3d; --crule: rgba(23, 53, 40, .13); --cborder: #d5e8dc; --cshadow: rgba(22, 85, 55, .14); --cvisual: linear-gradient(160deg, #d8f1e1, #edf9f1); --cpattern: radial-gradient(circle at 14% 8%, rgba(226, 123, 63, .34), transparent 42%), radial-gradient(circle at 90% 92%, rgba(30, 125, 85, .22), transparent 46%); --cnum: #1e7d55; --cphone: #124a36; --cdisplay: 'Plus Jakarta Sans', sans-serif; --clabel: 'Plus Jakarta Sans', sans-serif; --ctitle-size: 27px; --ctitle-w: 800; --ctitle-ls: -.028em; --cbtn-bg: #1e7d55; --cbtn-fg: #ffffff; --cbtn-radius: 11px; --cbtn-shadow: 0 8px 16px rgba(30, 125, 85, .24); }
+    .c-contractor { --cbg: #191c20; --cink: #f7f3ea; --cmuted: #b7b8b2; --caccent: #ff7c25; --caccent2: #ffd23f; --crule: rgba(255, 255, 255, .15); --cborder: #30353b; --cshadow: rgba(0, 0, 0, .36); --cvisual: linear-gradient(160deg, #25292e, #121416); --cpattern: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .045) 0 2px, transparent 2px 15px), radial-gradient(circle at 80% 8%, rgba(255, 107, 26, .42), transparent 44%); --cnum: #ff7c25; --cphone: #060708; --cdisplay: 'Barlow Condensed', 'Arial Narrow', sans-serif; --clabel: 'Barlow Condensed', sans-serif; --ctitle-size: 41px; --ctitle-w: 900; --ctitle-tt: uppercase; --ctitle-lh: .86; --ctitle-ls: .015em; --cbullet-radius: 1px; --cbtn-bg: #ff6b1a; --cbtn-fg: #141414; --cbtn-font: 'Barlow Condensed', sans-serif; --cbtn-tt: uppercase; --cbtn-ls: .09em; --cbtn-radius: 4px; --cbtn-shadow: 0 8px 18px rgba(255, 107, 26, .22); }
+    .c-ivory { --cbg: #f9f5ed; --cink: #1f2e24; --cmuted: #687267; --caccent: #2f5a41; --caccent2: #b45f3f; --crule: rgba(31, 46, 36, .15); --cborder: #ded7c8; --cshadow: rgba(45, 55, 40, .12); --cvisual: linear-gradient(160deg, #efe8da, #e4dbc9); --cpattern: radial-gradient(circle at 84% 8%, rgba(255, 253, 247, .95), transparent 42%), radial-gradient(circle at 8% 94%, rgba(180, 95, 63, .17), transparent 42%); --cnum: #2f5a41; --cphone: #2a4233; --cdisplay: 'Cormorant Garamond', Georgia, serif; --clabel: 'Jost', sans-serif; --ctitle-size: 35px; --ctitle-w: 600; --ctitle-ls: -.012em; --cbtn-bg: #2f5a41; --cbtn-fg: #f8f3e7; --cbtn-radius: 2px; --cbtn-font: 'Jost', sans-serif; --cbtn-tt: uppercase; --cbtn-ls: .11em; --cbtn-shadow: 0 8px 16px rgba(35, 65, 45, .2); }
+
+    /* helper card */
+    .helper-card { display: block; min-height: 0; background: #fffdf8; border: 1px dashed #c7b59b; box-shadow: none; }
+    .helper-card:hover { transform: none; box-shadow: none; }
+    .helper-inner { padding: 24px 24px 22px; display: flex; flex-direction: column; height: 100%; }
+    .helper-inner .card-kicker { color: #8a3a20; font-family: 'Manrope', sans-serif; }
+    .helper-inner .card-kicker::after { background: rgba(91, 31, 26, .16); }
+    .helper-inner h3 { margin: 0 0 6px; font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.03; letter-spacing: -.02em; color: #2a1810; }
+    .helper-inner > p { margin: 0 0 14px; font-size: 12.5px; line-height: 1.6; color: #6c5b4c; }
+    .chooser { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 5px; }
+    .chooser a { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 9px; border: 1px solid #e7dccb; background: #fbf6ec; text-decoration: none; font-size: 12px; font-weight: 650; color: #3a2a1c; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+    .chooser a:hover { border-color: #b9925c; background: #fff9ef; transform: translateX(2px); }
+    .chooser b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #5b1f1a; color: #fff3e0; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; font-weight: 600; flex: 0 0 auto; }
+    .chooser li:nth-child(2) a b { background: #143459; }
+    .chooser li:nth-child(3) a b { background: #1e7d55; }
+    .chooser li:nth-child(4) a b { background: #1c1e21; color: #ffd23f; }
+    .chooser li:nth-child(5) a b { background: #2f5a41; }
+    .chooser span { flex: 1; }
+    .chooser em { font-style: normal; font-size: 10.5px; color: #8a7a6a; font-weight: 600; }
+    .mix-note { padding: 10px 12px; border-radius: 10px; background: #f7efe0; border: 1px solid #e3d3ba; margin-bottom: 10px !important; font-size: 11.5px !important; color: #5d4526 !important; }
+    .mix-note strong { color: #3a2813; }
+    .helper-foot { margin-top: auto; font-size: 10px; line-height: 1.55; color: #8b7b6b; }
+
+    /* ---------- how to review ---------- */
+    .review { margin-top: 44px; padding: 30px 30px 28px; border-radius: 22px; background: #2a1a12; color: #f4ecdf; position: relative; overflow: hidden; box-shadow: 0 22px 44px rgba(42, 26, 18, .2); }
+    .review::before { content: ""; position: absolute; right: -90px; top: -110px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(255, 240, 220, .12); pointer-events: none; }
+    .review::after { content: ""; position: absolute; right: -20px; top: -40px; width: 220px; height: 220px; border-radius: 50%; border: 1px solid rgba(255, 240, 220, .1); pointer-events: none; }
+    .review-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 34px; }
+    .review .kicker { color: #eab15f; margin-bottom: 9px; }
+    .review h2 { margin: 0 0 8px; font-family: 'Fraunces', Georgia, serif; font-size: clamp(28px, 3vw, 37px); font-weight: 600; line-height: 1.02; letter-spacing: -.022em; color: #fbf5ea; }
+    .review .lead { margin: 0 0 18px; max-width: 480px; font-size: 12.5px; line-height: 1.62; color: #cdbfae; }
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; counter-reset: step; }
+    .steps li { position: relative; padding-left: 36px; font-size: 12px; line-height: 1.58; color: #d9ccbc; counter-increment: step; }
+    .steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 7px; border: 1px solid rgba(255, 235, 205, .22); background: rgba(255, 240, 220, .07); display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; font-weight: 600; color: #eab15f; }
+    .steps strong { color: #fbf5ea; font-weight: 750; }
+    .quick-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .quick-links a { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 999px; border: 1px solid rgba(255, 236, 208, .22); background: rgba(255, 240, 220, .06); color: #f4e9d9; font-size: 10px; font-weight: 650; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
+    .quick-links a:hover { background: rgba(255, 240, 220, .14); border-color: rgba(255, 236, 208, .42); }
+    .quick-links b { font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; color: #eab15f; }
+    .reply-card { align-self: start; padding: 20px 20px 18px; border-radius: 16px; background: rgba(255, 246, 232, .07); border: 1px solid rgba(255, 236, 208, .15); }
+    .reply-card h3 { margin: 0 0 11px; font-family: 'Fraunces', Georgia, serif; font-size: 21px; font-weight: 600; letter-spacing: -.01em; color: #fbf5ea; }
+    .reply-list { list-style: none; margin: 0 0 13px; padding: 0; display: grid; gap: 9px; }
+    .reply-list li { display: flex; gap: 9px; align-items: flex-start; font-size: 11.5px; line-height: 1.55; color: #d4c6b5; }
+    .reply-list li::before { content: "→"; color: #eab15f; font-weight: 700; flex: 0 0 auto; margin-top: 1px; }
+    .reply-list strong { color: #fbf5ea; font-weight: 750; }
+    .open-decision { padding: 10px 11px; border-radius: 9px; background: rgba(234, 177, 95, .1); border: 1px dashed rgba(234, 177, 95, .4); font-size: 10.5px; line-height: 1.58; color: #e7cfad; }
+    .open-decision strong { display: block; margin-bottom: 2px; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #f0be70; }
+
+    footer { padding: 26px 0 34px; color: #7d6c5c; font-size: 10.5px; line-height: 1.65; }
+    footer .foot-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid #d9cebc; }
+    footer strong { color: #544232; font-weight: 700; }
+    footer a { color: #5b1f1a; font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1040px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .brief-card { max-width: 640px; }
+      .card-visual { padding: 20px 14px; }
+      .concept-card { grid-template-columns: 196px minmax(0, 1fr); }
+      .phone { width: 154px; }
+      .card-body { padding: 19px 19px 17px; }
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .concept-card { grid-template-columns: 206px minmax(0, 1fr); min-height: 0; }
+      .phone { width: 162px; }
+      .review-grid { grid-template-columns: 1fr; gap: 24px; }
+      .sec-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(1180px, calc(100% - 30px)); }
+      .hero { padding: 18px 0 36px; }
+      .topbar { margin-bottom: 24px; gap: 10px; }
+      .palette { display: none; }
+      .hero h1 { font-size: clamp(37px, 11vw, 48px); }
+      .hero-lead { font-size: 14px; }
+      main { padding-top: 34px; }
+      .concept-card { grid-template-columns: 1fr; }
+      .card-visual { padding: 18px 18px 30px; }
+      .phone { width: 168px; margin-top: 12px; }
+      .card-no { top: 14px; left: 16px; }
+      .card-env { bottom: 10px; }
+      .card-body { padding: 18px 18px 17px; }
+      .card-title { font-size: calc(var(--ctitle-size) * .94); }
+      .review { padding: 24px 20px 22px; border-radius: 18px; }
+      .helper-inner { padding: 20px 18px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark">MJT</span>
+        <span>Maa Jagdamba Traders<small>Mobile app · design review</small></span>
+      </div>
+      <div class="palette" aria-hidden="true">
+        <i style="background:#5b1f1a"></i><i style="background:#ffc72c"></i><i style="background:#1e7d55"></i><i style="background:#ff6b1a"></i><i style="background:#2f5a41"></i>
+      </div>
+      <span class="top-status">Phase 0 complete · look preview</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Five design directions · dummy data</span>
+        <h1>See your app<br><em>before we build it.</em></h1>
+        <p class="hero-lead">Five clickable demos. <strong>Same catalogue, same flows</strong> — five very different personalities. Open each one, tap around inside the phone, and pick the direction that feels right for Maa Jagdamba Traders.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#concepts">See the 5 concepts ↓</a>
+          <a class="btn" href="#how-to-review">How to review</a>
+        </div>
+        <p class="hero-note">Best on a laptop, where concept notes sit beside each phone. On a phone, each concept opens full-screen like an app — use the bar at the top to come back to this gallery.</p>
+      </div>
+
+      <aside class="brief-card" aria-label="What every demo includes">
+        <h2>Every demo lets you try</h2>
+        <ul class="checks">
+          <li>Home, Catalogue with search, category filters and sorting</li>
+          <li>Product detail sheets, quantity stepper and enquiry list</li>
+          <li>Quotation request flow, My Inquiries and a sample quotation</li>
+          <li>Profile pages: About, Gallery, Delivery, FAQ, Contact, Privacy, Terms</li>
+          <li>Login / Register preview and demo-only Delete account screen</li>
+          <li>WhatsApp and call links using dummy business details</li>
+        </ul>
+        <div class="warning"><strong>Dummy data only</strong> 15 example materials across 6 categories. Prices, GST, stock, quotations, phone numbers and photos are placeholders for design review. No real account, order, payment or checkout exists.</div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="concepts">
+  <div class="sec-head">
+    <div>
+      <span class="kicker">Concept 01 – 05</span>
+      <h2>Same app. Five personalities.</h2>
+    </div>
+    <p>Start with each home screen, then move through Catalogue, Enquiry and Inquiries. The features are identical in all five — you are judging look, feel and tone.</p>
+  </div>
+
+  <div class="grid">
+    <article class="concept-card c-heritage">
+      <div class="card-visual">
+        <span class="card-no">01</span>
+        <div class="phone"><a href="01-heritage-trust.html" aria-label="Open Heritage Trust live demo"><img src="assets/shots/01-heritage-trust.png" alt="Heritage Trust home screen: warm ivory, maroon hero, 3 by 2 category tiles" width="386" height="826"></a></div>
+        <span class="card-env">Warm · traditional · bilingual</span>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Warm &amp; traditional</span>
+        <h3 class="card-title">Heritage Trust</h3>
+        <p class="card-tagline">A familiar neighbourhood storefront, made modern.</p>
+        <p class="card-desc">Warm ivory, deep maroon and marigold gold. Serif headlines, a bilingual Hindi + English wordmark, a rich maroon hero and a counter-style contact panel.</p>
+        <ul class="card-points">
+          <li><strong>Choose it if:</strong> you want trust, tradition and a family-business feel.</li>
+          <li><strong>Signature:</strong> 3×2 category tiles, horizontal picks, trust strip.</li>
+        </ul>
+        <div class="swatches" aria-label="Palette">
+          <span class="sw"><i style="background:#FAF3E7"></i>#FAF3E7</span><span class="sw"><i style="background:#5B1F1A"></i>#5B1F1A</span><span class="sw"><i style="background:#DFA959"></i>#DFA959</span><span class="sw"><i style="background:#2E1B12"></i>#2E1B12</span>
+        </div>
+        <div class="card-actions">
+          <a class="open-btn" href="01-heritage-trust.html">Open live demo <span>→</span></a>
+          <span class="card-hint">Fraunces + Manrope<br>01-heritage-trust.html</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="concept-card c-blueprint">
+      <div class="card-visual">
+        <span class="card-no">02</span>
+        <div class="phone"><a href="02-site-blueprint.html" aria-label="Open Site Blueprint live demo"><img src="assets/shots/02-site-blueprint.png" alt="Site Blueprint home screen: navy grid background, amber rate board tile and numbered rates" width="386" height="826" loading="lazy"></a></div>
+        <span class="card-env">Technical · crisp · rate-led</span>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Technical &amp; rate-led</span>
+        <h3 class="card-title">Site Blueprint</h3>
+        <p class="card-tagline">A rate-sheet for the site desk.</p>
+        <p class="card-desc">Drafting-table navy, safety amber and grid lines. Condensed capitals and monospaced numbers turn the home screen into a numbered “Today’s Rate Board”.</p>
+        <ul class="card-points">
+          <li><strong>Choose it if:</strong> contractors and builders should see clear unit rates fastest.</li>
+          <li><strong>Signature:</strong> numbered rate board, category index, bulk quote banner.</li>
+        </ul>
+        <div class="swatches" aria-label="Palette">
+          <span class="sw"><i style="background:#0E2748"></i>#0E2748</span><span class="sw"><i style="background:#FFC72C"></i>#FFC72C</span><span class="sw"><i style="background:#F9FCFF"></i>#F9FCFF</span><span class="sw"><i style="background:#0B223B"></i>#0B223B</span>
+        </div>
+        <div class="card-actions">
+          <a class="open-btn" href="02-site-blueprint.html">Open live demo <span>→</span></a>
+          <span class="card-hint">Barlow Condensed + IBM Plex Mono<br>02-site-blueprint.html</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="concept-card c-bazaar">
+      <div class="card-visual">
+        <span class="card-no">03</span>
+        <div class="phone"><a href="03-fresh-bazaar.html" aria-label="Open Fresh Bazaar live demo"><img src="assets/shots/03-fresh-bazaar.png" alt="Fresh Bazaar home screen: emerald hero, rounded category circles and product grid" width="386" height="826" loading="lazy"></a></div>
+        <span class="card-env">Bright · friendly · modern</span>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Bright &amp; friendly</span>
+        <h3 class="card-title">Fresh Bazaar</h3>
+        <p class="card-tagline">Building materials, made easy to shop.</p>
+        <p class="card-desc">Crisp white with emerald and terracotta. Rounded cards, pill controls, a friendly “Namaste, Ramesh” header and product-first tiles feel energetic and approachable.</p>
+        <ul class="card-points">
+          <li><strong>Choose it if:</strong> you want homeowners and new customers to feel at ease.</li>
+          <li><strong>Signature:</strong> emerald hero, colour-tile categories, 2-column picks.</li>
+        </ul>
+        <div class="swatches" aria-label="Palette">
+          <span class="sw"><i style="background:#1E7D55"></i>#1E7D55</span><span class="sw"><i style="background:#E27B3F"></i>#E27B3F</span><span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span><span class="sw"><i style="background:#F2F7F3"></i>#F2F7F3</span>
+        </div>
+        <div class="card-actions">
+          <a class="open-btn" href="03-fresh-bazaar.html">Open live demo <span>→</span></a>
+          <span class="card-hint">Plus Jakarta Sans<br>03-fresh-bazaar.html</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="concept-card c-contractor">
+      <div class="card-visual">
+        <span class="card-no">04</span>
+        <div class="phone"><a href="04-bold-contractor.html" aria-label="Open Bold Contractor live demo"><img src="assets/shots/04-bold-contractor.png" alt="Bold Contractor home screen: charcoal dark background, safety orange rate board tile and fast movers" width="386" height="826" loading="lazy"></a></div>
+        <span class="card-env">Bold · dark · hi-vis</span>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Dark &amp; high-visibility</span>
+        <h3 class="card-title">Bold Contractor</h3>
+        <p class="card-tagline">Loud, fast and built for the site.</p>
+        <p class="card-desc">Charcoal dark mode with safety orange and hi-vis yellow. Huge condensed headlines, a scrolling rates ticker, hazard-striped bulk banner and an unmistakable orange Rate Board tile.</p>
+        <ul class="card-points">
+          <li><strong>Choose it if:</strong> the app should feel bold, practical and confident on site.</li>
+          <li><strong>Signature:</strong> scrolling rate ticker, dark sheets end to end.</li>
+        </ul>
+        <div class="swatches" aria-label="Palette">
+          <span class="sw"><i style="background:#141619"></i>#141619</span><span class="sw"><i style="background:#FF6B1A"></i>#FF6B1A</span><span class="sw"><i style="background:#FFD23F"></i>#FFD23F</span><span class="sw"><i style="background:#30353B"></i>#30353B</span>
+        </div>
+        <div class="card-actions">
+          <a class="open-btn" href="04-bold-contractor.html">Open live demo <span>→</span></a>
+          <span class="card-hint">Barlow Condensed + Barlow<br>04-bold-contractor.html</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="concept-card c-ivory">
+      <div class="card-visual">
+        <span class="card-no">05</span>
+        <div class="phone"><a href="05-quiet-ivory.html" aria-label="Open Quiet Ivory live demo"><img src="assets/shots/05-quiet-ivory.png" alt="Quiet Ivory home screen: warm paper, centred bilingual wordmark, serif hero and numbered category list" width="386" height="826" loading="lazy"></a></div>
+        <span class="card-env">Editorial · calm · premium</span>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Calm &amp; premium</span>
+        <h3 class="card-title">Quiet Ivory</h3>
+        <p class="card-tagline">An editorial take on a building-materials store.</p>
+        <p class="card-desc">Warm paper, forest green and terracotta. A centred bilingual wordmark, Cormorant Garamond headlines, generous whitespace and a numbered list instead of tiles.</p>
+        <ul class="card-points">
+          <li><strong>Choose it if:</strong> you want a refined, premium, less “app-like” feel.</li>
+          <li><strong>Signature:</strong> arch linework, serif pricing, forest-green quote panel.</li>
+        </ul>
+        <div class="swatches" aria-label="Palette">
+          <span class="sw"><i style="background:#F6F2E9"></i>#F6F2E9</span><span class="sw"><i style="background:#2F5A41"></i>#2F5A41</span><span class="sw"><i style="background:#B45F3F"></i>#B45F3F</span><span class="sw"><i style="background:#E8E3D9"></i>#E8E3D9</span>
+        </div>
+        <div class="card-actions">
+          <a class="open-btn" href="05-quiet-ivory.html">Open live demo <span>→</span></a>
+          <span class="card-hint">Cormorant Garamond + Jost<br>05-quiet-ivory.html</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="concept-card helper-card">
+      <div class="helper-inner">
+        <span class="card-kicker">Can’t decide?</span>
+        <h3>Pick by gut feeling.</h3>
+        <p>All five demos share the same 15 dummy products and the same flows, so your pick is purely about look and tone.</p>
+        <ul class="chooser">
+          <li><a href="01-heritage-trust.html"><b>01</b><span>Traditional &amp; trustworthy</span><em>Heritage Trust</em></a></li>
+          <li><a href="02-site-blueprint.html"><b>02</b><span>Technical rate sheet</span><em>Site Blueprint</em></a></li>
+          <li><a href="03-fresh-bazaar.html"><b>03</b><span>Bright &amp; friendly</span><em>Fresh Bazaar</em></a></li>
+          <li><a href="04-bold-contractor.html"><b>04</b><span>Dark &amp; bold</span><em>Bold Contractor</em></a></li>
+          <li><a href="05-quiet-ivory.html"><b>05</b><span>Calm &amp; premium</span><em>Quiet Ivory</em></a></li>
+        </ul>
+        <p class="mix-note"><strong>Mixing is fine too.</strong> For example: “Heritage Trust’s colours, but Fresh Bazaar’s rounded cards.” Tell us what to keep from each.</p>
+        <div class="helper-foot">Every concept is a standalone static preview — not production app code.</div>
+      </div>
+    </article>
+  </div>
+
+  <section class="review" id="how-to-review">
+    <div class="review-grid">
+      <div>
+        <span class="kicker">How to review</span>
+        <h2>Try the phone, then tell us what feels right.</h2>
+        <p class="lead">You do not need to test every button in every concept. Spend two minutes in each, then trust your first reaction.</p>
+        <ol class="steps">
+          <li><strong>Open a concept and look at the home screen.</strong> Check the colours, type, spacing and overall mood.<div class="quick-links"><a href="01-heritage-trust.html"><b>01</b> Heritage Trust</a><a href="02-site-blueprint.html"><b>02</b> Site Blueprint</a><a href="03-fresh-bazaar.html"><b>03</b> Fresh Bazaar</a><a href="04-bold-contractor.html"><b>04</b> Bold Contractor</a><a href="05-quiet-ivory.html"><b>05</b> Quiet Ivory</a></div></li>
+          <li><strong>Tap through one flow.</strong> Search in Catalogue, add a material, open <strong>Enquiry</strong>, enter any dummy delivery area and send it. Then open <strong>Inquiries → View details</strong> to see a sample quotation.</li>
+          <li><strong>Peek at Profile and the login preview.</strong> Check About, Gallery, Delivery, FAQ, Contact and Privacy / Terms sheets, plus the login / register and delete-confirmation screens.</li>
+          <li><strong>Note your pick — and any tweaks.</strong> One favourite direction, or a mix of elements you liked from different concepts.</li>
+        </ol>
+      </div>
+
+      <aside class="reply-card" aria-label="What to send back">
+        <h3>What to send back</h3>
+        <ul class="reply-list">
+          <li><span><strong>Your favourite look:</strong> 01, 02, 03, 04 or 05 — or “01 with 03’s colours”.</span></li>
+          <li><span><strong>Anything to change:</strong> colours, fonts, wording, layout or a detail that felt confusing.</span></li>
+          <li><span><strong>Your go-ahead for Phase 1</strong> once the look is approved — project setup only; no app code has started yet.</span></li>
+        </ul>
+        <div class="open-decision"><strong>Still open from Phase 0 · payment methods</strong>Should the app only list accepted payment options at the counter, or do you want online payment collection? The current MVP scope has no payment gateway or checkout.</div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot-row">
+    <div><strong>Maa Jagdamba Traders · Mobile app design previews.</strong><br>Phase 0 complete · Phase 1 not started · all new files remain uncommitted until your go-ahead.</div>
+    <div>Static HTML/CSS/JS demos with dummy data only — no real products, rates, GST, stock, accounts or payments.<br>Concept pages are for design selection; the chosen direction still needs your review and refinement.</div>
+  </div>
+</footer>
+</body>
+</html>
