@@ -15,7 +15,12 @@ function CustomerGate({ children }: { children: ReactNode }) {
   const segments = useSegments();
   const router = useRouter();
 
-  const onAuthRoute = segments[1] === "login" || segments[1] === "register";
+  // Membership check instead of segments[i]: CI typechecks without the
+  // generated route types (length-1 tuple) while local typed routes are a
+  // tuple union — a plain string[] view compiles under both.
+  const onAuthRoute = (segments as readonly string[]).some(
+    (segment) => segment === "login" || segment === "register",
+  );
 
   useEffect(() => {
     if (!ready) return;
