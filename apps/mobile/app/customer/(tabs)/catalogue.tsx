@@ -206,7 +206,7 @@ export default function CatalogueScreen() {
                   status={product.availability}
                   bulkAvailable={product.bulkAvailable}
                   brand={brands.find((brand) => brand.id === product.brandId)?.name}
-                  // Detail screen arrives in subphase 3.5 — not pressable yet.
+                  onPress={() => router.push(`/customer/product/${product.id}`)}
                 />
               </View>
             ))}
