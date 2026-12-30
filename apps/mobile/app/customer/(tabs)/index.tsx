@@ -1,0 +1,379 @@
+import { useRouter } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
+import { Linking, ScrollView, StyleSheet, Text, View } from "react-native";
+
+import {
+  AccountActionRow,
+  Badge,
+  Button,
+  Card,
+  CategoryTile,
+  BrandTile,
+  EmptyState,
+  ErrorState,
+  HeroBanner,
+  PageHeader,
+  ProductCard,
+  Screen,
+  SearchBar,
+  SectionHeader,
+  Skeleton,
+  StockStatusBadge,
+  type AccountAction,
+} from "@/components/ui";
+import { defaultWhatsAppUrl, dialUrl, whatsappUrl } from "@/lib/contact";
+import type { Brand, Category, Product } from "@/lib/catalogue";
+import { useSession } from "@/lib/session";
+import { mockGetBrands, mockGetCategories, mockGetProducts } from "@/services/mock/api";
+import { BUSINESS_CONTACT, type AvailabilityStatus } from "@mjt/shared";
+import { colors, fontFamilies, fontSizes, lineHeights, radii, spacing } from "@/theme/tokens";
+
+const HIGHLIGHT_ORDER: AvailabilityStatus[] = [
+  "AVAILABLE",
+  "LIMITED_STOCK",
+  "OUT_OF_STOCK",
+  "COMING_SOON",
+];
+
+const HIGHLIGHT_NOTES: Record<AvailabilityStatus, string> = {
+  AVAILABLE: "Ready to supply in usual quantities",
+  LIMITED_STOCK: "Moving fast — call to confirm",
+  OUT_OF_STOCK: "Restocking soon",
+  COMING_SOON: "New item on the way",
+};
+
+const DEMO_GREETING = "Namaste";
+
+/**
+ * Customer home (MVP_Scope #1): business intro, search entry, quick actions,
+ * categories, featured products, brands, availability highlights, photo
+ * placeholder, contact + hours. All data comes from the mock services (D-22);
+ * prices are only rendered inside the logged-in customer area (D-03).
+ */
+export default function CustomerHomeScreen() {
+  const router = useRouter();
+  const { session } = useSession();
+
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [brands, setBrands] = useState<Brand[]>([]);
+  const [featured, setFeatured] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+
+  const fetchHome = useCallback(
+    () => Promise.all([mockGetCategories(), mockGetBrands(), mockGetProducts({ featured: true })]),
+    [],
+  );
+
+  // Initial load: setState lives inside promise callbacks (the same shape as
+  // the session store), which react-hooks/set-state-in-effect accepts — a
+  // direct setState() call in the effect body or its callees is not allowed.
+  useEffect(() => {
+    let cancelled = false;
+    fetchHome()
+      .then(([categoryList, brandList, featuredList]) => {
+        if (cancelled) return;
+        setCategories(categoryList);
+        setBrands(brandList);
+        setFeatured(featuredList);
+        setError(null);
+      })
+      .catch((loadError: unknown) => {
+        if (cancelled) return;
+        setError(loadError instanceof Error ? loadError.message : "Could not load the home page.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchHome]);
+
+  // Retries run from event handlers, where a direct setState() is fine.
+  const handleRetry = useCallback(() => {
+    setLoading(true);
+    fetchHome()
+      .then(([categoryList, brandList, featuredList]) => {
+        setCategories(categoryList);
+        setBrands(brandList);
+        setFeatured(featuredList);
+        setError(null);
+      })
+      .catch((loadError: unknown) => {
+        setError(loadError instanceof Error ? loadError.message : "Could not load the home page.");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [fetchHome]);
+
+  function submitSearch() {
+    router.push({
+      pathname: "/customer/catalogue",
+      params: query.trim() ? { query: query.trim() } : {},
+    });
+  }
+
+  function handleContactPress(kind: AccountAction["kind"], value: string) {
+    const url =
+      kind === "call" ? dialUrl(value) : kind === "whatsapp" ? whatsappUrl(value) : undefined;
+    if (url) Linking.openURL(url).catch(() => undefined);
+  }
+
+  const contactActions: AccountAction[] = [
+    {
+      key: "call-1",
+      label: "Call the shop",
+      value: BUSINESS_CONTACT.phones[0] as string,
+      kind: "call",
+    },
+    {
+      key: "call-2",
+      label: "Alternate number",
+      value: BUSINESS_CONTACT.phones[1] as string,
+      kind: "call",
+    },
+    {
+      key: "wa",
+      label: "WhatsApp us",
+      value: BUSINESS_CONTACT.primaryWhatsApp,
+      kind: "whatsapp",
+    },
+  ];
+
+  return (
+    <Screen contentContainerStyle={styles.content}>
+      <PageHeader
+        title="Maa Jagdamba Traders"
+        subtitle={`${DEMO_GREETING}, ${session?.name ?? "friend"} — what does your site need today?`}
+      />
+
+      <Badge label="Demo build — dummy data" tone="info" style={styles.demoBadge} />
+
+      <HeroBanner
+        eyebrow="Cement · TMT · Waterproofing · More"
+        title="Material for every stage of your build"
+        subtitle="Browse the catalogue with clear prices, check availability and request a quotation — all from your phone."
+        actionLabel="Explore products"
+        onAction={() => router.push("/customer/catalogue")}
+      />
+
+      <SearchBar
+        value={query}
+        onChangeText={setQuery}
+        onSubmit={submitSearch}
+        placeholder="Search cement, TMT bar, sand…"
+      />
+
+      <View style={styles.quickRow}>
+        <Button
+          label="Explore products"
+          onPress={() => router.push("/customer/catalogue")}
+          style={styles.quickButton}
+          accessibilityHint="Opens the product catalogue"
+        />
+        <Button
+          label="Request quote"
+          variant="secondary"
+          onPress={() => router.push("/customer/inquiries")}
+          style={styles.quickButton}
+          accessibilityHint="Opens My Inquiries where you can request a quotation"
+        />
+        <Button
+          label="WhatsApp"
+          variant="outline"
+          onPress={() => Linking.openURL(defaultWhatsAppUrl()).catch(() => undefined)}
+          style={styles.quickButton}
+          accessibilityHint="Opens WhatsApp chat with the shop"
+        />
+      </View>
+
+      <SectionHeader
+        title="Shop by category"
+        actionLabel="See all"
+        onAction={() => router.push("/customer/catalogue")}
+      />
+      {loading ? (
+        <Skeleton height={40} style={styles.rowSkeleton} />
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.tileRow}
+        >
+          {categories.map((category) => (
+            <View key={category.slug} style={styles.categoryTile}>
+              <CategoryTile
+                label={category.name}
+                onPress={() =>
+                  router.push({
+                    pathname: "/customer/catalogue",
+                    params: { category: category.slug },
+                  })
+                }
+              />
+            </View>
+          ))}
+        </ScrollView>
+      )}
+
+      <SectionHeader
+        title="Featured products"
+        actionLabel="See all"
+        onAction={() => router.push("/customer/catalogue")}
+      />
+      {error ? (
+        <ErrorState message={error} onRetry={handleRetry} />
+      ) : loading ? (
+        <View style={styles.tileRow}>
+          <Skeleton height={150} width={220} style={styles.rowSkeleton} />
+          <Skeleton height={150} width={220} style={styles.rowSkeleton} />
+        </View>
+      ) : featured.length === 0 ? (
+        <EmptyState
+          title="Nothing featured right now"
+          message="Check the full catalogue instead."
+        />
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.tileRow}
+        >
+          {featured.map((product) => (
+            <View key={product.id} style={styles.productTile}>
+              <ProductCard
+                name={product.name}
+                price={product.price}
+                unitLabel={product.unit}
+                status={product.availability}
+                bulkAvailable={product.bulkAvailable}
+                brand={brands.find((brand) => brand.id === product.brandId)?.name}
+                // Detail screen arrives in subphase 3.5 — not pressable yet.
+              />
+            </View>
+          ))}
+        </ScrollView>
+      )}
+
+      <SectionHeader
+        title="Brands we stock"
+        actionLabel="See all"
+        onAction={() => router.push("/customer/catalogue")}
+      />
+      {loading ? (
+        <Skeleton height={72} style={styles.rowSkeleton} />
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.tileRow}
+        >
+          {brands.map((brand) => (
+            <View key={brand.id} style={styles.brandTile}>
+              <BrandTile
+                name={brand.name}
+                onPress={() =>
+                  router.push({ pathname: "/customer/catalogue", params: { brand: brand.id } })
+                }
+              />
+            </View>
+          ))}
+        </ScrollView>
+      )}
+
+      <Card tinted style={styles.availabilityCard}>
+        <Text style={styles.cardTitle}>What availability means</Text>
+        <Text style={styles.cardNote}>
+          Stock moves through the yard all day — the status shown is indicative. Call us for exact
+          quantities before you travel.
+        </Text>
+        <View style={styles.badgeList}>
+          {HIGHLIGHT_ORDER.map((status) => (
+            <View key={status} style={styles.badgeRow}>
+              <StockStatusBadge status={status} />
+              <Text style={styles.badgeNote}>{HIGHLIGHT_NOTES[status]}</Text>
+            </View>
+          ))}
+        </View>
+        <Text style={styles.cardNote}>
+          Bulk supply (Bulk Available) means large orders can be arranged — it is not a promise of
+          quantity on the spot.
+        </Text>
+      </Card>
+
+      <Card style={styles.photoCard}>
+        <Text style={styles.cardTitle}>Our shop and sites</Text>
+        <Text style={styles.cardNote}>
+          Photos of the yard, loading and site deliveries are coming in a later update — this demo
+          build uses placeholder content.
+        </Text>
+      </Card>
+
+      <Card style={styles.contactCard}>
+        <Text style={styles.cardTitle}>Contact & hours</Text>
+        <AccountActionRow actions={contactActions} onPress={handleContactPress} />
+        <Text style={styles.hours}>Open: {BUSINESS_CONTACT.hours}</Text>
+        <Text style={styles.cardNote}>
+          WhatsApp replies follow the same hours. Delivery charges are confirmed for your location
+          on request.
+        </Text>
+      </Card>
+
+      <Text style={styles.footerNote}>
+        Demo build · dummy data — prices, stock and inquiries shown here are illustrative.
+      </Text>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { gap: spacing.lg, paddingBottom: spacing.xl },
+  demoBadge: { alignSelf: "flex-start" },
+  quickRow: { flexDirection: "row", gap: spacing.sm },
+  quickButton: { flex: 1 },
+  tileRow: { gap: spacing.md, paddingRight: spacing.lg },
+  rowSkeleton: { borderRadius: radii.md },
+  categoryTile: { width: 120 },
+  productTile: { width: 230 },
+  brandTile: { width: 140 },
+  availabilityCard: { gap: spacing.md },
+  photoCard: { gap: spacing.sm },
+  contactCard: { gap: spacing.md },
+  cardTitle: {
+    fontFamily: fontFamilies.headingSemiBold,
+    fontSize: fontSizes.lg,
+    lineHeight: lineHeights.lg,
+    color: colors.text,
+  },
+  cardNote: {
+    fontFamily: fontFamilies.bodyRegular,
+    fontSize: fontSizes.sm,
+    lineHeight: lineHeights.sm,
+    color: colors.textMuted,
+  },
+  badgeList: { gap: spacing.sm },
+  badgeRow: { flexDirection: "row", alignItems: "center", gap: spacing.md },
+  badgeNote: {
+    flex: 1,
+    fontFamily: fontFamilies.bodyRegular,
+    fontSize: fontSizes.sm,
+    lineHeight: lineHeights.sm,
+    color: colors.text,
+  },
+  hours: {
+    fontFamily: fontFamilies.bodySemiBold,
+    fontSize: fontSizes.sm,
+    lineHeight: lineHeights.sm,
+    color: colors.accent,
+  },
+  footerNote: {
+    fontFamily: fontFamilies.bodyRegular,
+    fontSize: fontSizes.xs,
+    lineHeight: lineHeights.xs,
+    color: colors.textMuted,
+    textAlign: "center",
+  },
+});

@@ -59,7 +59,7 @@ export default function CustomerLayout() {
             contentStyle: { backgroundColor: colors.background },
           }}
         >
-          <Stack.Screen name="index" />
+          <Stack.Screen name="(tabs)" />
           <Stack.Screen name="login" options={{ animation: "fade" }} />
           <Stack.Screen name="register" options={{ animation: "fade" }} />
         </Stack>
