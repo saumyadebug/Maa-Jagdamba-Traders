@@ -274,3 +274,66 @@ export async function mockSubmitInquiry(input: SubmitInquiryInput): Promise<Inqu
   submittedInquiries.unshift(inquiry);
   return inquiry;
 }
+
+/* -------------------------------------------------------- visit requests */
+
+export type VisitRequest = {
+  id: string;
+  reference: string;
+  createdAt: string;
+  name: string;
+  phone: string;
+  location: string;
+  /** Preferred slot label chosen from the visit form's time options. */
+  preferredTime: string;
+  notes?: string;
+};
+
+export type SubmitVisitInput = {
+  name: string;
+  phone: string;
+  location: string;
+  preferredTime: string;
+  notes?: string;
+};
+
+let visitCounter = 1001;
+
+/** Visit requests submitted this session (in-memory, D-22 — no network). */
+const submittedVisits: VisitRequest[] = [];
+
+export async function mockGetVisitRequests(): Promise<VisitRequest[]> {
+  await delay();
+  return [...submittedVisits];
+}
+
+export async function mockSubmitVisitRequest(input: SubmitVisitInput): Promise<VisitRequest> {
+  await delay();
+  const name = input.name.trim();
+  const phone = input.phone.trim();
+  const location = input.location.trim();
+  if (name.length < 2) throw new MockError("Please enter your full name.");
+  if (!PHONE_PATTERN.test(phone)) {
+    throw new MockError("Enter a valid 10-digit Indian mobile number.");
+  }
+  if (location.length < 5) {
+    throw new MockError("Tell us where the site visit is needed.");
+  }
+  if (!input.preferredTime.trim()) {
+    throw new MockError("Pick a preferred time for the visit.");
+  }
+
+  const visit: VisitRequest = {
+    id: `vis-${visitCounter}`,
+    reference: `VIS-2026-${visitCounter}`,
+    createdAt: new Date().toISOString(),
+    name,
+    phone,
+    location,
+    preferredTime: input.preferredTime.trim(),
+    notes: input.notes?.trim() || undefined,
+  };
+  visitCounter += 1;
+  submittedVisits.unshift(visit);
+  return visit;
+}

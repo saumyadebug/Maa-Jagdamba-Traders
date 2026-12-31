@@ -217,6 +217,13 @@ export default function CustomerHomeScreen() {
         />
       </View>
 
+      <Button
+        label="Book an on-site visit"
+        variant="secondary"
+        onPress={() => router.push("/customer/visit-request")}
+        accessibilityHint="Opens the form to ask our team to visit your site"
+      />
+
       <SectionHeader
         title="Shop by category"
         actionLabel="See all"

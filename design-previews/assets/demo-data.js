@@ -9,7 +9,7 @@
     primaryPhone: '9798246752',
     whatsapp: '919798246752',
     whatsappDisplay: '9798246752',
-    hours: '6:00 am – 8:00 pm · Open all 7 days',
+    hours: '6:00 am – 9:00 pm · Open all 7 days',
     addressNote: 'Store address and Google Maps pin will be added by the owner.'
   };
 

@@ -14,9 +14,11 @@ import {
   mockGetInquiry,
   mockGetProduct,
   mockGetProducts,
+  mockGetVisitRequests,
   mockLogin,
   mockRegister,
   mockSubmitInquiry,
+  mockSubmitVisitRequest,
   mockUpdateProfile,
   setMockLatency,
 } from "../api";
@@ -257,5 +259,57 @@ describe("mock inquiries", () => {
         deliveryLocation: "x",
       }),
     ).rejects.toThrow(/delivered/);
+  });
+});
+
+describe("mock visit requests", () => {
+  it("submits a valid visit with a VIS reference", async () => {
+    const visit = await mockSubmitVisitRequest({
+      name: "Ramesh Kumar",
+      phone: "9876543210",
+      location: "Site: 24, Shanti Nagar Indore",
+      preferredTime: "Morning — 6:00 am to 12:00 pm",
+      notes: "Third floor, no lift",
+    });
+    expect(visit.reference).toMatch(/^VIS-\d{4}-\d{4}$/);
+    expect(visit.notes).toBe("Third floor, no lift");
+
+    const list = await mockGetVisitRequests();
+    expect(list[0]?.id).toBe(visit.id);
+  });
+
+  it("rejects short names, bad phones, short locations and missing times", async () => {
+    await expect(
+      mockSubmitVisitRequest({
+        name: "X",
+        phone: "9876543210",
+        location: "Indore site",
+        preferredTime: "Morning",
+      }),
+    ).rejects.toThrow(/full name/);
+    await expect(
+      mockSubmitVisitRequest({
+        name: "Valid Name",
+        phone: "12345",
+        location: "Indore site",
+        preferredTime: "Morning",
+      }),
+    ).rejects.toThrow(/10-digit/);
+    await expect(
+      mockSubmitVisitRequest({
+        name: "Valid Name",
+        phone: "9876543210",
+        location: "x",
+        preferredTime: "Morning",
+      }),
+    ).rejects.toThrow(/site visit/);
+    await expect(
+      mockSubmitVisitRequest({
+        name: "Valid Name",
+        phone: "9876543210",
+        location: "Indore site",
+        preferredTime: "",
+      }),
+    ).rejects.toThrow(/preferred time/);
   });
 });

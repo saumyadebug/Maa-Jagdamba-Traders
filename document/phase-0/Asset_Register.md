@@ -16,7 +16,7 @@
 | Staff names, role assignments and permissions | DUMMY APPROVED / REAL PENDING | Keep dummy staff names and roles for now; Owner updates real details and any permission changes later. Permission rules recorded in D-17/D-18/D-32. | Owner | Dummy for build/demo; Owner updates later |
 | Email address | OPEN | Blank in info sheet. Needed for contact page, inquiry/quotation emails, password reset, privacy/grievance contact and store support/privacy URLs. Placeholder/test sender allowed for demo; owner will add details later. | Owner | Before Phase 6 email / Phase 8 stores |
 | Business address and map pin | PENDING | “Later I will add the Google map location.” Required for contact page and store listing before launch. | Owner | Before Phase 6 sign-off / Phase 8 |
-| Business hours | CONFIRMED | 6:00 am–8:00 pm, open all 7 days. | Owner | Done |
+| Business hours | CONFIRMED | 6:00 am–9:00 pm, open all 7 days (revised from 8:00 pm, D-37). | Owner | Done |
 | Logo and brand assets | PLACEHOLDER APPROVED | Temporary wordmark/placeholder approved for demo; real logo files required before launch. | Owner / developer | Demo (placeholder); Phase 6 (final) |
 | Product catalogue (names, descriptions, brands, specs, prices, GST, stock) | DUMMY APPROVED / REAL PENDING | Dummy product data and stock approved for demo; owner supplies real catalogue, selling prices and GST rates later. | Developer (dummy); Owner (real) | Demo (dummy); Phase 6 (real) |
 | Product photographs | DUMMY APPROVED / REAL PENDING | Dummy images approved for demo; owner supplies real product photos later. | Developer (placeholder); Owner (real) | Demo (placeholder); Phase 6 (real) |

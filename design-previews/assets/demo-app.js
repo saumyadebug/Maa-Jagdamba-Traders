@@ -624,7 +624,7 @@
       title: 'A local name in building materials',
       html: '<p class="lead">Maa Jagdamba Traders supplies cement, steel, bricks, sand and finishing materials to homeowners, contractors and builders.</p>' +
         '<p>This is placeholder content for the design preview. The owner\'s approved business story, shop photos and service details will replace it before launch.</p>' +
-        '<div class="content-facts"><div><span>Open all week</span><strong>6:00 am – 8:00 pm</strong><small>Monday to Sunday</small></div><div><span>Call or WhatsApp</span><strong>9798246752</strong><small>Also 9905401595</small></div></div>' +
+        '<div class="content-facts"><div><span>Open all week</span><strong>6:00 am – 9:00 pm</strong><small>Monday to Sunday</small></div><div><span>Call or WhatsApp</span><strong>9798246752</strong><small>Also 9905401595</small></div></div>' +
         '<p class="draft-note">Placeholder content — owner approval needed before launch.</p>'
     },
     gallery: {
