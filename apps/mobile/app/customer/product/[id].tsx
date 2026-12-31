@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Image, Linking, StyleSheet, Text, View } from "react-native";
 import { useCallback, useEffect, useState } from "react";
 
 import {
@@ -16,6 +16,7 @@ import {
 import { whatsappUrl } from "@/lib/contact";
 import { formatDate } from "@/lib/dates";
 import type { Product } from "@/lib/catalogue";
+import { CATEGORY_IMAGE_URI } from "@/lib/images";
 import { mockGetBrands, mockGetProduct } from "@/services/mock/api";
 import { BUSINESS_CONTACT } from "@mjt/shared";
 import { colors, fontFamilies, fontSizes, lineHeights, radii, spacing } from "@/theme/tokens";
@@ -90,10 +91,15 @@ export default function ProductDetailScreen() {
       ) : (
         <View style={styles.stack}>
           <View style={[styles.gallery, { backgroundColor: product.tileColor }]}>
+            <Image
+              source={{ uri: CATEGORY_IMAGE_URI[product.categorySlug] }}
+              resizeMode="cover"
+              style={styles.galleryImage}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            />
             <View style={styles.galleryPill}>
-              <Text style={styles.galleryPillText}>
-                Demo photo placeholder — real photos coming soon
-              </Text>
+              <Text style={styles.galleryPillText}>Demo photo — real shop photos coming soon</Text>
             </View>
           </View>
 
@@ -196,7 +202,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     overflow: "hidden",
   },
+  galleryImage: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
   galleryPill: {
+    position: "absolute",
+    bottom: spacing.sm,
     backgroundColor: colors.surface,
     borderRadius: radii.full,
     paddingHorizontal: spacing.lg,

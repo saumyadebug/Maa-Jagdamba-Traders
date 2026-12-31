@@ -9,17 +9,16 @@ import {
   Card,
   EmptyState,
   FaqItem,
+  GalleryGrid,
   PageHeader,
   Screen,
   type AccountAction,
 } from "@/components/ui";
 import { dialUrl, whatsappUrl } from "@/lib/contact";
 import { CONTENT_PAGES, isContentSlug, type ContentBlock } from "@/lib/content";
-import { colors, fontFamilies, fontSizes, lineHeights, radii, spacing } from "@/theme/tokens";
+import { GALLERY_IMAGES } from "@/lib/images";
+import { colors, fontFamilies, fontSizes, lineHeights, spacing } from "@/theme/tokens";
 import { BUSINESS_CONTACT } from "@mjt/shared";
-
-/** Placeholder photo tiles until real shop/site photos land (Phase 6). */
-const GALLERY_TILES = ["Yard", "Stock", "Loading", "Site delivery", "Team", "Trucks"] as const;
 
 const CONTACT_ACTIONS: AccountAction[] = [
   {
@@ -83,15 +82,7 @@ function Block({ block }: { block: ContentBlock }) {
       );
 
     case "gallery":
-      return (
-        <View style={styles.galleryGrid}>
-          {GALLERY_TILES.map((tile) => (
-            <View key={tile} style={styles.galleryTile}>
-              <Text style={styles.galleryTileText}>{tile} — photo coming soon</Text>
-            </View>
-          ))}
-        </View>
-      );
+      return <GalleryGrid images={GALLERY_IMAGES} columns={2} />;
   }
 }
 
@@ -175,29 +166,6 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.sm,
     color: colors.accent,
-  },
-  galleryGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: spacing.md,
-  },
-  galleryTile: {
-    width: "47%",
-    aspectRatio: 1,
-    borderRadius: radii.lg,
-    backgroundColor: colors.light,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: spacing.md,
-  },
-  galleryTileText: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: fontSizes.xs,
-    lineHeight: lineHeights.xs,
-    color: colors.textMuted,
-    textAlign: "center",
   },
   contactButton: { alignSelf: "flex-start" },
 });

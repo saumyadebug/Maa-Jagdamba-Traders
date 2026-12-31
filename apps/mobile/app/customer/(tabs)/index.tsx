@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import {
   AccountActionRow,
@@ -24,6 +24,7 @@ import {
 import { defaultWhatsAppUrl, dialUrl, whatsappUrl } from "@/lib/contact";
 import { CONTENT_NAV } from "@/lib/content";
 import { brandsForCategory, type Brand, type Category, type Product } from "@/lib/catalogue";
+import { CATEGORY_IMAGE_URI, SHOP_IMAGE_URI } from "@/lib/images";
 import { useSession } from "@/lib/session";
 import { mockGetBrands, mockGetCategories, mockGetProducts } from "@/services/mock/api";
 import { BUSINESS_CONTACT, type AvailabilityStatus } from "@mjt/shared";
@@ -280,6 +281,7 @@ export default function CustomerHomeScreen() {
             <View key={product.id} style={styles.productTile}>
               <ProductCard
                 name={product.name}
+                imageUri={CATEGORY_IMAGE_URI[product.categorySlug]}
                 price={product.price}
                 unitLabel={product.unit}
                 status={product.availability}
@@ -374,9 +376,17 @@ export default function CustomerHomeScreen() {
 
       <Card style={styles.photoCard}>
         <Text style={styles.cardTitle}>Our shop and sites</Text>
+        <View style={styles.photoFrame}>
+          <Image
+            source={{ uri: SHOP_IMAGE_URI }}
+            resizeMode="cover"
+            style={styles.photoImage}
+            accessibilityLabel="Placeholder photo of the shop and yard"
+          />
+        </View>
         <Text style={styles.cardNote}>
-          Photos of the yard, loading and site deliveries are coming in a later update — this demo
-          build uses placeholder content.
+          Placeholder image for the demo — real photos of the yard, loading and site deliveries will
+          replace it in the final build.
         </Text>
       </Card>
 
@@ -478,6 +488,13 @@ const styles = StyleSheet.create({
   },
   availabilityCard: { gap: spacing.md },
   photoCard: { gap: spacing.sm },
+  photoFrame: {
+    height: 160,
+    borderRadius: radii.lg,
+    overflow: "hidden",
+    backgroundColor: colors.surface,
+  },
+  photoImage: { width: "100%", height: "100%" },
   infoCard: { gap: spacing.xs, paddingVertical: spacing.sm },
   infoRow: {
     minHeight: touchTargets.min,

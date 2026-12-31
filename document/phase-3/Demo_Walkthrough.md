@@ -61,7 +61,7 @@ in until you sign out.
 ### Flow 3 — Product details (1.5 min)
 
 1. Open any product (e.g. a cement bag).
-2. *Show:* photo placeholder, full name, brand, **price with GST wording**,
+2. *Show:* demo photo, full name, brand, **price with GST wording**,
    stock badge with **last-updated date**, specification list.
 3. Tap **Request quote for this item** → the form opens **with the product
    already added**; go back.
@@ -109,7 +109,7 @@ in until you sign out.
 ### Flow 8 — Content pages (2 min)
 
 1. Home → **Information** section → open each page:
-   - **About us** · **Gallery** (photo placeholder tiles) · **Delivery
+   - **About us** · **Gallery** (demo photos, marked as placeholders) · **Delivery
      information** (general wording only — charges confirmed per order) ·
      **FAQ** (accordion, includes "no in-app payment yet") · **Contact us**
      (both numbers + WhatsApp + hours) · **Privacy policy** · **Terms of use**.
