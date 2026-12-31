@@ -13,6 +13,7 @@ import {
 } from "@/components/ui";
 import type { Brand, Category, Product } from "@/lib/catalogue";
 import { brandsForCategory, filterCatalogue, materialTypesForCategory } from "@/lib/catalogue";
+import { CATEGORY_IMAGE_URI } from "@/lib/images";
 import { mockGetBrands, mockGetCategories, mockGetProducts } from "@/services/mock/api";
 import { colors, fontFamilies, fontSizes, lineHeights, spacing } from "@/theme/tokens";
 
@@ -275,6 +276,7 @@ export default function CatalogueScreen() {
               <View key={product.id} style={styles.gridCell}>
                 <ProductCard
                   name={product.name}
+                  imageUri={CATEGORY_IMAGE_URI[product.categorySlug]}
                   price={product.price}
                   unitLabel={product.unit}
                   status={product.availability}
