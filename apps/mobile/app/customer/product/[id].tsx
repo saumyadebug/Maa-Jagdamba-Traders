@@ -102,7 +102,7 @@ export default function ProductDetailScreen() {
               {product.name}
             </Text>
             <Text style={styles.meta}>
-              {[brandName, product.categorySlug].filter(Boolean).join(" · ")}
+              {[brandName, product.materialType, product.categorySlug].filter(Boolean).join(" · ")}
             </Text>
           </View>
 
@@ -123,6 +123,20 @@ export default function ProductDetailScreen() {
             <Text style={styles.sectionTitle}>Description</Text>
             <Text style={styles.bodyText}>{product.description}</Text>
           </View>
+
+          {product.features.length > 0 ? (
+            <Card style={styles.section}>
+              <Text style={styles.sectionTitle}>Features</Text>
+              {product.features.map((feature) => (
+                <View key={feature} style={styles.featureRow}>
+                  <Text style={styles.featureTick} accessibilityElementsHidden>
+                    ✓
+                  </Text>
+                  <Text style={styles.featureText}>{feature}</Text>
+                </View>
+              ))}
+            </Card>
+          ) : null}
 
           {product.specs.length > 0 ? (
             <Card style={styles.section}>
@@ -239,6 +253,25 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
+  },
+  featureRow: {
+    flexDirection: "row",
+    gap: spacing.sm,
+    alignItems: "flex-start",
+    paddingVertical: spacing.xs,
+  },
+  featureTick: {
+    fontFamily: fontFamilies.bodySemiBold,
+    fontSize: fontSizes.sm,
+    lineHeight: lineHeights.sm,
+    color: colors.primary,
+  },
+  featureText: {
+    flex: 1,
+    fontFamily: fontFamilies.bodyRegular,
+    fontSize: fontSizes.sm,
+    lineHeight: lineHeights.sm,
+    color: colors.text,
   },
   specLabel: {
     flex: 1,

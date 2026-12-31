@@ -43,6 +43,8 @@ export const CATEGORIES: Category[] = [
 /** Dummy brand names — plausible but fictional (D-22). */
 export const BRANDS: Brand[] = [
   { id: "br-shakti", name: "Shakti Cement" },
+  { id: "br-ultra", name: "UltraStrong Cement" },
+  { id: "br-bharat", name: "Bharat Cement" },
   { id: "br-steelmax", name: "SteelMax TMT" },
   { id: "br-aquaguard", name: "AquaGuard" },
   { id: "br-rocksolid", name: "RockSolid" },
@@ -69,6 +71,9 @@ type Seed = {
   categorySlug: CategorySlug;
   brandId?: string;
   description: string;
+  features?: string[];
+  /** Material type chip (e.g. "OPC 53") for the catalogue drill-down. */
+  materialType?: string;
   specs: [string, string][];
   price: number;
   availability?: AvailabilityStatus;
@@ -86,6 +91,12 @@ const SEEDS: Seed[] = [
     brandId: "br-shakti",
     description:
       "Ordinary Portland Cement 53 grade for general reinforced concrete and masonry work. Sold per 50 kg bag.",
+    features: [
+      "53-grade for RCC, slabs and columns",
+      "Normal setting time",
+      "Packed in 50 kg bags",
+    ],
+    materialType: "OPC 53",
     specs: [
       ["Grade", "OPC 53"],
       ["Pack size", "50 kg bag"],
@@ -104,6 +115,12 @@ const SEEDS: Seed[] = [
     brandId: "br-shakti",
     description:
       "Blended cement with fly ash — better durability for plastering and masonry. Sold per 50 kg bag.",
+    features: [
+      "Fly-ash blended for lasting durability",
+      "Best for plaster and masonry",
+      "Packed in 50 kg bags",
+    ],
+    materialType: "PPC",
     specs: [
       ["Grade", "PPC"],
       ["Pack size", "50 kg bag"],
@@ -117,8 +134,11 @@ const SEEDS: Seed[] = [
     id: "p-cement-white",
     name: "White Cement (premium finish)",
     categorySlug: "cement",
+    brandId: "br-bharat",
     description:
       "White cement for decorative finishes, tile jointing and mosaic work. Sold per 50 kg bag.",
+    features: ["Bright decorative finish", "Tile jointing and mosaic work", "Packed in 50 kg bags"],
+    materialType: "White",
     specs: [
       ["Pack size", "50 kg bag"],
       ["Use", "Decorative finish"],
@@ -126,6 +146,68 @@ const SEEDS: Seed[] = [
     price: 780,
     availability: "COMING_SOON",
     tileColor: TILE.ivory,
+  },
+  {
+    id: "p-cement-opc43",
+    name: "OPC 43-Grade Cement",
+    categorySlug: "cement",
+    brandId: "br-ultra",
+    description:
+      "Ordinary Portland Cement 43 grade for plastering, masonry and general concrete work. Sold per 50 kg bag.",
+    features: [
+      "43-grade for plaster and masonry",
+      "Smooth finish for blockwork",
+      "Packed in 50 kg bags",
+    ],
+    materialType: "OPC 43",
+    specs: [
+      ["Grade", "OPC 43"],
+      ["Pack size", "50 kg bag"],
+      ["Use", "Plaster, masonry"],
+    ],
+    price: 395,
+    bulkAvailable: true,
+    tileColor: TILE.gold,
+  },
+  {
+    id: "p-cement-slag",
+    name: "Slag Cement (GGBS)",
+    categorySlug: "cement",
+    brandId: "br-ultra",
+    description:
+      "Slag-blended cement with low heat of hydration — suited to foundations and mass concrete. Sold per 50 kg bag.",
+    features: [
+      "Low heat of hydration",
+      "Ideal for foundations and dams",
+      "Durable, sulphate resistant",
+    ],
+    materialType: "Slag (GGBS)",
+    specs: [
+      ["Blend", "GGBS slag"],
+      ["Pack size", "50 kg bag"],
+      ["Use", "Foundations, mass concrete"],
+    ],
+    price: 445,
+    bulkAvailable: true,
+    tileColor: TILE.sage,
+  },
+  {
+    id: "p-cement-rapid",
+    name: "Rapid Hardening Cement",
+    categorySlug: "cement",
+    brandId: "br-bharat",
+    description:
+      "Early-strength cement for quick repairs, roads and time-bound concreting. Sold per 50 kg bag.",
+    features: ["Early strength gain", "For quick repairs and roads", "Packed in 50 kg bags"],
+    materialType: "Rapid Hardening",
+    specs: [
+      ["Grade", "Rapid hardening"],
+      ["Pack size", "50 kg bag"],
+      ["Use", "Repairs, roads"],
+    ],
+    price: 485,
+    bulkAvailable: true,
+    tileColor: TILE.clay,
   },
   // TMT bars
   {
@@ -135,6 +217,8 @@ const SEEDS: Seed[] = [
     brandId: "br-steelmax",
     description:
       "Thermo-mechanically treated bars, Fe-500 grade, cut to site length. Price per kg.",
+    features: ["Fe-500 grade, 8–16 mm", "Cut to site length", "Corrosion-resistant finish"],
+    materialType: "Fe-500",
     specs: [
       ["Grade", "Fe-500"],
       ["Diameters", "8, 10, 12, 16 mm"],
@@ -152,6 +236,8 @@ const SEEDS: Seed[] = [
     brandId: "br-steelmax",
     description:
       "High-ductility Fe-500D bars for seismic zones. Price per kg; tonne rates on request.",
+    features: ["Earthquake-grade high ductility", "IS 1786 certified", "8–25 mm diameters"],
+    materialType: "Fe-500D",
     specs: [
       ["Grade", "Fe-500D"],
       ["Diameters", "8–25 mm"],
@@ -167,6 +253,8 @@ const SEEDS: Seed[] = [
     name: "TMT Binding Wire Coil",
     categorySlug: "tmt-bars",
     description: "Annealed binding wire for tying reinforcement, 1 kg coil.",
+    features: ["Annealed 1 kg coil", "20–22 gauge", "For tying reinforcement"],
+    materialType: "Binding Wire",
     specs: [
       ["Weight", "1 kg"],
       ["Gauge", "20–22"],
@@ -182,6 +270,12 @@ const SEEDS: Seed[] = [
     brandId: "br-aquaguard",
     description:
       "Acrylic-based liquid membrane for terraces, tanks and wet areas. Covers approx. 30–40 sq ft per coat.",
+    features: [
+      "Flexible acrylic membrane",
+      "For terraces, tanks and wet areas",
+      "30–40 sq ft per coat",
+    ],
+    materialType: "Liquid Membrane",
     specs: [
       ["Pack", "20 litre drum"],
       ["Coverage", "30–40 sq ft/coat"],
@@ -197,6 +291,12 @@ const SEEDS: Seed[] = [
     categorySlug: "waterproofing",
     brandId: "br-aquaguard",
     description: "Two-component cementitious coating for basements, sunken slabs and water tanks.",
+    features: [
+      "Two-component cementitious coat",
+      "Basements, sunken slabs, tanks",
+      "2 coats for full protection",
+    ],
+    materialType: "Cementitious Powder",
     specs: [
       ["Pack", "25 kg"],
       ["Layers", "2 coats"],
@@ -213,6 +313,8 @@ const SEEDS: Seed[] = [
     categorySlug: "sand-aggregate",
     description:
       "Washed river sand for plastering and brickwork. Sold per trolley; capacity varies by load.",
+    features: ["Silt-free washed sand", "Ideal for plaster and brickwork", "Delivered by trolley"],
+    materialType: "River Sand",
     specs: [
       ["Unit", "Trolley"],
       ["Quality", "Washed, silt-free"],
@@ -227,6 +329,8 @@ const SEEDS: Seed[] = [
     name: "Manufactured Sand (M-Sand)",
     categorySlug: "sand-aggregate",
     description: "Crushed manufactured sand for concrete and blockwork. Sold per trolley.",
+    features: ["Machine-crushed, consistent grading", "For concrete and blockwork", "Silt-free"],
+    materialType: "M-Sand",
     specs: [
       ["Unit", "Trolley"],
       ["Use", "Concrete, blocks"],
@@ -240,6 +344,8 @@ const SEEDS: Seed[] = [
     name: "20 mm Crushed Gravel (20 mm metal)",
     categorySlug: "sand-aggregate",
     description: "Washed 20 mm aggregate for concrete mixes. Sold per trolley.",
+    features: ["Washed 20 mm metal", "For RCC concrete mixes", "Delivered by trolley"],
+    materialType: "20 mm Gravel",
     specs: [
       ["Size", "20 mm"],
       ["Unit", "Trolley"],
@@ -256,6 +362,8 @@ const SEEDS: Seed[] = [
     categorySlug: "bricks-blocks",
     brandId: "br-rocksolid",
     description: "Machine-made first-class clay bricks, sold per 1000 pieces.",
+    features: ["First-class machine-made", "Uniform 9×4×3 in size", "Sold per 1000 pieces"],
+    materialType: "Clay Brick",
     specs: [
       ["Size", "9×4×3 in"],
       ["Grade", "First class"],
@@ -271,6 +379,8 @@ const SEEDS: Seed[] = [
     categorySlug: "bricks-blocks",
     brandId: "br-rocksolid",
     description: "Solid fly-ash cement blocks for partition and outer walls. Sold per piece.",
+    features: ["Solid fly-ash cement", "For partitions and outer walls", "Lighter than clay brick"],
+    materialType: "Fly-Ash Block",
     specs: [
       ["Size", "6 in solid"],
       ["Use", "Walls, partitions"],
@@ -285,6 +395,8 @@ const SEEDS: Seed[] = [
     name: "Z-Shape Paver Blocks",
     categorySlug: "bricks-blocks",
     description: "Interlocking pavers for driveways and pathways. Sold per sq ft laid quantity.",
+    features: ["Interlocking Z design", "For driveways and pathways", "60 mm thick, durable"],
+    materialType: "Paver Block",
     specs: [
       ["Shape", "Z interlock"],
       ["Thickness", "60 mm"],
@@ -300,6 +412,12 @@ const SEEDS: Seed[] = [
     categorySlug: "chemicals",
     brandId: "br-sitepro",
     description: "Water-reducing admixture for workable concrete at low water-cement ratio.",
+    features: [
+      "High water reduction",
+      "Better workability, stronger concrete",
+      "Low dosage 0.5–1.5%",
+    ],
+    materialType: "Admixture",
     specs: [
       ["Pack", "5 litre"],
       ["Dosage", "0.5–1.5% of cement"],
@@ -313,6 +431,8 @@ const SEEDS: Seed[] = [
     categorySlug: "chemicals",
     brandId: "br-sitepro",
     description: "Dry-shake floor hardener for industrial floors — improves wear resistance.",
+    features: ["Dry-shake application", "Wear-resistant industrial floors", "25 kg pack"],
+    materialType: "Floor Hardener",
     specs: [
       ["Pack", "25 kg"],
       ["Use", "Industrial floors"],
@@ -326,6 +446,8 @@ const SEEDS: Seed[] = [
     name: "Paint Thinner (10 L)",
     categorySlug: "chemicals",
     description: "General-purpose thinner for site painting and equipment cleaning.",
+    features: ["Fast-drying", "For site painting and cleaning", "10 litre pack"],
+    materialType: "Thinner",
     specs: [["Pack", "10 litre"]],
     price: 1250,
     tileColor: TILE.terracotta,
@@ -336,6 +458,8 @@ const SEEDS: Seed[] = [
     name: "GI Binding Wire (1 kg)",
     categorySlug: "other",
     description: "Galvanised binding wire for general site use.",
+    features: ["Galvanised, rust-resistant", "22 gauge", "1 kg coil"],
+    materialType: "Binding Wire",
     specs: [
       ["Weight", "1 kg"],
       ["Gauge", "22"],
@@ -348,6 +472,8 @@ const SEEDS: Seed[] = [
     name: "UPVC Pipe 4-inch (6 m length)",
     categorySlug: "other",
     description: "Pressure-grade UPVC pipe for drainage and water supply lines.",
+    features: ["Pressure-grade UPVC", "For drainage and water supply", "6 m length, 4 inch"],
+    materialType: "UPVC Pipe",
     specs: [
       ["Diameter", "4 inch"],
       ["Length", "6 m"],
@@ -362,6 +488,8 @@ const SEEDS: Seed[] = [
     name: "Bathroom Fittings Combo (demo)",
     categorySlug: "other",
     description: "Placeholder combo listing to show mixed-basket quotes in the demo.",
+    features: ["Tap, shower and accessories", "Single-quote mixed basket", "Demo listing"],
+    materialType: "Combo",
     specs: [["Includes", "Tap, shower, accessories"]],
     price: 2450,
     tileColor: TILE.gold,
@@ -376,6 +504,8 @@ function seedToProduct(seed: Seed): Product {
     categorySlug: seed.categorySlug,
     brandId: seed.brandId,
     description: seed.description,
+    features: seed.features ?? [],
+    materialType: seed.materialType,
     specs: seed.specs.map(([label, value]) => ({ label, value })),
     unit,
     price: seed.price,
@@ -470,6 +600,8 @@ export const DEMO_INQUIRIES: Inquiry[] = [
 
 /** Guard used by tests: every seed must map onto a valid shared status. */
 export function assertSeedIntegrity(): void {
+  const seenIds = new Set<string>();
+  const brandIds = new Set(BRANDS.map((brand) => brand.id));
   for (const product of PRODUCTS) {
     if (!(AVAILABILITY_STATUSES as readonly string[]).includes(product.availability)) {
       throw new Error(`Invalid availability on ${product.id}`);
@@ -480,5 +612,18 @@ export function assertSeedIntegrity(): void {
     if (product.price <= 0) {
       throw new Error(`Invalid price on ${product.id}`);
     }
+    if (product.features.length === 0) {
+      throw new Error(`Missing features on ${product.id}`);
+    }
+    if (!product.materialType) {
+      throw new Error(`Missing materialType on ${product.id}`);
+    }
+    if (product.brandId && !brandIds.has(product.brandId)) {
+      throw new Error(`Unknown brand on ${product.id}`);
+    }
+    if (seenIds.has(product.id)) {
+      throw new Error(`Duplicate product id ${product.id}`);
+    }
+    seenIds.add(product.id);
   }
 }

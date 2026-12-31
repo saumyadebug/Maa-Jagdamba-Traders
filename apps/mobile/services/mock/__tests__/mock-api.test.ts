@@ -156,6 +156,43 @@ describe("mock catalogue", () => {
     expect(product.unit).toBe("bag");
     await expect(mockGetProduct("missing")).rejects.toThrow(/not found/);
   });
+
+  it("drills down category → company → material type", async () => {
+    const cement = await mockGetProducts({ categorySlug: "cement" });
+    expect(cement.length).toBeGreaterThanOrEqual(6);
+    expect(cement.every((product) => product.categorySlug === "cement")).toBe(true);
+
+    const shakti = await mockGetProducts({ categorySlug: "cement", brandId: "br-shakti" });
+    expect(shakti.length).toBeGreaterThanOrEqual(2);
+    expect(shakti.every((product) => product.brandId === "br-shakti")).toBe(true);
+
+    const opc53 = await mockGetProducts({
+      categorySlug: "cement",
+      brandId: "br-shakti",
+      materialType: "OPC 53",
+    });
+    expect(opc53).toHaveLength(1);
+    expect(opc53[0]?.id).toBe("p-cement-opc53");
+
+    const types = new Set(cement.map((product) => product.materialType));
+    expect([...types].sort()).toEqual([
+      "OPC 43",
+      "OPC 53",
+      "PPC",
+      "Rapid Hardening",
+      "Slag (GGBS)",
+      "White",
+    ]);
+  });
+
+  it("gives every product features and a material type", async () => {
+    const products = await mockGetProducts();
+    expect(products.length).toBeGreaterThanOrEqual(23);
+    for (const product of products) {
+      expect(product.features.length).toBeGreaterThan(0);
+      expect(product.materialType).toBeTruthy();
+    }
+  });
 });
 
 describe("mock inquiries", () => {
