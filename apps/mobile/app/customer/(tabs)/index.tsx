@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import {
@@ -23,7 +23,7 @@ import {
 } from "@/components/ui";
 import { defaultWhatsAppUrl, dialUrl, whatsappUrl } from "@/lib/contact";
 import { CONTENT_NAV } from "@/lib/content";
-import type { Brand, Category, Product } from "@/lib/catalogue";
+import { brandsForCategory, type Brand, type Category, type Product } from "@/lib/catalogue";
 import { useSession } from "@/lib/session";
 import { mockGetBrands, mockGetCategories, mockGetProducts } from "@/services/mock/api";
 import { BUSINESS_CONTACT, type AvailabilityStatus } from "@mjt/shared";
@@ -55,9 +55,10 @@ const DEMO_GREETING = "Namaste";
 
 /**
  * Customer home (MVP_Scope #1): business intro, search entry, quick actions,
- * categories, featured products, brands, availability highlights, photo
- * placeholder, contact + hours. All data comes from the mock services (D-22);
- * prices are only rendered inside the logged-in customer area (D-03).
+ * categories, featured products, materials with brand dropdowns, availability
+ * highlights, photo placeholder, contact + hours. All data comes from the mock
+ * services (D-22); prices are only rendered inside the logged-in customer
+ * area (D-03).
  */
 export default function CustomerHomeScreen() {
   const router = useRouter();
@@ -65,13 +66,15 @@ export default function CustomerHomeScreen() {
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [brands, setBrands] = useState<Brand[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [featured, setFeatured] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [expandedMaterial, setExpandedMaterial] = useState<string | null>(null);
 
   const fetchHome = useCallback(
-    () => Promise.all([mockGetCategories(), mockGetBrands(), mockGetProducts({ featured: true })]),
+    () => Promise.all([mockGetCategories(), mockGetBrands(), mockGetProducts()]),
     [],
   );
 
@@ -81,11 +84,12 @@ export default function CustomerHomeScreen() {
   useEffect(() => {
     let cancelled = false;
     fetchHome()
-      .then(([categoryList, brandList, featuredList]) => {
+      .then(([categoryList, brandList, productList]) => {
         if (cancelled) return;
         setCategories(categoryList);
         setBrands(brandList);
-        setFeatured(featuredList);
+        setProducts(productList);
+        setFeatured(productList.filter((product) => product.featured));
         setError(null);
       })
       .catch((loadError: unknown) => {
@@ -104,10 +108,11 @@ export default function CustomerHomeScreen() {
   const handleRetry = useCallback(() => {
     setLoading(true);
     fetchHome()
-      .then(([categoryList, brandList, featuredList]) => {
+      .then(([categoryList, brandList, productList]) => {
         setCategories(categoryList);
         setBrands(brandList);
-        setFeatured(featuredList);
+        setProducts(productList);
+        setFeatured(productList.filter((product) => product.featured));
         setError(null);
       })
       .catch((loadError: unknown) => {
@@ -117,6 +122,19 @@ export default function CustomerHomeScreen() {
         setLoading(false);
       });
   }, [fetchHome]);
+
+  // One dropdown row per material (the catch-all "other" category stays out).
+  const materialRows = useMemo(
+    () =>
+      categories
+        .filter((category) => category.slug !== "other")
+        .map((category) => ({
+          slug: category.slug,
+          name: category.name,
+          stocked: brandsForCategory(products, brands, category.slug),
+        })),
+    [categories, products, brands],
+  );
 
   function submitSearch() {
     router.push({
@@ -268,29 +286,63 @@ export default function CustomerHomeScreen() {
       )}
 
       <SectionHeader
-        title="Brands we stock"
+        title="Materials we stock"
         actionLabel="See all"
         onAction={() => router.push("/customer/catalogue")}
       />
       {loading ? (
-        <Skeleton height={72} style={styles.rowSkeleton} />
+        <Skeleton height={280} style={styles.rowSkeleton} />
       ) : (
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.tileRow}
-        >
-          {brands.map((brand) => (
-            <View key={brand.id} style={styles.brandTile}>
-              <BrandTile
-                name={brand.name}
-                onPress={() =>
-                  router.push({ pathname: "/customer/catalogue", params: { brand: brand.id } })
-                }
-              />
-            </View>
-          ))}
-        </ScrollView>
+        <Card style={styles.materialsCard}>
+          {materialRows.map((row) => {
+            const expanded = expandedMaterial === row.slug;
+            return (
+              <View key={row.slug} style={styles.materialGroup}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${row.name}, ${row.stocked.length} companies stocked`}
+                  accessibilityState={{ expanded }}
+                  accessibilityHint={
+                    expanded ? "Collapses the brand list" : "Shows the brands we stock"
+                  }
+                  onPress={() => setExpandedMaterial(expanded ? null : row.slug)}
+                  style={({ pressed }) => [styles.materialRow, pressed && styles.materialPressed]}
+                >
+                  <Text style={styles.materialName}>{row.name}</Text>
+                  <Text style={styles.materialCount}>
+                    {row.stocked.length === 1 ? "1 company" : `${row.stocked.length} companies`}
+                  </Text>
+                  <Text accessibilityElementsHidden style={styles.materialChevron}>
+                    {expanded ? "▾" : "▸"}
+                  </Text>
+                </Pressable>
+                {expanded ? (
+                  row.stocked.length > 0 ? (
+                    <View style={styles.brandWrap}>
+                      {row.stocked.map((brand) => (
+                        <View key={brand.id} style={styles.brandTile}>
+                          <BrandTile
+                            name={brand.name}
+                            onPress={() =>
+                              router.push({
+                                pathname: "/customer/catalogue",
+                                params: { category: row.slug, brand: brand.id },
+                              })
+                            }
+                          />
+                        </View>
+                      ))}
+                    </View>
+                  ) : (
+                    <Text style={styles.materialNote}>
+                      Available directly from our yard — open the catalogue to see products.
+                    </Text>
+                  )
+                ) : null}
+              </View>
+            );
+          })}
+        </Card>
       )}
 
       <Card tinted style={styles.availabilityCard}>
@@ -368,6 +420,55 @@ const styles = StyleSheet.create({
   categoryTile: { width: 120 },
   productTile: { width: 230 },
   brandTile: { width: 140 },
+  materialsCard: { gap: spacing.xs, paddingVertical: spacing.sm },
+  materialGroup: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  materialRow: {
+    minHeight: touchTargets.min,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.md,
+  },
+  materialPressed: { backgroundColor: colors.light },
+  materialName: {
+    flex: 1,
+    fontFamily: fontFamilies.bodySemiBold,
+    fontSize: fontSizes.base,
+    lineHeight: lineHeights.base,
+    color: colors.text,
+  },
+  materialCount: {
+    fontFamily: fontFamilies.bodyRegular,
+    fontSize: fontSizes.xs,
+    lineHeight: lineHeights.xs,
+    color: colors.textMuted,
+  },
+  materialChevron: {
+    fontFamily: fontFamilies.bodyMedium,
+    fontSize: fontSizes.md,
+    lineHeight: lineHeights.md,
+    color: colors.textMuted,
+  },
+  brandWrap: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: spacing.sm,
+    paddingHorizontal: spacing.sm,
+    paddingBottom: spacing.sm,
+  },
+  materialNote: {
+    fontFamily: fontFamilies.bodyRegular,
+    fontSize: fontSizes.xs,
+    lineHeight: lineHeights.xs,
+    color: colors.textMuted,
+    paddingHorizontal: spacing.sm,
+    paddingBottom: spacing.sm,
+  },
   availabilityCard: { gap: spacing.md },
   photoCard: { gap: spacing.sm },
   infoCard: { gap: spacing.xs, paddingVertical: spacing.sm },

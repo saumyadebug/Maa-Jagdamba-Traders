@@ -46,6 +46,7 @@ export const BRANDS: Brand[] = [
   { id: "br-ultra", name: "UltraStrong Cement" },
   { id: "br-bharat", name: "Bharat Cement" },
   { id: "br-steelmax", name: "SteelMax TMT" },
+  { id: "br-ganga", name: "Ganga Sand" },
   { id: "br-aquaguard", name: "AquaGuard" },
   { id: "br-rocksolid", name: "RockSolid" },
   { id: "br-buildwell", name: "BuildWell" },
@@ -252,6 +253,7 @@ const SEEDS: Seed[] = [
     id: "p-tmt-coil",
     name: "TMT Binding Wire Coil",
     categorySlug: "tmt-bars",
+    brandId: "br-steelmax",
     description: "Annealed binding wire for tying reinforcement, 1 kg coil.",
     features: ["Annealed 1 kg coil", "20–22 gauge", "For tying reinforcement"],
     materialType: "Binding Wire",
@@ -311,6 +313,7 @@ const SEEDS: Seed[] = [
     id: "p-sand-river",
     name: "River Sand",
     categorySlug: "sand-aggregate",
+    brandId: "br-ganga",
     description:
       "Washed river sand for plastering and brickwork. Sold per trolley; capacity varies by load.",
     features: ["Silt-free washed sand", "Ideal for plaster and brickwork", "Delivered by trolley"],
@@ -328,6 +331,7 @@ const SEEDS: Seed[] = [
     id: "p-sand-msand",
     name: "Manufactured Sand (M-Sand)",
     categorySlug: "sand-aggregate",
+    brandId: "br-ganga",
     description: "Crushed manufactured sand for concrete and blockwork. Sold per trolley.",
     features: ["Machine-crushed, consistent grading", "For concrete and blockwork", "Silt-free"],
     materialType: "M-Sand",
@@ -394,6 +398,7 @@ const SEEDS: Seed[] = [
     id: "p-paver-z",
     name: "Z-Shape Paver Blocks",
     categorySlug: "bricks-blocks",
+    brandId: "br-buildwell",
     description: "Interlocking pavers for driveways and pathways. Sold per sq ft laid quantity.",
     features: ["Interlocking Z design", "For driveways and pathways", "60 mm thick, durable"],
     materialType: "Paver Block",
@@ -445,6 +450,7 @@ const SEEDS: Seed[] = [
     id: "p-chem-thinner",
     name: "Paint Thinner (10 L)",
     categorySlug: "chemicals",
+    brandId: "br-sitepro",
     description: "General-purpose thinner for site painting and equipment cleaning.",
     features: ["Fast-drying", "For site painting and cleaning", "10 litre pack"],
     materialType: "Thinner",
@@ -625,5 +631,16 @@ export function assertSeedIntegrity(): void {
       throw new Error(`Duplicate product id ${product.id}`);
     }
     seenIds.add(product.id);
+  }
+
+  // Every brand must stock at least one product, otherwise it would be
+  // invisible in the Home "Materials we stock" dropdowns.
+  const usedBrands = new Set(
+    PRODUCTS.map((product) => product.brandId).filter((id): id is string => Boolean(id)),
+  );
+  for (const brand of BRANDS) {
+    if (!usedBrands.has(brand.id)) {
+      throw new Error(`Brand ${brand.id} stocks no product`);
+    }
   }
 }
