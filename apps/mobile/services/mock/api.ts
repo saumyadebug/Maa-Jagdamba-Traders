@@ -34,6 +34,7 @@ export type ProductFilter = {
   query?: string;
   categorySlug?: CategorySlug;
   brandId?: string;
+  materialType?: string;
   featured?: boolean;
 };
 
@@ -202,6 +203,7 @@ export async function mockGetProducts(filter: ProductFilter = {}): Promise<Produ
   return PRODUCTS.filter((product) => {
     if (filter.categorySlug && product.categorySlug !== filter.categorySlug) return false;
     if (filter.brandId && product.brandId !== filter.brandId) return false;
+    if (filter.materialType && product.materialType !== filter.materialType) return false;
     if (filter.featured && !product.featured) return false;
     if (query) {
       const brand = BRANDS.find((candidate) => candidate.id === product.brandId)?.name ?? "";
