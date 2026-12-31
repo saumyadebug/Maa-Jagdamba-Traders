@@ -84,7 +84,7 @@ in until you sign out.
 3. Enter a delivery location (try leaving it blank first → validation error).
 4. Send → **confirmation screen with the reference number**.
 5. *Say:* a team member reviews it and replies on WhatsApp or by phone during
-   6:00 am – 8:00 pm, all 7 days. No payment happens in the app.
+   6:00 am – 9:00 pm, all 7 days. No payment happens in the app.
 
 ### Flow 6 — My Inquiries (mock) (2 min)
 
@@ -150,7 +150,7 @@ Run these during the same session (carried from the Phase 2 review):
 | Demo credentials | `demo@mjt.test` / `demo1234` |
 | Shop WhatsApp | 9798246752 (wa.me link opens a draft) |
 | Shop phones | 9798246752 · 9905401595 |
-| Shop hours | 6:00 am – 8:00 pm, all 7 days |
+| Shop hours | 6:00 am – 9:00 pm, all 7 days |
 | Data | Dummy only — labelled "Demo build" inside the app |
 | Payments | Not in the app yet — every order confirmed with the shop |
 | Build | EAS `preview` profile (APK) from `apps/mobile` |

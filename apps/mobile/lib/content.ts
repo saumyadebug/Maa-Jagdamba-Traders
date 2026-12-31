@@ -7,7 +7,9 @@
  * pages render a "placeholder copy" badge so nobody mistakes it for final.
  * Rules that shape the copy: general delivery wording only (D-15), no
  * testimonials (D-11), no invented email address (D-30 still open).
+ * Shop hours come from BUSINESS_CONTACT so they can never drift (D-37).
  */
+import { BUSINESS_CONTACT } from "@mjt/shared";
 
 export const CONTENT_SLUGS = [
   "about",
@@ -65,7 +67,7 @@ export const CONTENT_PAGES: Record<ContentSlug, ContentPage> = {
         items: [
           "Seven material categories covering most day-to-day site needs",
           "Quotations prepared by the shop for every serious request",
-          "Open 6:00 am – 8:00 pm, all 7 days",
+          `Open ${BUSINESS_CONTACT.hours}`,
         ],
       },
     ],
@@ -97,7 +99,7 @@ export const CONTENT_PAGES: Record<ContentSlug, ContentPage> = {
           "Tell us your site location when you request a quotation — we confirm whether we can deliver and what the charges will be",
           "Delivery charges depend on distance, load and access at the site",
           "Loading and unloading help depends on the site; mention your needs in the request",
-          "Delivery timings follow shop hours: 6:00 am – 8:00 pm, all 7 days",
+          `Delivery timings follow shop hours: ${BUSINESS_CONTACT.hours}`,
         ],
       },
       {
